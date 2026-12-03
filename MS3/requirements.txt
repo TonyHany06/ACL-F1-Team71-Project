@@ -1,0 +1,12 @@
+# Same scikit-learn as the run that exported the saved model (the pickle depends on it)
+scikit-learn==1.9.1
+numpy>=2.0
+pandas>=2.1
+neo4j>=5.20
+requests>=2.31
+shap>=0.46
+lime>=0.2
+matplotlib>=3.8
+sentence-transformers>=3.0
+streamlit>=1.40
+joblib>=1.3

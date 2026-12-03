@@ -1,0 +1,9 @@
+{
+  "_note": "Models compared in the evaluation and offered in the chat. Mix of families and sizes. Edit the model ids if your provider renames them (run: python -m eval.list_models).",
+  "models": [
+    {"id": "llama-3.3-70b", "provider": "groq", "model": "llama-3.3-70b-versatile", "family": "Llama (Meta)", "size": "70B"},
+    {"id": "llama-3.1-8b", "provider": "groq", "model": "llama-3.1-8b-instant", "family": "Llama (Meta)", "size": "8B"},
+    {"id": "qwen3-32b", "provider": "groq", "model": "qwen/qwen3-32b", "family": "Qwen (Alibaba)", "size": "32B", "extra": {"reasoning_effort": "none"}},
+    {"id": "gpt-oss-20b", "provider": "groq", "model": "openai/gpt-oss-20b", "family": "GPT-OSS (OpenAI open-weight)", "size": "20B"}
+  ]
+}
