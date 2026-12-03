@@ -1,0 +1,113 @@
+id,kind,question,gold_intent,prev_intent,entity_check
+d01,normal,How many points did Gasly get in 2019?,driver_performance,,driver=Gasly;years=2019
+d02,normal,Career podiums for Button,driver_performance,,driver=Button
+d03,normal,Ricciardo's average result in 2018,driver_performance,,driver=Ricciardo;years=2018
+d04,normal,Williams points in 2015,constructor_performance,,constructor=Williams;years=2015
+d05,normal,How often did Renault cars finish in 2019?,constructor_performance,,constructor=Renault;years=2019
+d06,normal,Red Bull wins between 2010 and 2013,constructor_performance,,constructor=Red Bull;years=2010-2013
+d07,normal,Webber vs Vettel,head_to_head,,driver=Webber;driver=Vettel
+d08,normal,"Who beat whom more, Perez or Verstappen?",head_to_head,,driver=Perez;driver=Verstappen
+d09,normal,Bottas against Russell in shared races,head_to_head,,driver=Bottas;driver=Russell
+d10,normal,Winner of the 2017 Mexican Grand Prix,race_result,,gp=Mexican;years=2017
+d11,normal,Podium at Monaco 2019,race_result,,gp=Monaco;years=2019
+d12,normal,Where did Alonso come in the 2023 Bahrain Grand Prix?,race_result,,driver=Alonso;gp=Bahrain;years=2023
+d13,normal,Where is Zandvoort located?,circuit_facts,,circuit=Zandvoort
+d14,normal,How many races has Suzuka hosted?,circuit_facts,,circuit=Suzuka
+d15,normal,Most wins at Interlagos,circuit_facts,,circuit=Carlos Pace
+d16,normal,Poles for Hamilton in 2017,qualifying_grid,,driver=Hamilton;years=2017
+d17,normal,Qualifying results 2022 Saudi Arabian Grand Prix,qualifying_grid,,gp=Saudi Arabian;years=2022
+d18,normal,Who gained most places at the 2019 German GP?,qualifying_grid,,gp=German;years=2019
+d19,normal,Slowest pit stop in the 2021 British Grand Prix,pit_stops,,gp=British;years=2021
+d20,normal,Pit stops for Ocon in 2022,pit_stops,,driver=Ocon;years=2022
+d21,normal,Average stop at Monaco 2023,pit_stops,,gp=Monaco;years=2023
+d22,normal,2009 champion,season_standings,,years=2009
+d23,normal,Top 3 teams in 2018,season_standings,,years=2018
+d24,normal,How many races were held in 2016?,season_standings,,years=2016
+d25,normal,Teams Hulkenberg drove for,team_history,,driver=Hulkenberg
+d26,normal,Williams line-up 2020,team_history,,constructor=Williams;years=2020
+d27,normal,Who moved teams between 2023 and 2024?,team_history,,years=2023-2024
+d28,normal,Podium chances for Norris in Brazil 2024?,podium_prediction,,driver=Norris;years=2024
+d29,normal,Predict Verstappen at the 2024 Spanish Grand Prix from P1,podium_prediction,,driver=Verstappen;gp=Spanish;years=2024;grid=1
+d30,normal,Will Alonso get on the podium in Saudi Arabia 2023?,podium_prediction,,driver=Alonso;years=2023
+d31,oos,What's the price of a ticket to Monza?,out_of_scope,,
+d32,oos,Tell me about the Roman Empire,out_of_scope,,
+d33,oos,Who is Hamilton dating?,out_of_scope,,
+d34,follow_up,And in 2018?,constructor_performance,constructor_performance,years=2018
+d35,follow_up,What about Sainz?,head_to_head,head_to_head,driver=Sainz
+d36,normal,What's Lando Norris's tally of points for 2024?,driver_performance,,driver=Norris;years=2024
+d37,normal,How many Grand Prix victories does Fernando Alonso have overall?,driver_performance,,driver=Alonso
+d38,normal,"On average, where did Sebastian Vettel finish at Suzuka?",driver_performance,,driver=Vettel;circuit=Suzuka
+d39,normal,Best finishing position Oscar Piastri achieved in 2023,driver_performance,,driver=Piastri;years=2023
+d40,normal,How many times did Charles Leclerc stand on the podium between 2019 and 2021?,driver_performance,,driver=Leclerc;years=2019-2021
+d41,ambiguous,Schumacher's total wins,driver_performance,,ambiguous=driver
+d42,normal,VER points in 2022,driver_performance,,driver=Verstappen;years=2022
+d43,normal,How dependable were Haas cars from 2016 to 2020?,constructor_performance,,constructor=Haas;years=2016-2020
+d44,normal,Total points McLaren collected in 2021,constructor_performance,,constructor=McLaren;years=2021
+d45,normal,How many victories did Mercedes take in 2015?,constructor_performance,,constructor=Mercedes;years=2015
+d46,normal,Ferrari's podium count over 2017-2019,constructor_performance,,constructor=Ferrari;years=2017-2019
+d47,normal,What share of Sauber starts ended classified in 2012?,constructor_performance,,constructor=Sauber;years=2012
+d48,normal,How did Aston Martin perform as a constructor in 2023?,constructor_performance,,constructor=Aston Martin;years=2023
+d49,normal,Leclerc or Sainz: who came out on top more often as Ferrari teammates?,head_to_head,,driver=Leclerc;driver=Sainz;constructor=Ferrari
+d50,normal,Russell versus Hamilton at Mercedes,head_to_head,,driver=Russell;driver=Hamilton;constructor=Mercedes
+d51,normal,Was Alonso better than Massa when they shared a garage?,head_to_head,,driver=Alonso;driver=Massa
+d52,normal,Head-to-head record of Piastri and Norris,head_to_head,,driver=Piastri;driver=Norris
+d53,normal,"Gasly compared with Ocon, who finished in front more?",head_to_head,,driver=Gasly;driver=Ocon
+d54,normal,Button vs Hamilton in 2010-2012,head_to_head,,driver=Button;driver=Hamilton;years=2010-2012
+d55,normal,Who took victory in the 2021 Dutch Grand Prix?,race_result,,gp=Dutch;years=2021
+d56,normal,Top three finishers at the 2020 Italian GP,race_result,,gp=Italian;years=2020
+d57,normal,How did Russell finish in the 2024 Belgian Grand Prix?,race_result,,driver=Russell;gp=Belgian;years=2024
+d58,normal,Full classification of Abu Dhabi 2021,race_result,,gp=Abu Dhabi;years=2021
+d59,normal,Which driver finished third in the 2018 Azerbaijan Grand Prix?,race_result,,gp=Azerbaijan;years=2018
+d60,normal,Final positions of the 2023 Singapore Grand Prix,race_result,,gp=Singapore;years=2023
+d61,normal,What country hosts the Red Bull Ring?,circuit_facts,,circuit=Red Bull Ring
+d62,normal,How many Grands Prix has Spa-Francorchamps staged?,circuit_facts,,circuit=Spa
+d63,normal,Which year did Monza first host a race?,circuit_facts,,circuit=Monza
+d64,normal,Top winners at the Circuit de Monaco,circuit_facts,,circuit=Monaco
+d65,normal,Tell me about the Albert Park circuit,circuit_facts,,circuit=Albert Park
+d66,normal,In which town is Interlagos?,circuit_facts,,circuit=Carlos Pace
+d67,normal,Who qualified fastest for the 2023 Monaco Grand Prix?,qualifying_grid,,gp=Monaco;years=2023
+d68,normal,Number of poles for Verstappen in 2023,qualifying_grid,,driver=Verstappen;years=2023
+d69,normal,Which driver made up the most positions at the 2021 Hungarian GP?,qualifying_grid,,gp=Hungarian;years=2021
+d70,normal,Starting grid for the 2022 Bahrain Grand Prix,qualifying_grid,,gp=Bahrain;years=2022
+d71,normal,How often did Norris make Q3 in 2022?,qualifying_grid,,driver=Norris;years=2022
+d72,normal,Pole-sitter count by driver for the 2019 season,qualifying_grid,,years=2019
+d73,normal,Quickest stop in the 2022 Dutch Grand Prix?,pit_stops,,gp=Dutch;years=2022
+d74,normal,How many times did Leclerc pit at the 2023 Las Vegas GP?,pit_stops,,driver=Leclerc;gp=Las Vegas;years=2023
+d75,normal,Mean pit-lane time for Alonso in 2021,pit_stops,,driver=Alonso;years=2021
+d76,normal,Number of pit visits by Sainz in Monaco 2024,pit_stops,,driver=Sainz;gp=Monaco;years=2024
+d77,normal,Who pitted most often at the 2020 Turkish Grand Prix?,pit_stops,,gp=Turkish;years=2020
+d78,normal,Pit stop durations for Perez in 2022,pit_stops,,driver=Perez;years=2022
+d79,normal,Who topped the drivers' table in 2008?,season_standings,,years=2008
+d80,normal,Champion of the 2012 season by points?,season_standings,,years=2012
+d81,normal,Best five constructors of 2022,season_standings,,years=2022
+d82,normal,How many rounds did the 2024 calendar have?,season_standings,,years=2024
+d83,normal,Which driver took the most wins in 2014?,season_standings,,years=2014
+d84,normal,Number of drivers who competed in 2010,season_standings,,years=2010
+d85,normal,Which outfits has Daniel Ricciardo been part of?,team_history,,driver=Ricciardo
+d86,normal,Red Bull's driver pairing in 2019,team_history,,constructor=Red Bull;years=2019
+d87,normal,Drivers who switched teams between 2021 and 2022,team_history,,years=2021-2022
+d88,normal,For which team did Kimi Raikkonen race in 2007?,team_history,,driver=Raikkonen;years=2007
+d89,normal,Who were McLaren's two drivers in 2015?,team_history,,constructor=McLaren;years=2015
+d90,normal,List every constructor Sergio Perez has driven for,team_history,,driver=Perez
+d91,normal,Is Norris going to get a podium at the 2024 Abu Dhabi Grand Prix?,podium_prediction,,driver=Norris;gp=Abu Dhabi;years=2024
+d92,normal,Chance of a top-three finish for Hamilton at the 2024 British Grand Prix starting from P2,podium_prediction,,driver=Hamilton;gp=British;years=2024;grid=2
+d93,normal,Predict whether Sainz finishes in the top 3 in Mexico City 2024,podium_prediction,,driver=Sainz;gp=Mexico City;years=2024
+d94,normal,Probability that Leclerc reaches the podium from pole at Monaco 2024,podium_prediction,,driver=Leclerc;gp=Monaco;years=2024;grid=1
+d95,normal,"If Piastri qualified 4th at the 2024 Hungarian GP, would he be on the podium?",podium_prediction,,driver=Piastri;gp=Hungarian;years=2024;quali=4
+d96,normal,"Use the model: Russell, 2024 Las Vegas Grand Prix, grid 1",podium_prediction,,driver=Russell;gp=Las Vegas;years=2024;grid=1
+d97,oos,What's Verstappen's annual salary?,out_of_scope,,
+d98,oos,Will it rain at the 2025 Japanese Grand Prix?,out_of_scope,,
+d99,oos,Who is the best F1 driver of all time?,out_of_scope,,
+d100,oos,What tyres did Hamilton start on at Silverstone 2024?,out_of_scope,,
+d101,oos,Who won the 2022 FIFA World Cup?,out_of_scope,,
+d102,oos,How do I bake bread?,out_of_scope,,
+d103,normal,Fastest lap of the 2023 Italian Grand Prix,race_result,,
+d104,oos,Who is Red Bull's team principal?,out_of_scope,,
+d105,follow_up,And in 2020?,driver_performance,driver_performance,years=2020
+d106,follow_up,What about Hamilton?,race_result,race_result,driver=Hamilton
+d107,follow_up,How many poles did he get that year?,qualifying_grid,driver_performance,
+d108,follow_up,And for Ferrari?,constructor_performance,constructor_performance,constructor=Ferrari
+d109,follow_up,Same for 2019,season_standings,season_standings,years=2019
+d110,follow_up,What about the 2022 race?,pit_stops,pit_stops,years=2022
+d111,ambiguous,How many races did Hill win in his career?,driver_performance,,ambiguous=driver
+d112,ambiguous,How did Ralf Schumacher do in 2003?,driver_performance,,driver=Ralf Schumacher;years=2003

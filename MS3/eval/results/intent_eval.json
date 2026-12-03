@@ -1,0 +1,84 @@
+{
+  "tuned": {
+    "min_score": 0.3,
+    "margin": 0.0
+  },
+  "rule": {
+    "dev_accuracy": 0.714,
+    "test_accuracy": 0.636,
+    "test_abstentions": 21,
+    "test_by_kind": {
+      "ambiguous": {
+        "n": 3,
+        "accuracy": 0.667
+      },
+      "follow_up": {
+        "n": 6,
+        "accuracy": 1.0
+      },
+      "normal": {
+        "n": 60,
+        "accuracy": 0.617
+      },
+      "oos": {
+        "n": 8,
+        "accuracy": 0.5
+      }
+    }
+  },
+  "embedding_default": {
+    "dev_accuracy": 0.629,
+    "test_accuracy": 0.455,
+    "test_abstentions": 24,
+    "test_by_kind": {
+      "ambiguous": {
+        "n": 3,
+        "accuracy": 0.667
+      },
+      "follow_up": {
+        "n": 6,
+        "accuracy": 0.5
+      },
+      "normal": {
+        "n": 60,
+        "accuracy": 0.45
+      },
+      "oos": {
+        "n": 8,
+        "accuracy": 0.375
+      }
+    }
+  },
+  "embedding_tuned": {
+    "dev_accuracy": 0.686,
+    "test_accuracy": 0.558,
+    "test_abstentions": 3,
+    "test_by_kind": {
+      "ambiguous": {
+        "n": 3,
+        "accuracy": 0.667
+      },
+      "follow_up": {
+        "n": 6,
+        "accuracy": 0.167
+      },
+      "normal": {
+        "n": 60,
+        "accuracy": 0.633
+      },
+      "oos": {
+        "n": 8,
+        "accuracy": 0.25
+      }
+    }
+  },
+  "entities": {
+    "checked": 100,
+    "all_correct": 100,
+    "accuracy": 1.0
+  },
+  "sizes": {
+    "dev": 35,
+    "test": 77
+  }
+}

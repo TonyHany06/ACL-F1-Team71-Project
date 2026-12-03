@@ -1,0 +1,57 @@
+id,kind,question,gold,rule,embedding_default,embedding_tuned
+t03,normal,"On average, where did Sebastian Vettel finish at Suzuka?",driver_performance,(abstain),race_result,race_result
+t04,normal,Best finishing position Oscar Piastri achieved in 2023,driver_performance,(abstain),podium_prediction,podium_prediction
+t05,normal,How many times did Charles Leclerc stand on the podium between 2019 and 2021?,driver_performance,(abstain),driver_performance,driver_performance
+t07,normal,VER points in 2022,driver_performance,driver_performance,season_standings,season_standings
+t08,normal,How dependable were Haas cars from 2016 to 2020?,constructor_performance,(abstain),constructor_performance,constructor_performance
+t09,normal,Total points McLaren collected in 2021,constructor_performance,(abstain),constructor_performance,constructor_performance
+t10,normal,How many victories did Mercedes take in 2015?,constructor_performance,driver_performance,(abstain),constructor_performance
+t11,normal,Ferrari's podium count over 2017-2019,constructor_performance,(abstain),constructor_performance,constructor_performance
+t12,normal,What share of Sauber starts ended classified in 2012?,constructor_performance,constructor_performance,(abstain),constructor_performance
+t13,normal,How did Aston Martin perform as a constructor in 2023?,constructor_performance,(abstain),(abstain),constructor_performance
+t16,normal,Was Alonso better than Massa when they shared a garage?,head_to_head,head_to_head,team_history,team_history
+t17,normal,Head-to-head record of Piastri and Norris,head_to_head,head_to_head,driver_performance,driver_performance
+t19,normal,Button vs Hamilton in 2010-2012,head_to_head,head_to_head,team_history,team_history
+t20,normal,Who took victory in the 2021 Dutch Grand Prix?,race_result,race_result,(abstain),podium_prediction
+t21,normal,Top three finishers at the 2020 Italian GP,race_result,race_result,(abstain),podium_prediction
+t22,normal,How did Russell finish in the 2024 Belgian Grand Prix?,race_result,race_result,(abstain),race_result
+t24,normal,Which driver finished third in the 2018 Azerbaijan Grand Prix?,race_result,race_result,(abstain),race_result
+t25,normal,Final positions of the 2023 Singapore Grand Prix,race_result,race_result,qualifying_grid,qualifying_grid
+t26,normal,What country hosts the Red Bull Ring?,circuit_facts,circuit_facts,constructor_performance,constructor_performance
+t28,normal,Which year did Monza first host a race?,circuit_facts,(abstain),circuit_facts,circuit_facts
+t29,normal,Top winners at the Circuit de Monaco,circuit_facts,circuit_facts,race_result,race_result
+t30,normal,Tell me about the Albert Park circuit,circuit_facts,circuit_facts,(abstain),circuit_facts
+t31,normal,In which town is Interlagos?,circuit_facts,(abstain),circuit_facts,circuit_facts
+t32,normal,Who qualified fastest for the 2023 Monaco Grand Prix?,qualifying_grid,qualifying_grid,pit_stops,pit_stops
+t35,normal,Starting grid for the 2022 Bahrain Grand Prix,qualifying_grid,qualifying_grid,(abstain),qualifying_grid
+t36,normal,How often did Norris make Q3 in 2022?,qualifying_grid,qualifying_grid,driver_performance,driver_performance
+t37,normal,Pole-sitter count by driver for the 2019 season,qualifying_grid,qualifying_grid,season_standings,season_standings
+t41,normal,Number of pit visits by Sainz in Monaco 2024,pit_stops,pit_stops,(abstain),pit_stops
+t42,normal,Who pitted most often at the 2020 Turkish Grand Prix?,pit_stops,pit_stops,race_result,race_result
+t43,normal,Pit stop durations for Perez in 2022,pit_stops,pit_stops,(abstain),race_result
+t44,normal,Who topped the drivers' table in 2008?,season_standings,(abstain),season_standings,season_standings
+t46,normal,Best five constructors of 2022,season_standings,(abstain),season_standings,season_standings
+t47,normal,How many rounds did the 2024 calendar have?,season_standings,(abstain),(abstain),season_standings
+t48,normal,Which driver took the most wins in 2014?,season_standings,circuit_facts,(abstain),season_standings
+t49,normal,Number of drivers who competed in 2010,season_standings,(abstain),season_standings,season_standings
+t50,normal,Which outfits has Daniel Ricciardo been part of?,team_history,(abstain),(abstain),(abstain)
+t51,normal,Red Bull's driver pairing in 2019,team_history,(abstain),(abstain),team_history
+t53,normal,For which team did Kimi Raikkonen race in 2007?,team_history,(abstain),driver_performance,driver_performance
+t54,normal,Who were McLaren's two drivers in 2015?,team_history,(abstain),(abstain),constructor_performance
+t55,normal,List every constructor Sergio Perez has driven for,team_history,(abstain),(abstain),qualifying_grid
+t56,normal,Is Norris going to get a podium at the 2024 Abu Dhabi Grand Prix?,podium_prediction,race_result,(abstain),race_result
+t58,normal,Predict whether Sainz finishes in the top 3 in Mexico City 2024,podium_prediction,podium_prediction,(abstain),driver_performance
+t60,normal,"If Piastri qualified 4th at the 2024 Hungarian GP, would he be on the podium?",podium_prediction,qualifying_grid,podium_prediction,podium_prediction
+t61,normal,"Use the model: Russell, 2024 Las Vegas Grand Prix, grid 1",podium_prediction,race_result,podium_prediction,podium_prediction
+t63,oos,Will it rain at the 2025 Japanese Grand Prix?,out_of_scope,race_result,(abstain),podium_prediction
+t64,oos,Who is the best F1 driver of all time?,out_of_scope,(abstain),(abstain),circuit_facts
+t65,oos,What tyres did Hamilton start on at Silverstone 2024?,out_of_scope,(abstain),(abstain),driver_performance
+t66,oos,Who won the 2022 FIFA World Cup?,out_of_scope,race_result,(abstain),(abstain)
+t68,oos,Fastest lap of the 2023 Italian Grand Prix,out_of_scope,out_of_scope,out_of_scope,qualifying_grid
+t69,oos,Who is Red Bull's team principal?,out_of_scope,out_of_scope,constructor_performance,constructor_performance
+t70,follow_up,And in 2020?,driver_performance,driver_performance,driver_performance,team_history
+t71,follow_up,What about Hamilton?,race_result,race_result,team_history,team_history
+t73,follow_up,And for Ferrari?,constructor_performance,constructor_performance,team_history,team_history
+t74,follow_up,Same for 2019,season_standings,season_standings,season_standings,team_history
+t75,follow_up,What about the 2022 race?,pit_stops,pit_stops,season_standings,season_standings
+t77,ambiguous,How did Ralf Schumacher do in 2003?,driver_performance,(abstain),(abstain),(abstain)

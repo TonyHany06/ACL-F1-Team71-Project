@@ -38,13 +38,17 @@ class EmbeddingIntentClassifier:
     def predict(self, text, rule_oos_gate=None):
         """Returns (label or None, best score, scores). None means: ask the user to rephrase."""
         s = self.intent_scores(text)
-        ranked = sorted(s.items(), key=lambda kv: -kv[1])
-        (best, b1), (_, b2) = ranked[0], ranked[1]
-        if b1 < self.min_score or b1 - b2 < self.margin:
-            # low or tied similarity: if the rule gate says out of scope (no F1 content), refuse; else ask to rephrase
-            if rule_oos_gate:
-                return "out_of_scope", b1, s
-            return None, b1, s
-        if best == "out_of_scope" and not rule_oos_gate:
-            return None, b1, s
-        return best, b1, s
+        label, b1 = decide(s, rule_oos_gate, self.min_score, self.margin)
+        return label, b1, s
+
+
+def decide(s, rule_oos_gate, min_score=MIN_SCORE, margin=MARGIN):
+    """Turn per-intent similarities into a label (or None). Separate so thresholds can be tuned on cached scores."""
+    ranked = sorted(s.items(), key=lambda kv: -kv[1])
+    (best, b1), (_, b2) = ranked[0], ranked[1]
+    if b1 < min_score or b1 - b2 < margin:
+        # low or tied similarity: if the rule gate says out of scope (no F1 content), refuse; else ask to rephrase
+        return ("out_of_scope" if rule_oos_gate else None), b1
+    if best == "out_of_scope" and not rule_oos_gate:
+        return None, b1
+    return best, b1

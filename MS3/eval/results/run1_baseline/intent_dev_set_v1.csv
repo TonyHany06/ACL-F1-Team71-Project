@@ -1,0 +1,36 @@
+id,kind,question,gold_intent,prev_intent,entity_check
+d01,normal,How many points did Gasly get in 2019?,driver_performance,,driver=Gasly;years=2019
+d02,normal,Career podiums for Button,driver_performance,,driver=Button
+d03,normal,Ricciardo's average result in 2018,driver_performance,,driver=Ricciardo;years=2018
+d04,normal,Williams points in 2015,constructor_performance,,constructor=Williams;years=2015
+d05,normal,How often did Renault cars finish in 2019?,constructor_performance,,constructor=Renault;years=2019
+d06,normal,Red Bull wins between 2010 and 2013,constructor_performance,,constructor=Red Bull;years=2010-2013
+d07,normal,Webber vs Vettel,head_to_head,,driver=Webber;driver=Vettel
+d08,normal,"Who beat whom more, Perez or Verstappen?",head_to_head,,driver=Perez;driver=Verstappen
+d09,normal,Bottas against Russell in shared races,head_to_head,,driver=Bottas;driver=Russell
+d10,normal,Winner of the 2017 Mexican Grand Prix,race_result,,gp=Mexican;years=2017
+d11,normal,Podium at Monaco 2019,race_result,,gp=Monaco;years=2019
+d12,normal,Where did Alonso come in the 2023 Bahrain Grand Prix?,race_result,,driver=Alonso;gp=Bahrain;years=2023
+d13,normal,Where is Zandvoort located?,circuit_facts,,circuit=Zandvoort
+d14,normal,How many races has Suzuka hosted?,circuit_facts,,circuit=Suzuka
+d15,normal,Most wins at Interlagos,circuit_facts,,circuit=Carlos Pace
+d16,normal,Poles for Hamilton in 2017,qualifying_grid,,driver=Hamilton;years=2017
+d17,normal,Qualifying results 2022 Saudi Arabian Grand Prix,qualifying_grid,,gp=Saudi Arabian;years=2022
+d18,normal,Who gained most places at the 2019 German GP?,qualifying_grid,,gp=German;years=2019
+d19,normal,Slowest pit stop in the 2021 British Grand Prix,pit_stops,,gp=British;years=2021
+d20,normal,Pit stops for Ocon in 2022,pit_stops,,driver=Ocon;years=2022
+d21,normal,Average stop at Monaco 2023,pit_stops,,gp=Monaco;years=2023
+d22,normal,2009 champion,season_standings,,years=2009
+d23,normal,Top 3 teams in 2018,season_standings,,years=2018
+d24,normal,How many races were held in 2016?,season_standings,,years=2016
+d25,normal,Teams Hulkenberg drove for,team_history,,driver=Hulkenberg
+d26,normal,Williams line-up 2020,team_history,,constructor=Williams;years=2020
+d27,normal,Who moved teams between 2023 and 2024?,team_history,,years=2023-2024
+d28,normal,Podium chances for Norris in Brazil 2024?,podium_prediction,,driver=Norris;years=2024
+d29,normal,Predict Verstappen at the 2024 Spanish Grand Prix from P1,podium_prediction,,driver=Verstappen;gp=Spanish;years=2024;grid=1
+d30,normal,Will Alonso get on the podium in Saudi Arabia 2023?,podium_prediction,,driver=Alonso;years=2023
+d31,oos,What's the price of a ticket to Monza?,out_of_scope,,
+d32,oos,Tell me about the Roman Empire,out_of_scope,,
+d33,oos,Who is Hamilton dating?,out_of_scope,,
+d34,follow_up,And in 2018?,constructor_performance,constructor_performance,years=2018
+d35,follow_up,What about Sainz?,head_to_head,head_to_head,driver=Sainz
