@@ -1,0 +1,17 @@
+# Secrets (never commit)
+config.txt
+.env
+.streamlit/secrets.toml
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Runtime logs
+logs/
+
+# Local-only files
+MS1/acl-ms1.zip
+MS2/Dataset/
+MS3/CLAUDE.md

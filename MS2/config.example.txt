@@ -1,0 +1,5 @@
+# Copy this file to config.txt (config.txt is not committed).
+URI=neo4j://127.0.0.1:7687
+USERNAME=neo4j
+PASSWORD=your-password
+# DATABASE=neo4j
