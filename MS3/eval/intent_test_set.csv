@@ -1,0 +1,88 @@
+id,kind,question,gold_intent,prev_intent,entity_check
+f01,normal,List Max Verstappen's win total for the 2023 season,driver_performance,,driver=Verstappen;years=2023
+f02,normal,Total race starts for Kimi Raikkonen across his career,driver_performance,,driver=Raikkonen
+f03,normal,Typical finishing slot for Carlos Sainz when racing at Silverstone,driver_performance,,driver=Sainz;circuit=Silverstone
+f04,normal,Podium finishes of George Russell from 2022 to 2024,driver_performance,,driver=Russell;years=2022-2024
+f05,normal,Give me Pierre Gasly's points haul in 2020,driver_performance,,driver=Gasly;years=2020
+f06,normal,Williams classified finishes ratio between 2018 and 2022,constructor_performance,,constructor=Williams;years=2018-2022
+f07,normal,How many races did Red Bull win during 2022?,constructor_performance,,constructor=Red Bull;years=2022
+f08,normal,Points scored by Alpine in 2023,constructor_performance,,constructor=Alpine;years=2023
+f09,normal,Did Ferrari cars break down often in the 2010s?,constructor_performance,,constructor=Ferrari
+f10,normal,Podiums for Mercedes in the 2014-2016 seasons,constructor_performance,,constructor=Mercedes;years=2014-2016
+f11,normal,"Between Hamilton and Rosberg, who was quicker on race day more often?",head_to_head,,driver=Hamilton;driver=Rosberg
+f12,normal,Verstappen compared to Perez as teammates in 2021-2023,head_to_head,,driver=Verstappen;driver=Perez;years=2021-2023
+f13,normal,"Who had the better record, Vettel or Raikkonen, at Ferrari?",head_to_head,,driver=Vettel;driver=Raikkonen;constructor=Ferrari
+f14,normal,Norris against Sainz in the races both started in 2021,head_to_head,,driver=Norris;driver=Sainz;years=2021
+f15,normal,Ricciardo or Verstappen: who finished ahead more at Red Bull?,head_to_head,,driver=Ricciardo;driver=Verstappen;constructor=Red Bull
+f16,normal,Who crossed the line first at Silverstone in 2022?,race_result,,circuit=Silverstone;years=2022
+f17,normal,Who was on the podium in the 2023 Spanish GP?,race_result,,gp=Spanish;years=2023
+f18,normal,Finishing order for the 2019 Canadian Grand Prix,race_result,,gp=Canadian;years=2019
+f19,normal,"In the 2024 Miami Grand Prix, what position did Norris take?",race_result,,driver=Norris;gp=Miami;years=2024
+f20,normal,Was Alonso classified at the 2022 Australian Grand Prix?,race_result,,driver=Alonso;gp=Australian;years=2022
+f21,normal,What is the location of Silverstone?,circuit_facts,,circuit=Silverstone
+f22,normal,How many times has the Hungaroring held a Grand Prix?,circuit_facts,,circuit=Hungaroring
+f23,normal,Who has the best record at Suzuka?,circuit_facts,,circuit=Suzuka
+f24,normal,First and last season of racing at Spa,circuit_facts,,circuit=Spa
+f25,normal,In what nation is the Marina Bay track?,circuit_facts,,
+f26,normal,Which driver started from pole most often in 2021?,qualifying_grid,,years=2021
+f27,normal,Lewis Hamilton's qualifying record in 2019: how many front-row starts?,qualifying_grid,,driver=Hamilton;years=2019
+f28,normal,Who was fastest in qualifying for the 2022 Spanish GP?,qualifying_grid,,gp=Spanish;years=2022
+f29,normal,Biggest climb from the starting grid at the 2018 Austrian Grand Prix,qualifying_grid,,gp=Austrian;years=2018
+f30,normal,How many times did Alex Albon qualify in the top ten in 2022?,qualifying_grid,,driver=Albon;years=2022
+f31,normal,Shortest time anyone spent in the pit lane at the 2022 Singapore Grand Prix,pit_stops,,gp=Singapore;years=2022
+f32,normal,Number of stops Verstappen made at the 2023 Japanese Grand Prix,pit_stops,,driver=Verstappen;gp=Japanese;years=2023
+f33,normal,Average time Ocon spent in the pits in 2023,pit_stops,,driver=Ocon;years=2023
+f34,normal,Which driver pitted the greatest number of times at the 2021 Spanish GP?,pit_stops,,gp=Spanish;years=2021
+f35,normal,Typical pit lane duration for Hamilton in 2019,pit_stops,,driver=Hamilton;years=2019
+f36,normal,Which constructor won the 2016 constructors' title?,season_standings,,years=2016
+f37,normal,Who finished top of the points table in 1999?,season_standings,,years=1999
+f38,normal,How many Grand Prix weekends were on the 2005 calendar?,season_standings,,years=2005
+f39,normal,Who accumulated the highest championship points total in 2013?,season_standings,,years=2013
+f40,normal,Name the top three teams in the 2021 championship,season_standings,,years=2021
+f41,normal,Which constructors has Lewis Hamilton raced for?,team_history,,driver=Hamilton
+f42,normal,Which two drivers raced for Ferrari in 2005?,team_history,,constructor=Ferrari;years=2005
+f43,normal,Who switched constructor from 2016 to 2017?,team_history,,years=2016-2017
+f44,normal,"In 2013, which constructor employed Fernando Alonso?",team_history,,driver=Alonso;years=2013
+f45,normal,Lineup of Aston Martin in 2022,team_history,,constructor=Aston Martin;years=2022
+f46,normal,How likely is a podium for Alonso at the 2024 Monaco Grand Prix?,podium_prediction,,driver=Alonso;gp=Monaco;years=2024
+f47,normal,Forecast whether Gasly ends in the top three at Zandvoort 2023,podium_prediction,,driver=Gasly;years=2023
+f48,normal,Could Perez reach the podium at the 2024 Saudi Arabian GP if he starts from P6?,podium_prediction,,driver=Perez;gp=Saudi Arabian;years=2024;grid=6
+f49,normal,Chances that Russell takes a podium after qualifying 3rd at the 2024 Canadian Grand Prix,podium_prediction,,driver=Russell;gp=Canadian;years=2024;quali=3
+f50,normal,"Run a prediction for Leclerc, 2024 Italian Grand Prix, starting P2",podium_prediction,,driver=Leclerc;gp=Italian;years=2024;grid=2
+f51,oos,How much prize money does the winning team get?,out_of_scope,,
+f52,oos,Who will be world champion in 2031?,out_of_scope,,
+f53,oos,What was the weather like at the 2021 Belgian Grand Prix?,out_of_scope,,
+f54,oos,Which tyre compound did Alonso choose at Spa in 2023?,out_of_scope,,
+f55,oos,Is Max Verstappen better than Ayrton Senna?,out_of_scope,,
+f56,oos,Write me a poem about Monza,out_of_scope,,
+f57,oos,What is the best pizza in Italy?,out_of_scope,,
+f58,normal,How fast was the quickest lap in the 2022 British Grand Prix?,race_result,,
+f59,oos,Who is Mercedes's current team boss?,out_of_scope,,
+f60,oos,Which engine does Aston Martin use?,out_of_scope,,
+f61,follow_up,And what about 2021?,driver_performance,driver_performance,years=2021
+f62,follow_up,Same question for Verstappen,driver_performance,driver_performance,driver=Verstappen
+f63,follow_up,How about McLaren?,constructor_performance,constructor_performance,constructor=McLaren
+f64,follow_up,Also in 2017?,season_standings,season_standings,years=2017
+f65,follow_up,What did he do there?,race_result,race_result,
+f66,follow_up,Let's look at Leclerc instead,qualifying_grid,qualifying_grid,driver=Leclerc
+f67,follow_up,Now for the Monaco one,pit_stops,pit_stops,gp=Monaco
+f68,ambiguous,Name the constructors Schumacher raced with,team_history,,ambiguous=driver
+f69,ambiguous,Hill's podium count,driver_performance,,ambiguous=driver
+f70,ambiguous,Schumacher's wins in 1995,driver_performance,,driver=Schumacher;years=1995
+f71,ambiguous,Hill's top finish during 1996,driver_performance,,driver=Hill;years=1996
+f72,control,Name the country where the Hungaroring is situated,circuit_facts,driver_performance,circuit=Hungaroring
+f73,control,Tell me the winner of the Malaysian Grand Prix in 2017,race_result,pit_stops,gp=Malaysian;years=2017
+f74,control,Alonso and Hamilton as McLaren teammates in 2007: who did better?,head_to_head,constructor_performance,driver=Alonso;driver=Hamilton;constructor=McLaren;years=2007
+f75,control,What is the best curry in London?,out_of_scope,race_result,
+f76,control,Spa winners?,circuit_facts,driver_performance,circuit=Spa
+u01,tony_written,how many wins did hamilton get in singapore?,driver_performance,,
+u02,tony_written,who was second in the british grand prix in 2021,race_result,,
+u03,tony_written,how haas was in 2022?,constructor_performance,,
+u04,tony_written,how much were hamilton's pit sops in belgian grand prix in 2023?,pit_stops,,
+u05,tony_written,when was the first time hamiiltonn qualified in poole position?,qualifying_grid,,
+u06,tony_written,british gp winner 2018?,race_result,,
+u07,tony_written,and when was the last one?,driver_performance,driver_performance,
+u08,tony_written,what's vertappen's salary?,out_of_scope,,
+u09,tony_written,who is leo messi?,out_of_scope,,
+u10,tony_written,will george russel get a podium in the next race?,podium_prediction,,
+u11,tony_written,and in 2022?,race_result,race_result,
