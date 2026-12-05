@@ -1,0 +1,29 @@
+{
+  "rule": {
+    "rule_min": 2,
+    "rule_margin": 1,
+    "hybrid_rule_min": 4,
+    "hybrid_rule_margin": 2,
+    "emb_min": 0.45,
+    "emb_margin": 0.03,
+    "followup_kw": 2
+  },
+  "embedding": {
+    "rule_min": 2,
+    "rule_margin": 1,
+    "hybrid_rule_min": 4,
+    "hybrid_rule_margin": 2,
+    "emb_min": 0.45,
+    "emb_margin": 0.02,
+    "followup_kw": 2
+  },
+  "hybrid": {
+    "rule_min": 2,
+    "rule_margin": 1,
+    "hybrid_rule_min": 3,
+    "hybrid_rule_margin": 1,
+    "emb_min": 0.45,
+    "emb_margin": 0.02,
+    "followup_kw": 2
+  }
+}

@@ -18,6 +18,9 @@ from nlu.intents import EXAMPLES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 THRESHOLD = 0.8
+# Tony's own questions that overlap with dev by construction; reported, kept on purpose, never a failure.
+KNOWN_OVERLAP = {"u01": "known overlap, tony_written, kept on purpose",
+                 "u11": "known overlap, tony_written, kept on purpose"}
 YEAR = re.compile(r"^(19[5-9]\d|20[0-4]\d)$")
 
 
@@ -91,10 +94,16 @@ def check(test_rows, dev_rows, masker, threshold=THRESHOLD):
 def main():
     test, dev = load("intent_test_set.csv"), load("intent_dev_set.csv")
     flagged = check(test, dev, Masker())
-    print(f"test rows: {len(test)}  dev rows: {len(dev)}  threshold: ratio >= {THRESHOLD}  flagged: {len(flagged)}")
-    for fid, kind, q, m, ratio, src, rm in flagged:
-        print(f"{fid} [{kind}] {q}\n    masked : {m}\n    matches: {rm}   ({src}, ratio {ratio})")
-    return 1 if flagged else 0
+    known = [f for f in flagged if f[0] in KNOWN_OVERLAP]
+    bad = [f for f in flagged if f[0] not in KNOWN_OVERLAP]
+    print(f"test rows: {len(test)}  dev rows: {len(dev)}  threshold: ratio >= {THRESHOLD}  "
+          f"flagged: {len(bad)}  known overlap: {len(known)}")
+    for fid, kind, q, m, ratio, src, rm in bad:
+        print(f"FLAGGED {fid} [{kind}] {q}\n    masked : {m}\n    matches: {rm}   ({src}, ratio {ratio})")
+    for fid, kind, q, m, ratio, src, rm in known:
+        print(f"{fid}: {KNOWN_OVERLAP[fid]} ({q!r} ~ {rm!r}, {src}, ratio {ratio})")
+    print("RESULT:", "FAIL" if bad else "PASS")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

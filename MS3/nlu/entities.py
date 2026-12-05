@@ -41,6 +41,7 @@ class Entities:
     quali_pos: int = None                                # prediction only: 'qualified 2nd'
     team_scope: bool = False                             # 'team', 'constructor' words: standings by team
     unresolved_names: list = field(default_factory=list) # capitalised words that look like names but match nothing
+    masked: str = None                                   # message with names replaced: DRIVER, TEAM, CIRCUIT, RACE, YEAR
 
     def to_dict(self):
         return asdict(self)
@@ -164,6 +165,7 @@ class EntityExtractor:
         orig_tokens = re.findall(r"[A-Za-z0-9]+", _ascii(text).replace("&", " and "))
         tokens = [w.lower() for w in orig_tokens]
         used = [False] * len(tokens)
+        tags = [None] * len(tokens)                      # placeholder per token, for the masked text
         driver_mentions, constructor_hits, circuit_hits, gp_hits = [], [], [], []
 
         # 3-letter driver codes typed in capitals: 'VER', 'HAM'
@@ -171,6 +173,7 @@ class EntityExtractor:
             if len(w) == 3 and w.isupper() and w in g.driver_codes:
                 driver_mentions.append((w, g.driver_codes[w]))
                 used[i] = True
+                tags[i] = "DRIVER"
 
         for n in range(self.max_n, 0, -1):
             for i in range(0, len(tokens) - n + 1):
@@ -181,15 +184,16 @@ class EntityExtractor:
                     continue
                 nxt = " ".join(tokens[i + n:i + n + 2])
                 is_gp_context = nxt.startswith("grand prix") or nxt.startswith("gp")
-                hit = False
+                hit, tag = False, None
                 if phrase in g.gp_names and (is_gp_context or phrase in GP_STRONG):
-                    gp_hits.append(g.gp_names[phrase]); hit = True
+                    gp_hits.append(g.gp_names[phrase]); hit = True; tag = "RACE"
                     if is_gp_context:
                         k = 2 if nxt.startswith("grand prix") else 1
                         for j in range(i + n, min(len(tokens), i + n + k)):
                             used[j] = True
+                            tags[j] = "RACE"
                 if phrase in g.circuit_phrases and not is_gp_context:
-                    circuit_hits.append((phrase, g.circuit_phrases[phrase])); hit = True
+                    circuit_hits.append((phrase, g.circuit_phrases[phrase])); hit = True; tag = tag or "CIRCUIT"
                 is_driver = phrase in g.driver_phrases
                 if is_driver and n == 1 and phrase in COMMON_WORD_SURNAMES and not orig_tokens[i][0].isupper():
                     is_driver = False
@@ -198,12 +202,13 @@ class EntityExtractor:
                     big = max(g.constructor_entries.get(c, 0) for c in g.constructor_phrases[phrase]) >= 300
                     is_driver, is_con = (not big), big
                 if is_con:
-                    constructor_hits.append((phrase, g.constructor_phrases[phrase])); hit = True
+                    constructor_hits.append((phrase, g.constructor_phrases[phrase])); hit = True; tag = tag or "TEAM"
                 elif is_driver and not (hit and n == 1):
-                    driver_mentions.append((phrase, g.driver_phrases[phrase])); hit = True
+                    driver_mentions.append((phrase, g.driver_phrases[phrase])); hit = True; tag = tag or "DRIVER"
                 if hit:
                     for j in range(i, i + n):
                         used[j] = True
+                        tags[j] = tag
 
         # fuzzy match for typos in surnames (only longer tokens that are not common words)
         for i, w in enumerate(tokens):
@@ -213,6 +218,7 @@ class EntityExtractor:
             if close:
                 driver_mentions.append((w, self.fuzzy_surnames[close[0]]))
                 used[i] = True
+                tags[i] = "DRIVER"
             elif orig_tokens[i][0].isupper() and i > 0:
                 e.unresolved_names.append(orig_tokens[i])
 
@@ -237,7 +243,12 @@ class EntityExtractor:
                 e.ambiguous_circuit = {"mention": mention, "candidates": sorted(cands)[:6]}
         if gp_hits:
             e.gp = gp_hits[0]
+        e.masked = _mask(tokens, tags)
         return e
+
+    def mask(self, text):
+        """'How did Hamilton do at the 2021 British GP?' -> 'how did DRIVER do at the YEAR RACE'."""
+        return self.extract(text).masked
 
     # ---------- labels for the interface ----------
     def describe(self, e):
@@ -258,6 +269,17 @@ class EntityExtractor:
         if e.quali_pos:
             out["qualifying"] = e.quali_pos
         return out
+
+
+def _mask(tokens, tags):
+    out = []
+    for w, tag in zip(tokens, tags):
+        if tag is None and re.fullmatch(YEAR, w):
+            tag = "YEAR"
+        piece = tag or w
+        if not (tag and out and out[-1] == piece):     # 'Lewis Hamilton' -> one DRIVER, 'British Grand Prix' -> one RACE
+            out.append(piece)
+    return " ".join(out)
 
 
 # GP keys that may be matched without the words 'grand prix' (unambiguous place names)
