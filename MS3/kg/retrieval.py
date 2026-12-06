@@ -20,6 +20,13 @@ ASK = {
 }
 
 
+# Question wording that changes which template answers (general word families, not question copies).
+WIN_WORD = re.compile(r"\b(win|wins|won|winning|victory|victories)\b")
+WHEN_WORD = re.compile(r"\b(when|what year|which years?|which seasons?|in which (year|season)s?|first|last|latest|"
+                       r"most recent|recently|years?)\b")
+FASTEST_LAP = re.compile(r"\b(fastest|quickest|best) lap\b")
+
+
 @dataclass
 class Plan:
     templates: list = field(default_factory=list)   # template ids, run in order
@@ -32,7 +39,11 @@ def plan(intent, slots, question=""):
     has = lambda k: slots.get(k) is not None
     single_season = has("year_from") and slots.get("year_from") == slots.get("year_to")
     if intent == "driver_performance":
-        return Plan(["driver_stats"]) if has("driver_id") else Plan(missing="driver_id")
+        if not has("driver_id"):
+            return Plan(missing="driver_id")
+        if WIN_WORD.search(q) and WHEN_WORD.search(q):
+            return Plan(["driver_wins"])           # "when did he last win at Spa?", "in which years did he win?"
+        return Plan(["driver_stats"])
     if intent == "constructor_performance":
         return Plan(["constructor_stats"]) if has("constructor_id") else Plan(missing="constructor_id")
     if intent == "head_to_head":
@@ -42,7 +53,11 @@ def plan(intent, slots, question=""):
             return Plan(missing="driver2_id")
         return Plan(["h2h_teammates"], fallbacks={"h2h_teammates": "h2h_any"})
     if intent == "race_result":
-        return Plan(["race_result"]) if has("race_id") else Plan(missing=slots.get("_race_missing") or "race_id")
+        if not has("race_id"):
+            return Plan(missing=slots.get("_race_missing") or "race_id")
+        if FASTEST_LAP.search(q):
+            return Plan(["race_fastest_lap", "race_result"])   # the fastest-lap holder may be outside the top 10
+        return Plan(["race_result"])
     if intent == "circuit_facts":
         return Plan(["circuit_info", "circuit_winners"]) if has("circuit_id") else Plan(missing="circuit_id")
     if intent == "qualifying_grid":

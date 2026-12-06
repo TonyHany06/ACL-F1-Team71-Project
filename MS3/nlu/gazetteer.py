@@ -180,6 +180,17 @@ class Gazetteer:
         r = self.races[(self.races["name"] == gp_name) & (self.races["year"] == year)]
         return r.sort_values("round")
 
+    def gp_circuits(self, gp_name, year_from=None, year_to=None):
+        """CircuitIds that hosted this Grand Prix name (optionally only in a year range), sorted by number of races.
+        Singapore Grand Prix -> [15]; British Grand Prix -> [Silverstone, Brands Hatch, Aintree]."""
+        r = self.races[self.races["name"] == gp_name]
+        if year_from is not None:
+            r = r[r["year"] >= year_from]
+        if year_to is not None:
+            r = r[r["year"] <= year_to]
+        counts = r.groupby("circuitId").size().sort_values(ascending=False)
+        return [int(c) for c in counts.index]
+
     def races_by_circuit_year(self, circuit_id, year):
         r = self.races[(self.races["circuitId"] == circuit_id) & (self.races["year"] == year)]
         return r.sort_values("round")

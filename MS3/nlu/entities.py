@@ -42,6 +42,7 @@ class Entities:
     team_scope: bool = False                             # 'team', 'constructor' words: standings by team
     unresolved_names: list = field(default_factory=list) # capitalised words that look like names but match nothing
     masked: str = None                                   # message with names replaced: DRIVER, TEAM, CIRCUIT, RACE, YEAR
+    relative_race: bool = False                          # 'the next race', 'this weekend's Grand Prix': no race can be resolved
 
     def to_dict(self):
         return asdict(self)
@@ -56,6 +57,11 @@ def _ascii(text):
 
 
 YEAR = r"(19[5-9]\d|20[0-4]\d)"
+
+# 'the next race', 'upcoming Grand Prix', "this weekend's race", 'tomorrow's GP': the data has no calendar of
+# future races, so the assistant must ask which race is meant instead of guessing.
+RELATIVE_RACE = re.compile(r"\b(next|upcoming|coming|following|this weekend s?|today s|tomorrow s|current|latest|"
+                           r"forthcoming|this season s)\s+(race|grand prix|gp|round|event|weekend)\b")
 
 
 def extract_years(text):
@@ -160,6 +166,7 @@ class EntityExtractor:
         e.quali_pos = extract_quali(text)
         t_norm = norm(text)
         e.pronoun = bool(re.search(r"\b(he|his|him|himself)\b", t_norm))
+        e.relative_race = bool(RELATIVE_RACE.search(t_norm))
         e.team_scope = bool(re.search(r"\b(team|teams|constructor|constructors)\b", t_norm))
 
         orig_tokens = re.findall(r"[A-Za-z0-9]+", _ascii(text).replace("&", " and "))

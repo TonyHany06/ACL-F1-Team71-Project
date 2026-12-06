@@ -19,12 +19,16 @@ NONE = {"driver_id": None, "driver2_id": None, "constructor_id": None, "circuit_
 CASES = [
     ("driver_stats", {"driver_id": 844, "year_from": 2022, "year_to": 2022}, "Leclerc 2022"),
     ("driver_stats", {"driver_id": 1, "circuit_id": 9, "year_to": 2019}, "Hamilton at Silverstone before 2020"),
+    ("driver_stats", {"driver_id": 1, "circuit_id": 15}, "Hamilton at Singapore (wins must be 4, not 105)", {"wins": 4}),
+    ("driver_wins", {"driver_id": 1, "circuit_id": 15}, "Hamilton's wins at Singapore",
+     {"wins": 4, "first_win": 2009, "last_win": 2018, "win_years": [2009, 2014, 2017, 2018]}),
     ("constructor_stats", {"constructor_id": 3, "year_from": 2014, "year_to": 2021}, "Williams 2014-2021"),
     ("h2h_teammates", {"driver_id": 846, "driver2_id": 817, "constructor_id": 1}, "Norris vs Ricciardo at McLaren"),
     ("h2h_teammates", {"driver_id": 1, "driver2_id": 822}, "Hamilton vs Bottas (MS2 Q3: Mercedes 100 / 75 / 25)"),
     ("h2h_any", {"driver_id": 830, "driver2_id": 1, "year_from": 2021, "year_to": 2021}, "Verstappen vs Hamilton 2021"),
     ("race_result", {"race_id": 1020}, "2019 German GP"),
     ("race_result", {"race_id": 1020, "driver_id": 1}, "Hamilton at 2019 German GP"),
+    ("race_fastest_lap", {"race_id": 1020}, "2019 German GP fastest laps (rank 1..3)", {"fastest_lap_rank": 1}),
     ("circuit_info", {"circuit_id": 14}, "Monza"),
     ("circuit_winners", {"circuit_id": 9}, "Silverstone winners"),
     ("quali_race", {"race_id": 1065}, "2021 Italian GP qualifying"),
@@ -50,13 +54,18 @@ def main():
     rt = Retriever(g)
     report, ok = [], True
     covered = set()
-    for tid, params, label in CASES:
+    for case in CASES:
+        tid, params, label = case[:3]
+        expect = case[3] if len(case) > 3 else {}
         slots = {**NONE, **params}
         covered.add(tid)
         try:
             res = rt.run_template(tid, slots)
             n_nodes = len(res.subgraph["nodes"]) if res.subgraph else 0
             status = "OK" if res.rows else "EMPTY"
+            wrong = {k: (res.rows[0].get(k), v) for k, v in expect.items() if res.rows and res.rows[0].get(k) != v}
+            if wrong:
+                raise AssertionError(f"expected values differ (got, expected): {wrong}")
             print(f"{status:5} {tid:22} {len(res.rows):3} rows {res.ms:7.0f} ms  graph nodes {n_nodes:3}  {label}")
             report.append({"template": tid, "label": label, "status": status, "params": params, "rows": res.rows,
                            "subgraph_nodes": n_nodes, "subgraph_error": (res.subgraph or {}).get("error"), "ms": res.ms})

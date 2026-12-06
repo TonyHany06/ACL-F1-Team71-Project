@@ -63,6 +63,28 @@ RETURN {DRIVER_NAME} AS driver, races, points, wins, podiums, starts_from_pole,
           "(dropped scores before 1991, shared drives). avg_finish_position uses the classified finishing order "
           "including retirements."))
 
+add(Template(
+    "driver_wins", "driver_performance",
+    "When a driver won: number of wins, first and last win, and the seasons of the wins, optionally at one circuit.",
+    f"""MATCH (d:Driver {{driverId: $driver_id}})<-[:BY_DRIVER]-(r:Result {{position: 1}})-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)
+MATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)
+WHERE {YEARS.format(s='s')} AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id)
+WITH d, s.year AS yr, count(DISTINCT ra) AS n, collect(DISTINCT ci.circuit_name)[0] AS circuit_name
+ORDER BY yr ASC
+WITH d, sum(n) AS wins, min(yr) AS first_win, max(yr) AS last_win, collect(yr) AS win_years, collect(circuit_name)[0] AS circuit_name
+RETURN {DRIVER_NAME} AS driver, CASE WHEN $circuit_id IS NULL THEN 'all circuits' ELSE circuit_name END AS circuit,
+       wins, first_win, last_win, win_years""",
+    required=["driver_id"], optional=["year_from", "year_to", "circuit_id"], hops=3,
+    graph_cypher=f"""MATCH (d:Driver {{driverId: $driver_id}})<-[:BY_DRIVER]-(r:Result {{position: 1}})-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)
+MATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)
+WHERE {YEARS.format(s='s')} AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id)
+WITH d, r, ra, ci ORDER BY ra.date DESC LIMIT 5
+MATCH p = (d)<-[:BY_DRIVER]-(r)-[:FOR_RACE]->(ra)-[:AT_CIRCUIT]->(ci)
+RETURN [p] AS paths""",
+    scope="Wins are race results with position 1 (no sprint races). win_years lists each season with a win once, in "
+          "order (a driver who won twice in a season shows it once while wins counts both). The subgraph shows the 5 "
+          "most recent wins."))
+
 # ------------------------------------------------------------------ constructor performance
 add(Template(
     "constructor_stats", "constructor_performance",
@@ -137,7 +159,9 @@ MATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)
 MATCH (r)-[:HAS_STATUS]->(st:Status)
 RETURN ra.year AS season, ra.name AS race, toString(ra.date) AS date, ci.circuit_name AS circuit,
        r.positionOrder AS finish_order, r.positionText AS position, d.forename + ' ' + d.surname AS driver,
-       c.constructor_name AS constructor, r.grid AS grid, r.points AS points, st.status AS status
+       c.constructor_name AS constructor, r.grid AS grid, r.points AS points, st.status AS status,
+       r.fastestLap AS fastest_lap_lap, r.rank AS fastest_lap_rank, r.fastestLapTime AS fastest_lap_time,
+       r.fastestLapSpeed AS fastest_lap_speed
 ORDER BY r.positionOrder ASC LIMIT 10""",
     required=["race_id"], optional=["driver_id"], hops=2,
     graph_cypher="""MATCH (ra:Race {raceId: $race_id})<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)
@@ -147,7 +171,23 @@ MATCH p2 = (r)-[:FOR_CONSTRUCTOR]->(:Constructor)
 MATCH p3 = (ra)-[:IN_SEASON]->(:Season)
 RETURN [p1, p2, p3] AS paths LIMIT 3""",
     scope="Race-result data only. position 'R' means retired, 'D' disqualified, 'W' withdrew, 'N' not classified. "
-          "grid 0 means the car started from the pit lane or had no grid slot."))
+          "grid 0 means the car started from the pit lane or had no grid slot. fastest_lap_* columns (the lap on which "
+          "the driver's fastest lap was set, its rank among all drivers, time and average speed in km/h) exist from "
+          "2004 onwards and are empty before; rank 1 = the race's fastest lap; rank 0 means the driver has no recorded fastest lap."))
+
+add(Template(
+    "race_fastest_lap", "race_result",
+    "The drivers with the fastest laps of one race (ranks 1-3).",
+    """MATCH (ci:Circuit)<-[:AT_CIRCUIT]-(ra:Race {raceId: $race_id})<-[:FOR_RACE]-(r:Result)-[:BY_DRIVER]->(d:Driver)
+WHERE r.rank >= 1 AND r.rank <= 3 AND ($driver_id IS NULL OR d.driverId = $driver_id)
+MATCH (r)-[:FOR_CONSTRUCTOR]->(c:Constructor)
+RETURN ra.year AS season, ra.name AS race, r.rank AS fastest_lap_rank, d.forename + ' ' + d.surname AS driver,
+       c.constructor_name AS constructor, r.fastestLapTime AS fastest_lap_time, r.fastestLapSpeed AS fastest_lap_speed,
+       r.fastestLap AS fastest_lap_lap
+ORDER BY r.rank ASC LIMIT 3""",
+    required=["race_id"], optional=["driver_id"], hops=2,
+    scope="Fastest-lap data exists from 2004 onwards (no rows before); drivers with no recorded lap (rank 0) are left out. rank 1 is the fastest lap of the race. Speeds are "
+          "average km/h over that lap; the time is the lap time. Ranks come from the results data, not from lap-by-lap timing."))
 
 # ------------------------------------------------------------------ circuit facts
 add(Template(
