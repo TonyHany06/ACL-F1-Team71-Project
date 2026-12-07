@@ -11,7 +11,7 @@ Update at the end of every step.
 | "The user either asks the chat about a driver, which opens the prediction view with the extracted details pre-filled, or enters the pre-race features directly." | `prediction/`, `app.py` | missing (steps 5, 6) |
 | "You CANNOT rename or remove any label or relationship already in the Milestone 2 schema." | `kg/templates.py` only reads the MS2 schema; README statement | partial (no schema change made; README line pending, step 8) |
 | "compute those features from the Milestone 1 CSVs with the same leakage rules as Milestone 1" | `artifacts/features_2003_2024.csv` (MS1 `build_features`) | done for the artifact; the app lookup is missing (step 5) |
-| "Do not retrain the podium model inside the application. Load the saved model and its preprocessing from file." | `artifacts/podium_model.joblib`; loader in `prediction/` | partial (artifact verified; loader missing) |
+| "Do not retrain the podium model inside the application. Load the saved model and its preprocessing from file." | `prediction/bundle.py` | done (`prediction/bundle.py` loads the saved pipeline, asserts sklearn 1.9.1 and the 0.708 check record; no fit call anywhere; recomputed test PR-AUC 0.7082 vs MS1 0.708) |
 
 ## 1.a Intent classification
 | Spec sentence | Where | Status |
@@ -64,8 +64,8 @@ Update at the end of every step.
 ## 4 Podium prediction explainer
 | Spec sentence | Where | Status |
 |---|---|---|
-| Two input modes (chat pre-fill with grey defaults; manual features with type, range, help text; invalid -> refused, no probability) | `prediction/`, `app.py` | missing (steps 5, 6) |
-| "Return the podium probability and the class using the threshold you selected in Milestone 1" (0.2602) | bundle `threshold` | missing (loader) |
+| Two input modes (chat pre-fill with grey defaults; manual features with type, range, help text; invalid -> refused, no probability) | `prediction/`, `eval/prediction_check.py`; form in `app.py` (step 6) | partial (backend done: `prediction/spec.py` types/ranges/units/help/defaults from the bundle, `validate.py` refuses bad input with named ranges, `features.py` lookup for pre-fill; tested by `eval/prediction_check.py`; the forms and grey defaults = step 6) |
+| "Return the podium probability and the class using the threshold you selected in Milestone 1" (0.2602) | bundle `threshold` | done in code (`prediction/predict.py`: probability, is_podium at 0.2602; parity with the raw pipeline 0.0 difference on 20 rows); display = step 6 |
 | "Compute the local explanation (SHAP and/or LIME) live ... with the same explainer setup you used in Milestone 1." | bundle `shap_background`, `lime_train` | missing |
 | Explanation prompt: feature values, strongest +/- contributions, SHAP global findings, pre-race graph facts strictly before the race date | templates `pre_driver_circuit`, `pre_constructor_form`, `pre_driver_season` | partial (templates ran; prompt missing) |
 | "Not present a feature contribution as a cause"; "Do not invent a feature, a value, or a fact" | prompt + evaluation (causal-language flag) | missing |
