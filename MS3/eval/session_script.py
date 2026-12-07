@@ -99,6 +99,27 @@ def main():
     s = Session(res, logger)
     t = say(s, "How reliable was Haas in 2010?")
     check("empty -> 'no data' message", t.kind == "empty" and "no data" in t.answer.lower())
+    check("cache after the empty turn has no Haas and no 2010",
+          "constructor" not in t.cache and "seasons" not in t.cache)
+    t = say(s, "hamilton wins at singapor")
+    check("short new question: Hamilton + circuit 15, no Haas, no 2010 (typo 'singapor' fixed)",
+          t.kind == "answer" and t.slots["driver_id"] == 1 and t.slots["circuit_id"] == 15
+          and t.slots["constructor_id"] is None and t.slots["year_from"] is None)
+    t = say(s, "ok")
+    check("'ok' -> rephrase, no retrieval", t.kind == "rephrase" and not t.results)
+    t = say(s, "q")
+    check("'q' -> rephrase, no retrieval", t.kind == "rephrase" and not t.results)
+    t = say(s, "And in 2012?")
+    check("cache intact after rephrase turns (Hamilton, Singapore, 2012)",
+          t.slots["driver_id"] == 1 and t.slots["circuit_id"] == 15 and t.slots["year_from"] == 2012)
+
+    print("\n=== S7b short new question after an answered team question (bug found in manual chat)")
+    s = Session(res, logger)
+    t = say(s, "How reliable was Haas in 2018?")
+    check("Haas 2018 answered", t.kind == "answer" and t.slots["constructor_id"] is not None)
+    t = say(s, "hamilton wins at singapor")
+    check("new question: no inherited constructor/year", t.slots["driver_id"] == 1 and t.slots["circuit_id"] == 15
+          and t.slots["constructor_id"] is None and t.slots["year_from"] is None)
 
     print("\n=== S8 prediction hand-off")
     s = Session(res, logger)

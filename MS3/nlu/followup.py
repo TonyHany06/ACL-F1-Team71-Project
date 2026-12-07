@@ -65,9 +65,21 @@ def references(text):
     return out
 
 
+# a message that names a topic of its own is a question, not a bare continuation
+TOPIC_WORD = re.compile(r"\b(win|wins|won|winner|points?|podiums?|races?|poles?|stops?|pit|pits|finish|finishes|finished|laps?|"
+                        r"results?|standings?|championships?|grid|teammates?|fastest|starts?|started|"
+                        r"dnfs?|retired|compare|versus|vs|better|average|best|worst|score|scored|entries|seasons?)\b|\b(qualif|reliab|retire|poles?)")
+
+
+def has_topic(text):
+    return bool(TOPIC_WORD.search(norm(text)))
+
+
 def is_elliptical(text):
-    """Elliptical follow-up ('And in 2020?', 'What about Norris?', very short): keep the whole cache and replace only
-    the named slot. A longer follow-up that points back with a pronoun ('When did he last win there?') is a reference
-    question instead: only the referenced slots come from the cache."""
+    """Bare continuation ('And in 2020?', 'What about Norris?', 'Norris?', '2021?'): keep the whole cache and replace only
+    the named slot. A message that names a topic of its own ('hamilton wins at singapor', 'When did he last win there?')
+    is a question: its slots come from the message (plus pronoun references), never from the whole cache."""
     t = norm(text)
-    return bool(START_CUE.search(t) or ANY_CUE.search(t) or len(t.split()) <= SHORT_TOKENS)
+    if START_CUE.search(t) or ANY_CUE.search(t):
+        return True
+    return not has_topic(t)

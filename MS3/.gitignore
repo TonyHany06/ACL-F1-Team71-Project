@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 logs/
 .streamlit/secrets.toml
+try_chat.py

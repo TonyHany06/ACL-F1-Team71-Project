@@ -123,6 +123,10 @@ class EntityExtractor:
             s = norm(self.g.drivers.set_index("driverId").at[d, "surname"])
             if len(s) >= 5:
                 self.fuzzy_surnames.setdefault(s, set()).add(d)
+        # fuzzy targets for places: single-word circuit names and unambiguous GP names (not ordinary place words)
+        self.fuzzy_places = sorted(
+            k for k in set(self.g.circuit_phrases) | (set(self.g.gp_names) & GP_STRONG)
+            if " " not in k and len(k) >= 6 and k not in PLACE_FUZZY_EXCLUDE)
 
     # ---------- driver resolution ----------
     def resolve_drivers(self, candidates, year_from=None, year_to=None):
@@ -217,13 +221,23 @@ class EntityExtractor:
                         used[j] = True
                         tags[j] = tag
 
-        # fuzzy match for typos in surnames (only longer tokens that are not common words)
+        # fuzzy match for typos in surnames and place names (long tokens only, never common words)
         for i, w in enumerate(tokens):
             if used[i] or len(w) < 5 or w.isdigit() or w in FUZZY_SKIP or w in COMMON_WORD_SURNAMES:
                 continue
-            close = difflib.get_close_matches(w, list(self.fuzzy_surnames), n=1, cutoff=0.85)
-            if close:
-                driver_mentions.append((w, self.fuzzy_surnames[close[0]]))
+            d_close = difflib.get_close_matches(w, list(self.fuzzy_surnames), n=1, cutoff=0.85)
+            p_close = (difflib.get_close_matches(w, self.fuzzy_places, n=1, cutoff=0.86)
+                       if len(w) >= 6 and w not in self.fuzzy_places else [])
+            d_r = difflib.SequenceMatcher(None, w, d_close[0]).ratio() if d_close else 0
+            p_r = difflib.SequenceMatcher(None, w, p_close[0]).ratio() if p_close else 0
+            if p_r > d_r:
+                key = p_close[0]
+                if key in g.circuit_phrases:
+                    circuit_hits.append((key, g.circuit_phrases[key])); used[i] = True; tags[i] = "CIRCUIT"
+                elif key in g.gp_names:
+                    gp_hits.append(g.gp_names[key]); used[i] = True; tags[i] = "RACE"
+            elif d_close:
+                driver_mentions.append((w, self.fuzzy_surnames[d_close[0]]))
                 used[i] = True
                 tags[i] = "DRIVER"
             elif orig_tokens[i][0].isupper() and i > 0:
@@ -288,6 +302,11 @@ def _mask(tokens, tags):
             out.append(piece)
     return " ".join(out)
 
+
+# real places / words that are circuit keys but must not be typo-matched ('kent', 'george' ...)
+PLACE_FUZZY_EXCLUDE = {"george", "florida", "california", "nevada", "liverpool", "dallas", "phoenix", "riverside",
+                       "ontario", "americas", "charade", "casablanca", "berlin", "brussels", "madrid", "lisbon",
+                       "quebec", "detroit", "indianapolis", "valencia", "barcelona", "melbourne", "montreal"}
 
 # GP keys that may be matched without the words 'grand prix' (unambiguous place names)
 GP_STRONG = {"abu dhabi", "miami", "las vegas", "monaco", "qatar", "saudi arabian", "emilia romagna", "sao paulo",

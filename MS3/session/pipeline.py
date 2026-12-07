@@ -26,7 +26,7 @@ from kg.db import Graph
 from kg.retrieval import ASK, Retriever, plan
 from llm.prompts import direct_reading
 from nlu.entities import EntityExtractor
-from nlu.followup import is_elliptical, references
+from nlu.followup import has_topic, is_elliptical, references
 from nlu.gazetteer import get_gazetteer, norm
 from nlu.hybrid import IntentPipeline
 from nlu.intent_embed import EmbeddingIntentClassifier
@@ -183,6 +183,14 @@ class Session:
                 return turn
         ents = self.res.ext.extract(message)
         label, source = self.res.pipe.predict(message, ents, self.cache.intent)
+        if source == "follow_up":
+            refs = references(message)
+            has_content = (ents.any_entity() or ents.year_from or ents.grid or ents.quali_pos or refs
+                           or has_topic(message))
+            if not has_content:                              # 'ok', 'q', 'thanks': nothing to continue
+                return Turn(message, "rephrase", REPHRASE, source="abstain")
+            if not is_elliptical(message) and not refs:      # entity + topic word of its own: a new question
+                label, source = self.res.pipe.predict(message, ents, None)
         if label == "out_of_scope":
             return Turn(message, "refusal", REFUSAL, intent="out_of_scope", source=source)
         if label is None:
@@ -356,16 +364,16 @@ class Session:
         except Exception as err:                       # Neo4j stopped, timeout ...: never crash the chat
             return Turn(st.message, "error", f"{ERROR_GRAPH} ({type(err).__name__})", intent=st.intent,
                         source=st.source, entities=self._describe(st), slots=slots)
-        self._remember(st)
         if all(not r.rows for r in results):
+            # an empty result leaves the cache as it was: entities that led nowhere must not become sticky
             detail = self._describe_text(st)
             return Turn(st.message, "empty", NO_DATA + (f" (Looked for: {detail}.)" if detail else ""), intent=st.intent,
                         source=st.source, entities=self._describe(st), slots=slots, results=results)
+        self._remember(st)
         return Turn(st.message, "answer", direct_reading(results), intent=st.intent, source=st.source,
                     entities=self._describe(st), slots=slots, results=results, model="direct_reading")
 
     def _no_data(self, st, text):
-        self._remember(st)
         return Turn(st.message, "empty", text, intent=st.intent, source=st.source, entities=self._describe(st),
                     slots=self._slots(st))
 
