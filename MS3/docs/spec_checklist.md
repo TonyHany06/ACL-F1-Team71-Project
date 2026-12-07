@@ -7,7 +7,7 @@ Update at the end of every step.
 ## Overview and hard rules (page 1)
 | Spec sentence | Where | Status |
 |---|---|---|
-| "The system classifies the intent, extracts the entities, runs the matching Cypher query, and passes only the retrieved results to the language model." | `nlu/hybrid.py`, `nlu/entities.py`, `kg/retrieval.py`; pipeline glue = `session/pipeline.py` | partial (NLU + templates done; glue missing, step 3) |
+| "The system classifies the intent, extracts the entities, runs the matching Cypher query, and passes only the retrieved results to the language model." | `nlu/hybrid.py`, `nlu/entities.py`, `kg/retrieval.py`, `session/pipeline.py` | done (step 3b; scripted conversation passes; LLM step still missing) |
 | "The user either asks the chat about a driver, which opens the prediction view with the extracted details pre-filled, or enters the pre-race features directly." | `prediction/`, `app.py` | missing (steps 5, 6) |
 | "You CANNOT rename or remove any label or relationship already in the Milestone 2 schema." | `kg/templates.py` only reads the MS2 schema; README statement | partial (no schema change made; README line pending, step 8) |
 | "compute those features from the Milestone 1 CSVs with the same leakage rules as Milestone 1" | `artifacts/features_2003_2024.csv` (MS1 `build_features`) | done for the artifact; the app lookup is missing (step 5) |
@@ -18,8 +18,8 @@ Update at the end of every step.
 |---|---|---|
 | "Rule-based classification: keyword and pattern matching, including paraphrase patterns" | `nlu/intents.py: PATTERNS, RuleIntentClassifier` | done |
 | "Embedding similarity: embed the example phrasings of each intent once, then assign the message to the nearest intent by cosine similarity." | `nlu/intent_embed.py: EmbeddingIntentClassifier` (MiniLM, 16 masked examples/intent) | done |
-| "Use a minimum score and a margin: if the best score is below the minimum, or too close to the second-best intent, ask the user to rephrase instead of guessing." | `nlu/intent_embed.py: decide()`; tuned values in `nlu/intent_params.json`; the rephrase prompt itself is session behaviour | partial (abstention done; the rephrase message needs step 3) |
-| "Handle follow-ups: a follow-up that does not name a new intent keeps the cached intent." | `nlu/followup.py`, `nlu/hybrid.py`; test: 7/7 follow-ups + 5/5 controls | partial (detector tested on the intent set; session cache missing) |
+| "Use a minimum score and a margin: if the best score is below the minimum, or too close to the second-best intent, ask the user to rephrase instead of guessing." | `nlu/intent_embed.py: decide()`; tuned values in `nlu/intent_params.json`; the rephrase prompt itself is session behaviour | done (rephrase message in `session/pipeline.py: REPHRASE`, tested: abstain turn) |
+| "Handle follow-ups: a follow-up that does not name a new intent keeps the cached intent." | `session/pipeline.py`; `eval/session_script.py` (21 scripted turns, all PASS); `nlu/followup.py` | done (detector + session cache; script turns 'And in 2019?', 'What about Hamilton?') |
 | "A message must not be marked out of scope by similarity alone in the case of embedding similarity." | `decide()` + `IntentPipeline.predict` (OOS only from the rule gate) | done |
 | "Build a labelled set of at least 50 questions, at least 4 per intent, including out-of-scope questions. Phrase them differently from the examples used to build the classifiers." | `eval/intent_test_set.csv` (87 q), `eval/intent_dev_set.csv` (112 q), `eval/leakage_check.py` | done |
 | "Report accuracy and a confusion matrix for each approach, and justify which one you deploy." | `eval/results/run2/` (`test_results.json`, `confusion_test_*.png/.csv`); justification in `docs/ta_questions.md` Q1 | partial (numbers done; README/report justification pending, step 8) |
@@ -30,26 +30,26 @@ Update at the end of every step.
 |---|---|---|
 | Entity types: drivers, constructors, circuits, races (Grand Prix name and year), seasons or year ranges | `nlu/entities.py`, `nlu/gazetteer.py` | done (63/63 annotated test rows) |
 | "Accept a full name or surname, a constructor short name or compact alias (for example "redbull" or "mercedes amg"), and a circuit name or city." | `gazetteer.py: DRIVER_ALIASES, CONSTRUCTOR_ALIASES, circuit_phrases` | done (aliases checked on samples; no dedicated test per alias) |
-| "If a required entity is missing, or a name matches more than one driver (e.g. "Schumacher"), ask the user instead of guessing." | extraction returns `ambiguous_driver`; asking = `kg/retrieval.py: ASK` + session | partial (detection done; clarification turn missing) |
-| "Keep an entity cache for the session ... A follow-up reuses that cache and replaces only the slot the new message names." | `session/pipeline.py` | missing (step 3) |
-| "And in 2020?" / "What about Norris?" / "2021?" / "How many points did he score in 2019?" reuse the cache | follow-up detector done; slot replacement in session | partial (intent part only) |
-| "An out-of-domain question does not clear the cache." | `session/pipeline.py` | missing (step 3) |
+| "If a required entity is missing, or a name matches more than one driver (e.g. "Schumacher"), ask the user instead of guessing." | `session/pipeline.py`; `eval/session_script.py` (21 scripted turns, all PASS) | done (Schumacher -> 3 numbered options -> reply 'Ralf'; British GP -> circuit; missing race/year; empty-cache 'he' asks which driver) |
+| "Keep an entity cache for the session ... A follow-up reuses that cache and replaces only the slot the new message names." | `session/pipeline.py`; `eval/session_script.py` (21 scripted turns, all PASS) | done (`EntityCache`; elliptical = whole cache with one slot replaced, reference = only the referenced slots) |
+| "And in 2020?" / "What about Norris?" / "2021?" / "How many points did he score in 2019?" reuse the cache | `session/pipeline.py`; `eval/session_script.py` (21 scripted turns, all PASS) | done (scripted: Singapore chain, German GP chain; head-to-head second-driver replacement untested) |
+| "An out-of-domain question does not clear the cache." | `session/pipeline.py`; `eval/session_script.py` (21 scripted turns, all PASS) | done (script: weather question, cache unchanged, next 'And in 2018?' still works) |
 | "Show the cache in the interface so a follow-up is traceable." | `app.py` | missing (step 6) |
 
 ## 2 Graph retrieval layer
 | Spec sentence | Where | Status |
 |---|---|---|
-| "Support at least 10 question types (intents), with at least one in each row of the table" | 9 retrieval intents + prediction + OOS = 11; `kg/retrieval.py: plan` | done (all 25 templates ran on the graph: `logs/template_check.json`) |
+| "Support at least 10 question types (intents), with at least one in each row of the table" | 9 retrieval intents + prediction + OOS = 11; `kg/retrieval.py: plan` | done (24 templates in `kg/templates.py`: 21 question + 3 pre_*; all ran: `logs/template_check.json`) |
 | "At least three types must cross two or more hops" | driver_stats, constructor_stats, h2h, circuit_winners ... | partial (claimed in handoff notes; not re-verified here) |
 | "At least two types must take more than one entity." | h2h, driver_stats (circuit + years), race_result with driver | partial (same) |
 | "At least six of the ten must be new relative to the five Milestone 2 verification queries." | only constructor_stats, h2h_teammates, season_drivers, team_changes resemble MS2 | partial (same) |
-| "An out-of-scope intent ... receive a message saying that the assistant does not have the knowledge to answer them." | classifier done; the message is session behaviour | partial |
-| "A separate podium-prediction intent routes messages ... to the prediction path" | classifier done (5/5 + dev); routing = session | partial |
+| "An out-of-scope intent ... receive a message saying that the assistant does not have the knowledge to answer them." | classifier done; the message is session behaviour | done (refusal text, no retrieval trace, script turns) |
+| "A separate podium-prediction intent routes messages ... to the prediction path" | classifier done (5/5 + dev); routing = session | partial (hand-off with pre-filled driver/race/grid done and scripted; prediction view = steps 5-6) |
 | "Each intent must handle 4 different questions, not 4 paraphrases of the same question." | intent test set has 5-10 per intent; retrieval-side coverage per intent still to demonstrate | partial |
 | "Use query parameters and never concatenate user text into Cypher." | `kg/templates.py`, `kg/db.py` (parameters only) | done (by construction; code review item) |
 | "Return named columns. End each template with LIMIT or with an aggregation" | `kg/templates.py` | done |
-| "If the query returns no rows, say that the knowledge graph has no data for that question." | `session/pipeline.py` | missing (step 3) |
-| Note to do: `race_result` must return the fastest-lap fields (`fastestLap`, `rank`, `fastestLapTime`, `fastestLapSpeed`) because "fastest lap" questions are in scope | `kg/templates.py: race_result` | missing |
+| "If the query returns no rows, say that the knowledge graph has no data for that question." | `session/pipeline.py`; `eval/session_script.py` (21 scripted turns, all PASS) | done (script: Haas 2010 -> 'The knowledge graph has no data for that question.') |
+| Note to do: `race_result` must return the fastest-lap fields (`fastestLap`, `rank`, `fastestLapTime`, `fastestLapSpeed`) because "fastest lap" questions are in scope | `kg/templates.py: race_result` | done (columns added in step 3a; `race_fastest_lap` template; check in `eval/check_templates.py`) |
 
 ## 3 LLM layer
 | Spec sentence | Where | Status |
@@ -59,7 +59,7 @@ Update at the end of every step.
 | "compare zero-shot and few-shot prompting" | `llm/prompts.py: few_shot` | missing (step 7) |
 | "Keep your API key out of the repository" | `.env` ignored by `.gitignore`; `.env.example` | done (no key committed; secret check before every commit) |
 | "If a call fails, the interface shows only "API connection error". The answer then falls back to a direct reading of the retrieved results" | `llm/prompts.py: direct_reading`; wiring | partial (fallback text written; wiring missing) |
-| "Log every turn: the user message, the intent, the entities, the template, the Cypher, the retrieved results, the prompt, the answer, the model, the latency, and the token counts." | `session/logger.py` | missing (step 3) |
+| "Log every turn: the user message, the intent, the entities, the template, the Cypher, the retrieved results, the prompt, the answer, the model, the latency, and the token counts." | `session/logger.py` | done (`session/logger.py`; one JSON line per turn in git-ignored `logs/`; prompt/tokens null until step 4) |
 
 ## 4 Podium prediction explainer
 | Spec sentence | Where | Status |

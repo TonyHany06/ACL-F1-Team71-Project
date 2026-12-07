@@ -66,13 +66,15 @@ RETURN {DRIVER_NAME} AS driver, races, points, wins, podiums, starts_from_pole,
 add(Template(
     "driver_wins", "driver_performance",
     "When a driver won: number of wins, first and last win, and the seasons of the wins, optionally at one circuit.",
-    f"""MATCH (d:Driver {{driverId: $driver_id}})<-[:BY_DRIVER]-(r:Result {{position: 1}})-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)
-MATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)
+    f"""MATCH (d:Driver {{driverId: $driver_id}})
+OPTIONAL MATCH (cf:Circuit {{circuitId: $circuit_id}})
+OPTIONAL MATCH (d)<-[:BY_DRIVER]-(r:Result {{position: 1}})-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season),
+               (ra)-[:AT_CIRCUIT]->(ci:Circuit)
 WHERE {YEARS.format(s='s')} AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id)
-WITH d, s.year AS yr, count(DISTINCT ra) AS n, collect(DISTINCT ci.circuit_name)[0] AS circuit_name
+WITH d, cf, s.year AS yr, count(DISTINCT ra) AS n
 ORDER BY yr ASC
-WITH d, sum(n) AS wins, min(yr) AS first_win, max(yr) AS last_win, collect(yr) AS win_years, collect(circuit_name)[0] AS circuit_name
-RETURN {DRIVER_NAME} AS driver, CASE WHEN $circuit_id IS NULL THEN 'all circuits' ELSE circuit_name END AS circuit,
+WITH d, cf, sum(n) AS wins, min(yr) AS first_win, max(yr) AS last_win, collect(yr) AS win_years
+RETURN {DRIVER_NAME} AS driver, coalesce(cf.circuit_name, 'all circuits') AS circuit,
        wins, first_win, last_win, win_years""",
     required=["driver_id"], optional=["year_from", "year_to", "circuit_id"], hops=3,
     graph_cypher=f"""MATCH (d:Driver {{driverId: $driver_id}})<-[:BY_DRIVER]-(r:Result {{position: 1}})-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)
@@ -82,8 +84,8 @@ WITH d, r, ra, ci ORDER BY ra.date DESC LIMIT 5
 MATCH p = (d)<-[:BY_DRIVER]-(r)-[:FOR_RACE]->(ra)-[:AT_CIRCUIT]->(ci)
 RETURN [p] AS paths""",
     scope="Wins are race results with position 1 (no sprint races). win_years lists each season with a win once, in "
-          "order (a driver who won twice in a season shows it once while wins counts both). The subgraph shows the 5 "
-          "most recent wins."))
+          "order (a driver who won twice in a season shows it once while wins counts both). wins = 0 (and no years) means "
+          "no wins in the selected period. The subgraph shows the 5 most recent wins."))
 
 # ------------------------------------------------------------------ constructor performance
 add(Template(
