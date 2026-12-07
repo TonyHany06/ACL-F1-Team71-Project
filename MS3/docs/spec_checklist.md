@@ -54,12 +54,12 @@ Update at the end of every step.
 ## 3 LLM layer
 | Spec sentence | Where | Status |
 |---|---|---|
-| Prompt = persona + context (question, intent, entities, results) + task (only the context, exact numbers, say when insufficient, state scope) | `llm/prompts.py` | partial (written, never run) |
-| "Compare at least three models on the same prompts and the same retrieved context." | `llm_models.json`, `llm/clients.py`, `eval/` | missing (step 4/7) |
+| Prompt = persona + context (question, intent, entities, results) + task (only the context, exact numbers, say when insufficient, state scope) | `llm/prompts.py`, `llm/answer.py` | done for v1 zero-shot (ran on 9 intents x 2 models in `eval/llm_script.py`; few-shot / v2 not yet run) |
+| "Compare at least three models on the same prompts and the same retrieved context." | `llm_models.json`, `eval/llm_smoke.py`, `eval/llm_script.py` | partial (4 models configured and each smoke-tested once; 2 of them in `eval/llm_script.py`; the comparison with metrics = step 7) |
 | "compare zero-shot and few-shot prompting" | `llm/prompts.py: few_shot` | missing (step 7) |
 | "Keep your API key out of the repository" | `.env` ignored by `.gitignore`; `.env.example` | done (no key committed; secret check before every commit) |
-| "If a call fails, the interface shows only "API connection error". The answer then falls back to a direct reading of the retrieved results" | `llm/prompts.py: direct_reading`; wiring | partial (fallback text written; wiring missing) |
-| "Log every turn: the user message, the intent, the entities, the template, the Cypher, the retrieved results, the prompt, the answer, the model, the latency, and the token counts." | `session/logger.py` | done (`session/logger.py`; one JSON line per turn in git-ignored `logs/`; prompt/tokens null until step 4) |
+| "If a call fails, the interface shows only "API connection error". The answer then falls back to a direct reading of the retrieved results" | `llm/answer.py` | partial (done in the pipeline: `LLMAnswer.error` is exactly 'API connection error', text = `direct_reading`; tested with a wrong key and with the key removed; the interface display = step 6) |
+| "Log every turn: the user message, the intent, the entities, the template, the Cypher, the retrieved results, the prompt, the answer, the model, the latency, and the token counts." | `session/logger.py` | done (prompt, model, per-model latency, input/output tokens, fallback flag added in step 4b; verified by `eval/llm_script.py`; key never logged) |
 
 ## 4 Podium prediction explainer
 | Spec sentence | Where | Status |

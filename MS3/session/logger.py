@@ -41,9 +41,14 @@ class TurnLogger:
             "params": [r.params for r in results],
             "results": [{"template": r.template_id, "n_rows": len(r.rows), "rows": r.rows[:MAX_ROWS_LOGGED],
                          "note": r.note} for r in results],
-            "prompt": turn.prompt,                   # None until the LLM layer exists
+            "prompt": turn.prompt,                   # messages sent to the (first) model, JSON text; no key, no headers
             "answer": turn.answer,
             "model": turn.model,                     # "direct_reading" = facts read out without a language model
+            "llm": [{"model": m, "latency_ms": a.latency_ms, "input_tokens": a.input_tokens,
+                     "output_tokens": a.output_tokens, "fallback_used": a.fallback_used, "cached": a.cached,
+                     "error": a.error, "reason": a.reason, "answer": a.text}
+                    for m, a in (getattr(turn, "llm", None) or {}).items()],
+            "fallback_used": any(a.fallback_used for a in (getattr(turn, "llm", None) or {}).values()),
             "latency_ms": turn.latency_ms,
             "tokens": turn.tokens,                   # {"input": n, "output": n} once an LLM is used
             "options": turn.options,

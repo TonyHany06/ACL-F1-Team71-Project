@@ -130,6 +130,7 @@ class Turn:
     model: str = None                        # "direct_reading" for answers read out without a language model
     prompt: str = None
     tokens: dict = None
+    llm: dict = field(default_factory=dict)  # model id -> llm.answer.LLMAnswer (filled when models are given)
 
     @property
     def has_trace(self):
@@ -164,12 +165,26 @@ class Session:
         self.turn_no = 0
 
     # ---------- public ----------
-    def handle(self, message):
+    def handle(self, message, models=None, few_shot=False, version="v1"):
+        """models: optional list of model ids from llm_models.json. With none, answers are read out directly
+        (model "direct_reading"). With models, each one answers from the retrieved rows only; turns without rows
+        (empty, refusal, clarification, rephrase, prediction) never call a model."""
         t0 = time.time()
         turn = self._handle(message)
         turn.cache = self.cache.snapshot(self.g)
+        if models and turn.has_trace:
+            from llm.answer import answer as llm_answer       # imported here: the session also works without the LLM layer
+            for mid in models:
+                a = llm_answer(turn, mid, few_shot=few_shot, version=version)
+                if a is not None:
+                    turn.llm[mid] = a
+            if turn.llm:
+                first = next(iter(turn.llm.values()))
+                turn.answer, turn.model, turn.prompt = first.text, first.model, first.prompt
+                turn.tokens = {m: {"input": a.input_tokens, "output": a.output_tokens} for m, a in turn.llm.items()}
         per_template = {r.template_id: round(r.ms, 1) for r in turn.results}
-        turn.latency_ms = {"total": round((time.time() - t0) * 1000, 1), "retrieval": per_template}
+        turn.latency_ms = {"total": round((time.time() - t0) * 1000, 1), "retrieval": per_template,
+                           "llm": {m: a.latency_ms for m, a in turn.llm.items()}}
         self.turn_no += 1
         if self.logger:
             self.logger.log(self.turn_no, turn)
