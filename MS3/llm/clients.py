@@ -36,7 +36,17 @@ def load_models(path=os.path.join(ROOT, "llm_models.json")):
 
 
 class LLMError(Exception):
-    pass
+    def __init__(self, msg):
+        super().__init__(_redact(str(msg)))
+
+
+def _redact(text):
+    """Safety net: never let a key value appear in an error message, log or printout."""
+    for prov in PROVIDERS.values():
+        key = os.environ.get(prov["key_env"] or "", "")
+        if key and len(key) >= 8:
+            text = text.replace(key, "***")
+    return text
 
 
 THINK = re.compile(r"<think>.*?</think>", re.S)
