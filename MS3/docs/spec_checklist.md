@@ -66,9 +66,9 @@ Update at the end of every step.
 |---|---|---|
 | Two input modes (chat pre-fill with grey defaults; manual features with type, range, help text; invalid -> refused, no probability) | `prediction/`, `eval/prediction_check.py`; form in `app.py` (step 6) | partial (backend done: `prediction/spec.py` types/ranges/units/help/defaults from the bundle, `validate.py` refuses bad input with named ranges, `features.py` lookup for pre-fill; tested by `eval/prediction_check.py`; the forms and grey defaults = step 6) |
 | "Return the podium probability and the class using the threshold you selected in Milestone 1" (0.2602) | bundle `threshold` | done in code (`prediction/predict.py`: probability, is_podium at 0.2602; parity with the raw pipeline 0.0 difference on 20 rows); display = step 6 |
-| "Compute the local explanation (SHAP and/or LIME) live ... with the same explainer setup you used in Milestone 1." | bundle `shap_background`, `lime_train` | missing |
-| Explanation prompt: feature values, strongest +/- contributions, SHAP global findings, pre-race graph facts strictly before the race date | templates `pre_driver_circuit`, `pre_constructor_form`, `pre_driver_season` | partial (templates ran; prompt missing) |
-| "Not present a feature contribution as a cause"; "Do not invent a feature, a value, or a fact" | prompt + evaluation (causal-language flag) | missing |
+| "Compute the local explanation (SHAP and/or LIME) live ... with the same explainer setup you used in Milestone 1." | `prediction/explain.py`, `eval/prediction_explain_check.py` | done in code (`prediction/explain.py`: MS1 setup from the bundle, percentage points, additivity error ~1e-15, identical on repeat, ~0.04-0.6 s SHAP / ~0.05 s LIME); LIME unavailable for first-race / unknown-history rows (plain message, SHAP only); plot beside the text = step 6 |
+| Explanation prompt: feature values, strongest +/- contributions, SHAP global findings, pre-race graph facts strictly before the race date | templates `pre_driver_circuit`, `pre_constructor_form`, `pre_driver_season` | done in code, 6 DEVELOPMENT cases checked (prompt was tuned on them; not an independent test; `prediction/explanation_prompt.py` + `prediction/facts.py`; facts strictly before the race date, asserted on `latest_race_date` and with a one-day-later control); needs the interface to show it (step 6). Fidelity definition (prompt's 3 up + 3 down vs top 6 by absolute SHAP) will be fixed before the Step 7 test cases are run and both numbers reported (`docs/limitations.md`) |
+| "Not present a feature contribution as a cause"; "Do not invent a feature, a value, or a fact" | prompt + evaluation (causal-language flag) | partial (prompt rules + automatic keyword check: no because/therefore/thus/hence/caused/due to/led to/result of; checked on 6 cases only; a keyword list cannot prove the wording is never causal; a human reading is still needed: 5.6-style qualitative sheet in step 7) |
 
 ## 5 User interface
 | Spec sentence | Where | Status |
@@ -88,7 +88,7 @@ Update at the end of every step.
 | Error analysis grouped by stage | intent stage started (`eval/results/run2/test_predictions.csv`, Q7 in TA notes) | partial |
 | Before/after note (zero-shot vs few-shot; weakest metric improved) | intent side: `eval/results/run1_baseline/` vs `run2/` (63.6% -> 92.0% rule, 96.6% hybrid on different test sets) | partial (LLM side missing) |
 | Improvements incl. at least one issue and the fix | e.g. follow-up detection (17% -> 100%), entity masking | partial (examples exist, write-up pending) |
-| Remaining limitations | `docs/ta_questions.md` Q7, Q8; README | partial |
+| Remaining limitations | `docs/limitations.md` (running list, copied into the README in step 8); `docs/ta_questions.md` Q7, Q8 | partial |
 | "At least 30 question-answering items ... The gold facts are the results returned by the correct template at evaluation time" | `eval/qa_test_set.*` | missing (step 7) |
 | "At least 5 driver-and-race explanation cases, including one predicted podium and one predicted non-podium." | `eval/` | missing (step 7) |
 

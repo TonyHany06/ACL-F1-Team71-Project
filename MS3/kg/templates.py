@@ -416,9 +416,10 @@ add(Template(
     f"""MATCH (d:Driver {{driverId: $driver_id}})<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(ci:Circuit {{circuitId: $circuit_id}})
 WHERE ra.date < date($before_date)
 WITH d, ci, count(DISTINCT ra) AS starts_here, sum(CASE WHEN r.position = 1 THEN 1 ELSE 0 END) AS wins_here,
-     sum(CASE WHEN r.position <= 3 THEN 1 ELSE 0 END) AS podiums_here, toFloat(sum(r.positionOrder)) / count(r) AS avg_f
+     sum(CASE WHEN r.position <= 3 THEN 1 ELSE 0 END) AS podiums_here, toFloat(sum(r.positionOrder)) / count(r) AS avg_f,
+     max(ra.date) AS latest
 RETURN {DRIVER_NAME} AS driver, ci.circuit_name AS circuit, starts_here, wins_here, podiums_here,
-       round(avg_f * 100) / 100 AS avg_finish_here""",
+       round(avg_f * 100) / 100 AS avg_finish_here, latest AS latest_race_date""",
     required=["driver_id", "circuit_id", "before_date"], hops=3,
     scope="Only races at this circuit strictly before the scored race."))
 
@@ -429,9 +430,9 @@ add(Template(
 WHERE ra.date < date($before_date) AND ra.year >= $season - 1
 MATCH (r)-[:HAS_STATUS]->(st:Status)
 WITH c, count(r) AS entries, sum(CASE WHEN r.position <= 3 THEN 1 ELSE 0 END) AS podiums,
-     sum(CASE WHEN {CLASSIFIED} THEN 1 ELSE 0 END) AS classified
+     sum(CASE WHEN {CLASSIFIED} THEN 1 ELSE 0 END) AS classified, max(ra.date) AS latest
 RETURN c.constructor_name AS constructor, entries, podiums,
-       round(toFloat(classified) / entries * 1000) / 1000 AS reliability""",
+       round(toFloat(classified) / entries * 1000) / 1000 AS reliability, latest AS latest_race_date""",
     required=["constructor_id", "before_date", "season"], hops=2,
     scope="Entries from the start of the previous season up to (not including) the scored race."))
 
@@ -442,8 +443,8 @@ add(Template(
 WHERE ra.year = $season AND ra.date < date($before_date)
 WITH d, count(ra) AS races_so_far, sum(r.points) AS points_so_far,
      sum(CASE WHEN r.position <= 3 THEN 1 ELSE 0 END) AS podiums_so_far,
-     sum(CASE WHEN r.position = 1 THEN 1 ELSE 0 END) AS wins_so_far
-RETURN {DRIVER_NAME} AS driver, races_so_far, points_so_far, podiums_so_far, wins_so_far""",
+     sum(CASE WHEN r.position = 1 THEN 1 ELSE 0 END) AS wins_so_far, max(ra.date) AS latest
+RETURN {DRIVER_NAME} AS driver, races_so_far, points_so_far, podiums_so_far, wins_so_far, latest AS latest_race_date""",
     required=["driver_id", "season", "before_date"], hops=2,
     scope="Races of the same season strictly before the scored race."))
 

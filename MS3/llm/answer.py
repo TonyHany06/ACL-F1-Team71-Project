@@ -71,12 +71,19 @@ def answer(turn, model_id, few_shot=False, version="v1", use_cache=True):
     results = [r for r in (turn.results or []) if r.rows]
     if not results:
         return None
-    direct = direct_reading(results)
-    cfg = model_config(model_id)
     msgs = build_messages(turn.message, turn.intent, turn.entities, results_for_prompt(results),
                           few_shot=few_shot, version=version)
+    return generate(msgs, model_id, direct_reading(results), use_cache=use_cache)
+
+
+def generate(msgs, model_id, fallback_text, use_cache=True, max_tokens=MAX_TOKENS, extra=None):
+    """One model call with cache and failure fallback (shared by the chat answer and the prediction explanation).
+    On any failure: error == "API connection error" and text == fallback_text (a direct reading, no model)."""
+    cfg = model_config(model_id)
     prompt_text = json.dumps(msgs, ensure_ascii=False)
-    key = cache_key(cfg["id"], prompt_text)
+    key = cache_key(cfg["id"], prompt_text + (json.dumps(extra, sort_keys=True) if extra else ""))
+    if extra:
+        cfg = {**cfg, "extra": {**cfg.get("extra", {}), **extra}}          # e.g. {"reasoning_effort": "low"}; dropped if rejected
     if use_cache:
         with _lock:
             hit = _load_cache().get(key)
@@ -85,11 +92,13 @@ def answer(turn, model_id, few_shot=False, version="v1", use_cache=True):
                              latency_ms=hit.get("latency_ms"), input_tokens=hit.get("input_tokens"),
                              output_tokens=hit.get("output_tokens"))
     try:
-        r = chat(cfg, msgs, temperature=0.0, max_tokens=MAX_TOKENS)
+        r = chat(cfg, msgs, temperature=0.0, max_tokens=max_tokens)
         if not r["text"].strip():
             raise LLMError("empty answer")
+        if r.get("finish_reason") == "length":                  # cut off at the token limit: never show half an answer
+            raise LLMError("answer truncated at the token limit")
     except Exception as err:                                # no key, network, rate limit, timeout, bad response ...
-        return LLMAnswer(text=direct, model=cfg["id"], error=API_ERROR, fallback_used=True, prompt=prompt_text,
+        return LLMAnswer(text=fallback_text, model=cfg["id"], error=API_ERROR, fallback_used=True, prompt=prompt_text,
                          reason=f"{type(err).__name__}: {err}"[:300])
     if use_cache:
         with _lock:

@@ -69,6 +69,18 @@ def chat(model_cfg, messages, temperature=0.0, max_tokens=500, timeout=60):
         r = requests.post(prov["base_url"] + "/chat/completions", headers=headers, json=body, timeout=timeout)
     except requests.RequestException as err:
         raise LLMError(f"request failed: {err}") from err
+    for wait_try in range(2):                      # rate limit / overloaded: wait a few seconds and try again (max 2 times)
+        if r.status_code not in (429, 503):
+            break
+        try:
+            delay = min(float(r.headers.get("retry-after", 5)), 20)
+        except ValueError:
+            delay = 5
+        time.sleep(delay)
+        try:
+            r = requests.post(prov["base_url"] + "/chat/completions", headers=headers, json=body, timeout=timeout)
+        except requests.RequestException as err:
+            raise LLMError(f"request failed: {err}") from err
     if r.status_code == 400 and model_cfg.get("extra"):          # provider rejected an optional setting: retry without it
         body = {k: v for k, v in body.items() if k not in model_cfg["extra"]}
         try:
@@ -86,4 +98,4 @@ def chat(model_cfg, messages, temperature=0.0, max_tokens=500, timeout=60):
     text = THINK.sub("", text).strip()          # reasoning models (e.g. Qwen3) may wrap their thinking in <think>
     usage = data.get("usage") or {}
     return {"text": text, "input_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens"),
-            "latency_ms": round(latency, 1)}
+            "latency_ms": round(latency, 1), "finish_reason": data["choices"][0].get("finish_reason")}
