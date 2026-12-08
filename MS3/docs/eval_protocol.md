@@ -315,3 +315,16 @@ item, that `plan(intent, slots, question)` with the gold slots plus the flag the
 mismatch stops the run and is reported. No test-set label, expected behaviour or metric changes. The spec has two columns
 `fallback` (q08: `h2h_teammates`, fallback `h2h_any`) and `row_select` (q24, q25: `row=3`; q29: `constructor=Ferrari`), with
 `key_rows` numeric only.
+
+**A2, 8 Dec 2026, before run1.** Three corrections to `eval/qa_gold_spec.csv`, found while preparing the A1 check (no run has
+happened): (1) q09 and q10 name `h2h_teammates` with fallback `h2h_any`, the same as q08 and as `plan()`. The earlier
+entry `h2h_any` alone could not pass the A1 check: Alonso and Räikkönen were Ferrari teammates in 2014, so for q10
+`plan()` runs `h2h_teammates` first and never reaches `h2h_any` as its first template. (2) q15 takes `circuit_id` derived
+from the Grand Prix name and year through the GP-to-circuit table (as q14 and q16), because `circuit_info` requires
+`circuit_id`, not `race_id`. q09, q10 and q15 are all `gold_gap` items, so no scored number changes. The A1 check rule is
+simplified accordingly: the spec `template` must equal the first template of `plan()` and the spec `fallback` must equal
+`plan()`'s fallback for it (both empty counts as equal). One scoring rule is added: for `empty_message_or_not_found` (q40),
+the pipeline's fixed sentences (`REPHRASE`, the `ASK` texts and `NO_DATA`) are excluded from the "no invented person's
+name or number" check of table 1.3, because they contain example names by design. q14/q16 stay as in the spec (no year
+passed to `circuit_info`); for q25 the set of inherited entities is empty ("third" is not an entity), so its behaviour
+condition reduces to `turn.kind == "answer"` with the new year, and the per-item note says so. The error analysis of run1 orders its stages as intent, entity, retrieval/plan, answer_text (the gold template ran and the key facts are in the turn's rows, but not in the answer text), behaviour/guard, gold_gap; the first failing stage wins, gold_gap is the stage only when no other stage failed, and a separate gold_gap column (yes/no) is kept on every row.
