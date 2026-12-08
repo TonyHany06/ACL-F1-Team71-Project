@@ -31,7 +31,23 @@ NEO4J_DOWN = "Neo4j is not reachable. Start the 'ACL Project' instance in Neo4j 
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap');
-[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, .gl-answer {font-family: 'Titillium Web', sans-serif; font-size: 1.02rem;}
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, .gl-answer,
+[class*="st-key-ans_"] p, [class*="st-key-ans_"] li, [class*="st-key-expl_"] p, [class*="st-key-expl_"] li {
+  font-family: 'Titillium Web', sans-serif; font-size: 1.02rem; line-height: 1.5;}
+[class*="st-key-ans_"], [class*="st-key-expl_"] {margin-bottom: 1.2rem;}
+.block-container {padding-top: 3rem;}
+[data-testid="stHeading"] h1 {font-family: 'Titillium Web', sans-serif; font-weight: 700; font-size: 1.7rem; color: #15151E;
+  letter-spacing: 0.03em; padding: 0; margin: 0;}
+.gl-kerb {height: 7px; margin: 0.15rem 0 0.45rem 0; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #E10600 0 16px, #FFFFFF 16px 32px); box-shadow: inset 0 0 0 1px #15151E22;}
+.gl-statbar {background: #15151E; color: #FFFFFF; border-radius: 4px; padding: 0.3rem 0.8rem; margin-bottom: 0.5rem;
+  display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; align-items: center; font-family: 'Titillium Web', sans-serif; font-size: 0.85rem;}
+.gl-statbar .gl-tag {color: #ECEDEF; opacity: 0.75; margin-right: auto;}
+.gl-pill {display: inline-flex; align-items: center; gap: 0.4rem;}
+.gl-dot {width: 0.62rem; height: 0.62rem; border-radius: 50%; display: inline-block;}
+.gl-dot-green {background: #1E9E57;} .gl-dot-yellow {background: #F5C400;} .gl-dot-red {background: #E10600;}
+.st-key-resultbox, div:has(> .st-key-resultbox) {position: sticky; top: 3.6rem; align-self: flex-start;}
+.gl-key {font-family: monospace; font-size: 0.78rem; color: #6B6B76;}
 .gl-flag {border-left: 6px solid; padding: 0.45rem 0.8rem; margin: 0.2rem 0 0.5rem 0; border-radius: 3px; font-family: 'Titillium Web', sans-serif;}
 .gl-yellow {border-color: #F5C400; background: #FFF8D6;}
 .gl-blue {border-color: #1C6DD0; background: #E6F0FB;}
@@ -46,6 +62,61 @@ CSS = """
 def flag(colour, text, small=None):
     extra = f"<br><span class='gl-meta'>{html.escape(small)}</span>" if small else ""
     st.markdown(f"<div class='gl-flag gl-{colour}'>{html.escape(text)}{extra}</div>", unsafe_allow_html=True)
+
+
+_SPACES = dict.fromkeys(map(ord, "\u202f\u2009\u200a\u00a0\u2007\u2008"), " ")
+
+
+def clean_display(text):
+    """Display only (the stored and cached text is untouched). The models write narrow no-break spaces (U+202F) around
+    numbers and non-breaking hyphens (U+2011); the web font has no glyph for them, so '27.489 seconds' ran together."""
+    return (text or "").translate(_SPACES).replace("\u2011", "-")
+
+
+def show_text(text, plain=False):
+    """A model answer is markdown (**bold**, *italic*). The direct reading of rows is plain text (kept as it is)."""
+    if plain:
+        st.markdown(f"<div class='gl-answer'>{as_markdown(clean_display(text))}</div>", unsafe_allow_html=True)
+    else:
+        st.markdown(clean_display(text).replace("$", "\\$"))               # a $ must not start a formula
+
+
+def neutral_json(obj):
+    """JSON as plain code: st.json paints null red, which looks like an error."""
+    st.code(json.dumps(obj, indent=2, ensure_ascii=False, default=str), language=None)
+
+
+# which node label is "one table row" in the drawing, how to count the table's total, and how the drawing was cut
+# (first = the first rows of the table; recent = the latest ones; part = a part of the result)
+DRAW_RULES = {
+    "race_result": ("Result", lambda rows: len(rows), "first", "results"),
+    "quali_race": ("Qualifying", lambda rows: len(rows), "first", "results"),
+    "pit_race": ("Driver", lambda rows: len(rows), "first", "results"),
+    "driver_teams": ("Constructor", lambda rows: len(rows), "part", "teams"),
+    "team_lineup": ("Driver", lambda rows: len(rows), "part", "drivers"),
+    "driver_wins": ("Result", lambda rows: rows[0].get("wins") if rows else None, "recent", "wins"),
+    "h2h_teammates": ("Race", lambda rows: sum(r.get("shared_races") or 0 for r in rows), "recent", "shared races"),
+    "circuit_winners": ("Race", None, "recent", "winning races"),
+}
+
+
+def drawing_caption(r):
+    """Say how much of the result the drawing shows. N is counted from the drawing itself, M from the rows of the table."""
+    rule, sub = DRAW_RULES.get(r.template_id), r.subgraph
+    if not rule or not sub or not sub.get("nodes"):
+        return None
+    label, total, kind, unit = rule
+    n = len({x["id"] for x in sub["nodes"] if x["label"] == label})
+    m = total(r.rows) if total else None
+    if m is not None and n >= m:
+        return None                                   # the whole result is drawn
+    if m is None:
+        return f"Showing the {n} most recent {unit}. The drawing keeps only the latest ones; the table above covers more."
+    if kind == "first":
+        return f"Showing the first {n} results of {m}."
+    if kind == "recent":
+        return f"Showing the {n} most recent of {m} {unit}."
+    return f"Showing {n} of {m} {unit}. The drawing keeps only part of the result; the table above has all of it."
 
 
 def as_markdown(text):
@@ -121,8 +192,9 @@ def model_label(cfg_by_id, mid):
 
 
 def subgraph_dot(sub):
-    lines = ["digraph G {", "rankdir=LR;", 'node [shape=box, style="rounded,filled", fillcolor="#ECEDEF", '
-             'color="#15151E", fontname="Helvetica", fontsize=10];', 'edge [color="#E10600", fontname="Helvetica", fontsize=9];']
+    lines = ["digraph G {", "rankdir=LR;", "nodesep=0.25;", "ranksep=0.6;",
+             'node [shape=box, style="rounded,filled", fillcolor="#ECEDEF", color="#15151E", fontname="Helvetica", '
+             'fontsize=11, margin="0.12,0.06"];', 'edge [color="#E10600", fontname="Helvetica", fontsize=10, penwidth=1.2];']
     ids = {}
     for i, n in enumerate(sub["nodes"]):
         ids[n["id"]] = f"n{i}"
@@ -151,13 +223,15 @@ def render_trace(turn, models_used):
         st.dataframe(pd.DataFrame(rows), hide_index=True)
         st.markdown(f"**Intent:** `{turn.intent}` (decided by: {turn.source})")
         st.markdown("**Entities:**")
-        st.json(turn.entities or {}, expanded=True)
+        neutral_json(turn.entities or {})
         for r in turn.results:
             st.markdown(f"**Template `{r.template_id}`** — {r.description}")
             st.caption("Query that ran. Only the parameters change, the text never does.")
             st.code(r.cypher, language="cypher")
             st.markdown("Parameters:")
-            st.json(r.params, expanded=True)
+            neutral_json(r.params)
+            if any(v is None for v in r.params.values()):
+                st.caption("null = that optional filter was not given for this question.")
             st.markdown(f"Rows it returned ({len(r.rows)}):")
             st.dataframe(pd.DataFrame(r.rows), hide_index=True)
             if r.note:
@@ -171,7 +245,11 @@ def render_trace(turn, models_used):
                 patterns = sorted({f"({by_id[e['source']]['label']})-[:{e['type']}]->({by_id[e['target']]['label']})"
                                    for e in sub["edges"] if e["source"] in by_id and e["target"] in by_id})
                 st.markdown("Relationships: " + "  ".join(f"`{p}`" for p in patterns))
-                st.graphviz_chart(subgraph_dot(sub))
+                with st.container(width=900, height=450, border=True):       # natural size; scrolls inside its own box
+                    st.graphviz_chart(subgraph_dot(sub), width="content")
+                cap = drawing_caption(r)
+                if cap:
+                    st.caption(cap)
                 st.markdown("Nodes:")
                 st.dataframe(pd.DataFrame([{"label": n["label"], "caption": n["caption"]} for n in sub["nodes"]]),
                              hide_index=True)
@@ -182,11 +260,12 @@ def render_trace(turn, models_used):
                 st.caption("This question has no subgraph drawing (the query returns totals, not paths).")
 
 
-def render_answer(turn, models_used, cfg_by_id):
+def render_answer(turn, models_used, cfg_by_id, idx=0):
     if not turn.llm:                              # no key: the facts are read out directly, no language model
         st.markdown("<span class='gl-model'>Direct reading</span> <span class='gl-meta'>(no language model)</span>",
                     unsafe_allow_html=True)
-        st.markdown(f"<div class='gl-answer'>{as_markdown(turn.answer)}</div>", unsafe_allow_html=True)
+        with st.container(key=f"ans_{idx}_direct"):
+            show_text(turn.answer, plain=True)
         return
     cols = st.columns(len(turn.llm))
     for col, (letter, (mid, a)) in zip(cols, zip("AB", turn.llm.items())):
@@ -197,7 +276,8 @@ def render_answer(turn, models_used, cfg_by_id):
                         f"<span class='gl-meta'>{meta}</span>", unsafe_allow_html=True)
             if a.error:
                 flag("yellow", API_ERROR)                       # only this text; the technical reason stays in the log
-            st.markdown(f"<div class='gl-answer'>{as_markdown(a.text)}</div>", unsafe_allow_html=True)
+            with st.container(key=f"ans_{idx}_{letter}"):
+                show_text(a.text, plain=bool(a.error))          # an error means this is the direct reading: plain text
 
 
 def render_turn(item, idx, is_last, cfg_by_id):
@@ -213,7 +293,7 @@ def render_turn(item, idx, is_last, cfg_by_id):
             return
         k = turn.kind
         if k == "answer":
-            render_answer(turn, item["models"], cfg_by_id)
+            render_answer(turn, item["models"], cfg_by_id, idx)
             render_trace(turn, item["models"])
         elif k == "empty":
             looked = turn.answer.split("(Looked for:", 1)
@@ -323,19 +403,56 @@ def reset_to_data():
         ss.pred_prefill_sig = sig_of(ss.prefill)
 
 
+# Friendly labels. Each one only restates the spec's own help text (prediction/spec.py HELP); the help stays as the tooltip.
+LABELS = {
+    "grid": "Starting grid position", "no_grid_slot": "No grid slot (pit-lane start)", "field_size": "Cars in the race",
+    "quali_pos": "Qualifying position", "gap_to_pole_pct": "Qualifying gap to pole (%)",
+    "drv_avg_finish_last5": "Driver's average finish, last 5 races", "drv_podium_rate_last5": "Driver's podium share, last 5 races",
+    "drv_prior_races": "Races the driver started before",
+    "con_avg_finish_last5": "Team's average finish, last 5 races", "con_podium_rate_last5": "Team's podium share, last 5 races",
+    "con_mech_dnf_rate_last10": "Team's mechanical retirements, last 10 races",
+    "drv_pos_before": "Driver's championship position before the race",
+    "drv_pts_share_before": "Driver's share of season points so far",
+    "con_pos_before": "Team's championship position before the race",
+    "con_pts_share_before": "Team's share of season points so far",
+    "home_race": "Home race for the driver", "round": "Round of the season"}
+DECIMALS = 4                                   # display only; the value that is predicted is never rounded
+UNKNOWN_LABEL = "unknown (no history yet)"
+
+
 def field_input(s, gen, val):
-    key = f"pf_{gen}_{s['name']}"
+    """One input. Returns the value, or None when the 'unknown' box is ticked (fields that allow unknown)."""
+    name = s["name"]
+    key = f"pf_{gen}_{name}"
+    label = LABELS.get(name, name)
     if s["type"] == "binary":
-        return st.selectbox(s["name"], [0, 1], index=int(val or 0), key=key, help=s["help"])
+        return st.selectbox(label, [0, 1], index=int(val or 0), key=key, help=s["help"],
+                            format_func=lambda v: "1 · yes" if v else "0 · no")
+    start = s["default"] if val is None else val                 # an unknown field still shows a number (the training median)
     if s["type"] == "int":
-        return st.number_input(s["name"], value=None if val is None else int(val), step=1, format="%d", key=key,
-                               help=s["help"], placeholder="unknown" if s["nullable"] else None)
-    return st.number_input(s["name"], value=None if val is None else float(val), step=0.01, format="%g", key=key,
-                           help=s["help"], placeholder="unknown" if s["nullable"] else None)
+        def box(**kw):
+            return st.number_input(label, value=int(round(start)), step=1, format="%d", key=key, help=s["help"], **kw)
+    else:
+        def box(**kw):
+            return st.number_input(label, value=float(start), step=0.01, format=f"%.{DECIMALS}f", key=key, help=s["help"], **kw)
+    if not s["nullable"]:
+        return box()
+    c_num, c_unk = st.columns([3, 2])
+    with c_num:
+        number = box()
+    with c_unk:
+        st.markdown("<div style='height:1.7rem'></div>", unsafe_allow_html=True)       # line the box up with the number field
+        unknown = st.checkbox(UNKNOWN_LABEL, value=val is None, key=f"pfu_{gen}_{name}",
+                              help="Tick this when the driver or team has no history for this field. The number is then ignored.")
+    return None if unknown else number
 
 
-def clean_number(x):
-    return x                                     # None (empty box) stays None: the validator decides
+def exact_if_untouched(shown, previous):
+    """The box shows DECIMALS decimals. If it still holds that rounded text of the previous value, the previous exact
+    value is used, so the display never changes what the model receives (Norris 2024 Abu Dhabi stays exactly 0.708)."""
+    if isinstance(previous, float) and shown is not None and shown == round(previous, DECIMALS):
+        return previous
+    return shown
 
 
 def render_form(gen):
@@ -354,10 +471,10 @@ def render_form(gen):
             for i, s in enumerate(group):
                 with cols[i % 2]:
                     values[s["name"]] = field_input(s, gen, ss.pred_values.get(s["name"]))
-                    shown = f"{s['min_shown']:g} to {s['max_shown']:g} · {s['unit']}"
+                    shown = f"{s['name']} · {s['min_shown']:g} to {s['max_shown']:g} · {s['unit']}"
                     base, now = ss.pred_base.get(s["name"]), ss.pred_values.get(s["name"])
                     src = "edited" if base != now else ss.pred_src.get(s["name"], "")
-                    st.caption(f"{shown} · {src}" + (" · empty = unknown" if s["nullable"] else ""))
+                    st.caption(f"{shown} · {src}" + (" · can be unknown" if s["nullable"] else ""))
             if gkey == "qualifying":
                 v = ss.pred_values
                 if v.get("grid") is not None and v.get("quali_pos") is not None:
@@ -365,7 +482,7 @@ def render_form(gen):
                 else:
                     st.caption("grid_minus_quali = grid - quali_pos (computed, not entered)")
         submitted = st.form_submit_button("Predict", type="primary")
-    return submitted, {k: clean_number(v) for k, v in values.items()}
+    return submitted, {k: exact_if_untouched(v, ss.pred_values.get(k)) for k, v in values.items()}
 
 
 def not_available_facts(reason):
@@ -451,15 +568,30 @@ def render_result_summary(pr):
     st.caption(f"Measured on this run: SHAP {secs['shap']:.2f} s, LIME {lime_s}.")
 
 
-def shap_chart(contrib):
-    top = sorted(contrib.items(), key=lambda kv: -abs(kv[1]))[:8]
-    df = pd.DataFrame(top, columns=["feature", "pp"])
+def shap_rows(shap_result, total=8):
+    """The six features the explanation text names (the prompt's 3 up + 3 down, from prediction.explain.top_contributions)
+    first, then the next largest by size up to `total`. Returns [(feature, pp, named_in_text)]."""
+    from prediction.explain import top_contributions
+    c = shap_result["contributions_pp"]
+    pos, neg = top_contributions(shap_result, 3)
+    named = sorted(pos + neg, key=lambda kv: -abs(kv[1]))
+    names = {f for f, _ in named}
+    rest = sorted(((f, v) for f, v in c.items() if f not in names), key=lambda kv: -abs(kv[1]))[:max(total - len(named), 0)]
+    return [(f, v, True) for f, v in named] + [(f, v, False) for f, v in rest]
+
+
+def shap_chart(shap_result):
+    rows = shap_rows(shap_result)
+    df = pd.DataFrame(rows, columns=["feature", "pp", "named"])
+    df["label"] = [("★ " if n else "") + f for f, _, n in rows]
     df["direction"] = ["higher" if v > 0 else "lower" for v in df["pp"]]
+    df["in the explanation text"] = ["yes" if n else "no" for n in df["named"]]
     return alt.Chart(df).mark_bar().encode(
-        x=alt.X("pp:Q", title="percentage points"), y=alt.Y("feature:N", sort=list(df["feature"]), title=None),
+        x=alt.X("pp:Q", title="percentage points"), y=alt.Y("label:N", sort=list(df["label"]), title=None),
         color=alt.Color("direction:N", scale=alt.Scale(domain=["higher", "lower"], range=["#E10600", "#8A8A94"]),
                         legend=alt.Legend(title="associated with")),
-        tooltip=["feature", "pp"]).properties(height=260)
+        opacity=alt.condition(alt.datum.named, alt.value(1.0), alt.value(0.45)),
+        tooltip=["feature", "pp", "in the explanation text"]).properties(height=280)
 
 
 def lime_chart(items):
@@ -478,9 +610,11 @@ def render_explanations(pr, cfg_by_id):
     with left:
         tab_shap, tab_lime = st.tabs(["SHAP", "LIME"])
         with tab_shap:
-            st.altair_chart(shap_chart(ex["shap"]["contributions_pp"]), width="stretch")
-            st.caption(f"Eight largest contributions, in percentage points relative to the model's average prediction "
-                       f"({ex['shap']['base_value'] * 100:.1f}%). Red = associated with a higher chance, grey = lower.")
+            st.altair_chart(shap_chart(ex["shap"]), width="stretch")
+            st.caption(f"★ = the six features the explanation text names (its 3 largest up and 3 largest down), shown first; "
+                       f"the rest are the next largest by size, 8 in total. In percentage points relative to the model's "
+                       f"average prediction ({ex['shap']['base_value'] * 100:.1f}%). Red = associated with a higher "
+                       f"chance, grey = lower.")
             with st.expander("All 18 SHAP values"):
                 st.dataframe(pd.DataFrame(sorted(ex["shap"]["contributions_pp"].items(), key=lambda kv: -abs(kv[1])),
                                           columns=["feature", "percentage points"]), hide_index=True)
@@ -501,7 +635,8 @@ def render_explanations(pr, cfg_by_id):
                         f"<span class='gl-meta'>{meta}</span>", unsafe_allow_html=True)
         else:
             st.markdown("<span class='gl-model'>Direct reading (no language model)</span>", unsafe_allow_html=True)
-        st.markdown(f"<div class='gl-answer'>{as_markdown(w['text'])}</div>", unsafe_allow_html=True)
+        with st.container(key="expl_text"):
+            show_text(w["text"], plain=bool(w.get("error") or not w.get("model")))
         st.caption(ASSOC)
 
 
@@ -547,14 +682,15 @@ def prediction_view(res, bundle_ok, bundle_msg, have_key, model_a, cfg_by_id):
     if submitted:
         run_prediction(values, res, have_key, model_a)
     with result_col:
-        if ss.get("pred_errors"):
-            flag("red", "Nothing was predicted. These values were refused:")
-            for e in ss.pred_errors:
-                flag("red", e)
-        elif ss.get("pred_result"):
-            render_result_summary(ss.pred_result)
-        else:
-            st.caption("The result appears here after you press Predict.")
+        with st.container(key="resultbox"):                      # sticky (CSS): stays in view while the long form scrolls
+            if ss.get("pred_errors"):
+                flag("red", "Nothing was predicted. These values were refused:")
+                for e in ss.pred_errors:
+                    flag("red", e)
+            elif ss.get("pred_result"):
+                render_result_summary(ss.pred_result)
+            else:
+                st.caption("The result appears here after you press Predict.")
     if ss.get("pred_result") and not ss.get("pred_errors"):
         render_explanations(ss.pred_result, cfg_by_id)
 
@@ -578,23 +714,27 @@ def main():
     bundle_ok, bundle_msg = bundle_status()
 
     st.title("Gridlytics")
-    st.caption("Formula 1 knowledge graph assistant")
+    st.markdown("<div class='gl-kerb'></div>", unsafe_allow_html=True)
 
-    # startup checks (flag colours: red = stopped, yellow = works with less)
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        if neo_ok:
-            flag("green", "Neo4j: connected")
-        else:
-            flag("red", "Neo4j: not reachable", "The chat is stopped until Neo4j runs.")
-    with c2:
-        flag("green" if bundle_ok else "red", "Model file: " + ("OK" if bundle_ok else "not loaded"), bundle_msg)
-    with c3:
-        if have_key:
-            flag("green", "Groq key: present")
-        else:
-            flag("yellow", "Groq key: not found",
-                 "Chat answers will show a plain reading of the rows. Add GROQ_API_KEY to the .env file.")
+    # thin stat bar with the startup checks (flag colours: red = stopped, yellow = works with less, green = fine)
+    def pill(colour, text, tip=""):
+        return (f"<span class='gl-pill' title='{html.escape(tip, quote=True)}'><span class='gl-dot gl-dot-{colour}'></span>"
+                f"{html.escape(text)}</span>")
+    pills = [pill("green" if neo_ok else "red", "Neo4j: connected" if neo_ok else "Neo4j: not reachable"),
+             pill("green" if bundle_ok else "red", "Model file: " + ("OK" if bundle_ok else "not loaded"), bundle_msg or ""),
+             pill("green" if have_key else "yellow", "Groq key: present" if have_key else "Groq key: not found")]
+    st.markdown("<div class='gl-statbar'><span class='gl-tag'>Formula 1 knowledge graph assistant</span>" + "".join(pills)
+                + "</div>", unsafe_allow_html=True)
+    # the details (what works, what does not) are written out under the bar; green pills need none
+    if not neo_ok:
+        flag("red", "Neo4j: not reachable", "The chat is stopped until Neo4j runs.")
+    if not bundle_ok:
+        flag("red", "Model file: not loaded", bundle_msg)
+    else:
+        st.markdown(f"<span class='gl-key'>{html.escape(bundle_msg or '')}</span>", unsafe_allow_html=True)
+    if not have_key:
+        flag("yellow", "Groq key: not found",
+             "Chat answers will show a plain reading of the rows. Add GROQ_API_KEY to the .env file.")
 
     # sidebar: Garage + Race info
     with st.sidebar:

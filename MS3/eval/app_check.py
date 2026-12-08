@@ -197,7 +197,9 @@ def prediction_scenarios():
     # "needs a value" message is covered in eval/prediction_check.py. Check this one in the browser.
     print("\n=== P4. first-race entry (Doohan, 2024 Abu Dhabi): SHAP only, plain LIME message")
     at = direct_prefill(DOOHAN, "Jack Doohan", ABU_DHABI, "2024 Abu Dhabi Grand Prix", 24)
-    check("unknown-history fields are empty (unknown)", widget(at, "drv_avg_finish_last5").value is None)
+    unknown_boxes = {c.key.split("_", 2)[2]: c.value for c in at.checkbox}
+    check("unknown-history fields have the 'unknown (no history yet)' box ticked",
+          unknown_boxes.get("drv_avg_finish_last5") is True and unknown_boxes.get("drv_podium_rate_last5") is True)
     predict_click(at)
     txt = page_text(at)
     check("a probability is shown", "Chance of a podium finish" in txt and "%" in txt)
@@ -263,6 +265,149 @@ def prediction_scenarios():
             common(at, "P7 chat")
     finally:
         st.cache_resource.clear()
+
+
+def explain_args(spy):
+    """The values dict the page handed to explain() on the last call (what the model really received)."""
+    return spy.call_args[0][0]
+
+
+def styling_scenarios():
+    import json
+    from llm.answer import API_ERROR as _unused  # noqa: F401  (import only to be sure the module loads before patching)
+    from prediction import explain as pexplain
+    from prediction.explain import top_contributions
+    from prediction.explanation_prompt import features_named
+    from prediction.spec import input_fields
+    from prediction.features import lookup_features
+
+    data = lookup_features(NORRIS, ABU_DHABI)["values"]
+
+    print("\n=== S1. unknown checkbox: ticked sends None and predicts; unticked sends the number")
+    at = direct_prefill(DOOHAN, "Jack Doohan", ABU_DHABI, "2024 Abu Dhabi Grand Prix", 24)
+    with mock.patch("prediction.explain.explain", wraps=pexplain.explain) as spy:
+        predict_click(at)
+        sent = explain_args(spy)
+    check("first-race fields (drv_avg_finish_last5, drv_podium_rate_last5) were sent as None",
+          sent["drv_avg_finish_last5"] is None and sent["drv_podium_rate_last5"] is None)
+    check("and a probability was produced", "Chance of a podium finish" in page_text(at))
+    check("the number box still shows a number (the training median), not an empty box",
+          widget(at, "drv_avg_finish_last5").value is not None)
+    # untick: the number box value is sent
+    box = next(c for c in at.checkbox if c.key.endswith("_drv_avg_finish_last5"))
+    box.set_value(False)
+    widget(at, "drv_avg_finish_last5").set_value(7.5)
+    with mock.patch("prediction.explain.explain", wraps=pexplain.explain) as spy:
+        predict_click(at)
+        sent = explain_args(spy)
+    check("unticked: the number box value (7.5) is sent", sent["drv_avg_finish_last5"] == 7.5)
+    at = handoff()                                                    # Norris has history: tick unknown on a known field
+    next(c for c in at.checkbox if c.key.endswith("_con_podium_rate_last5")).set_value(True)
+    with mock.patch("prediction.explain.explain", wraps=pexplain.explain) as spy:
+        predict_click(at)
+        sent = explain_args(spy)
+    check("a field with history, ticked unknown: sent as None and the model still predicts",
+          sent["con_podium_rate_last5"] is None and "Chance of a podium finish" in page_text(at))
+    common(at, "S1")
+
+    print("\n=== S2. long decimals are shortened on screen only; Norris stays exactly 0.708")
+    at = handoff()
+    long_fields = [k for k, v in data.items() if isinstance(v, float) and v == v and v != round(v, 4)]
+    check(f"the data has long decimals to test with {long_fields}", len(long_fields) >= 1)
+    check("float boxes are set to show 4 decimals (the widget's own format string)",
+          all(widget(at, k).proto.format == "%.4f" for k in long_fields))
+    # the browser may hand back the rounded text of a box nobody touched: simulate it, the exact value must still be sent
+    for k in long_fields:
+        widget(at, k).set_value(round(data[k], 4))
+    with mock.patch("prediction.explain.explain", wraps=pexplain.explain) as spy:
+        predict_click(at)
+        sent = explain_args(spy)
+    check("untouched long-decimal boxes (even when they hold the rounded text) send the exact table values",
+          all(sent[k] == data[k] for k in long_fields))
+    check("all 17 values sent equal the table exactly", all(sent[k] == v for k, v in data.items() if v is not None))
+    ex = at.session_state["pred_result"]["ex"]
+    check(f"Norris 2024 Abu Dhabi: probability round(.,3) == 0.708 (exact value {ex['probability']!r})",
+          round(ex["probability"], 3) == 0.708 and "70.8%" in page_text(at))
+    f = long_fields[0]
+    widget(at, f).set_value(0.5)
+    with mock.patch("prediction.explain.explain", wraps=pexplain.explain) as spy:
+        predict_click(at)
+        sent = explain_args(spy)
+    check(f"a value the user really changes ({f} = 0.5) is sent as typed", sent[f] == 0.5)
+    common(at, "S2")
+
+    print("\n=== S3. friendly labels with the raw name beside them")
+    at = handoff()
+    names = [s["name"] for s in input_fields()]
+    labels = {w.key.split("_", 2)[2]: w.label for w in list(at.number_input) + list(at.selectbox)
+              if w.key.startswith("pf_")}
+    txt = page_text(at)
+    check("every one of the 17 inputs has a label that is not the raw field name", len(labels) == 17
+          and all(labels[n] != n and labels[n] for n in names))
+    check("the raw field name is still shown in small text under each input", all(f"{n} · " in txt for n in names))
+    check("one example: 'Starting grid position' / 'Qualifying position'", "Starting grid position" in labels.values()
+          and "Qualifying position" in labels.values())
+
+    print("\n=== S4. SHAP chart shows the six features the explanation names, first and marked")
+    at = handoff()
+    predict_click(at)
+    pr = at.session_state["pred_result"]
+    pos, neg = top_contributions(pr["ex"]["shap"], 3)
+    six = {f for f, _ in pos + neg}
+    spec = json.loads(at.get("vega_lite_chart")[0].proto.spec)
+    order = spec["encoding"]["y"]["sort"]
+    c = pr["ex"]["shap"]["contributions_pp"]
+    rest = [f for f, _ in sorted(((f, v) for f, v in c.items() if f not in six), key=lambda kv: -abs(kv[1]))][:2]
+    check(f"chart has 8 bars: the six named features first (marked ★), then the next two largest {rest}",
+          len(order) == 8 and {o[2:] for o in order[:6]} == six and all(o.startswith("★ ") for o in order[:6])
+          and order[6:] == rest)
+    named_in_text = features_named(pr["words"]["text"])
+    check(f"every feature the explanation text names is on the chart ({sorted(named_in_text)})",
+          set(named_in_text) <= {o.replace("★ ", "") for o in order})
+    check("caption says what ★ means", "★ = the six features the explanation text names" in page_text(at))
+    common(at, "S4")
+
+    print("\n=== S5. trace: null parameters shown as plain text (not st.json, which paints null red)")
+    at = fresh()
+    buttons(at)[EXAMPLE_1].click().run()
+    codes = [c.value for c in at.code]
+    check("no st.json element anywhere on the page", len(at.json) == 0)
+    check("parameters shown as plain code with null written out", any('"year_from": null' in v for v in codes))
+    check("a caption explains null", "null = that optional filter was not given" in page_text(at))
+    common(at, "S5")
+
+    print("\n=== S6. drawing caption 'Showing the first N results of M' matches the data")
+    at = fresh()
+    send(at, "Who won the 2019 German Grand Prix?")
+    turn = at.session_state["history"][-1]["turn"]
+    r = next(x for x in turn.results if x.template_id == "race_result")
+    n = len({x["id"] for x in r.subgraph["nodes"] if x["label"] == "Result"})
+    m = len(r.rows)
+    check(f"drawing has {n} Result nodes, the table has {m} rows (N < M)", 0 < n < m)
+    check(f"caption 'Showing the first {n} results of {m}.' is on the page", f"Showing the first {n} results of {m}." in page_text(at))
+    at2 = fresh()
+    send(at2, "How did Verstappen finish at the 2019 German Grand Prix?")
+    t2 = at2.session_state["history"][-1]["turn"]
+    r2 = [x for x in t2.results if x.template_id == "race_result"]
+    if r2 and len(r2[0].rows) == 1:
+        check("whole result drawn (1 of 1): no 'Showing the first' caption", "Showing the first" not in page_text(at2))
+    else:
+        check(f"(skipped: the pipeline gave {[x.template_id for x in t2.results]} for the driver question)", True)
+    common(at, "S6")
+
+    print("\n=== S7. model answer is shown as markdown with normal spaces (display only)")
+    fake = {"text": "Oscar\u202fPiastri made the fastest stop: **27.489\u202fseconds** (pit\u2011lane time).", "latency_ms": 10,
+            "input_tokens": 1, "output_tokens": 1, "finish_reason": "stop"}
+    with mock.patch("llm.answer.chat", return_value=fake), mock.patch("llm.answer._load_cache", return_value={}), \
+            mock.patch("llm.answer._save_cache"):
+        at = fresh()
+        send(at, "Who made the fastest pit stop at the 2023 Qatar Grand Prix?")
+    ans = [m.value for m in at.markdown if "Piastri" in str(m.value) and "27.489" in str(m.value)]
+    check("answer reaches the page as markdown (the ** are markup, not wrapped in an HTML escape)",
+          len(ans) >= 2 and all("**27.489 seconds**" in a and "&lt;" not in a and "<div" not in a for a in ans))
+    check("narrow no-break space and non-breaking hyphen replaced by normal ones (stored text untouched)",
+          all("\u202f" not in a and "\u2011" not in a for a in ans) and all("pit-lane" in a for a in ans))
+    common(at, "S7")
 
 
 def main():
@@ -383,6 +528,7 @@ def main():
         common(at, "neo4j down, message sent")
 
     prediction_scenarios()
+    styling_scenarios()
 
     print(f"\n{COUNTS['PASS']} PASS, {COUNTS['FAIL']} FAIL")
     print("FAILED:" if FAILS else "ALL CHECKS PASSED", FAILS or "")

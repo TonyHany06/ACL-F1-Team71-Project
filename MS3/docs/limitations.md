@@ -41,3 +41,26 @@ Prediction view (step 6b)
 16. In manual mode the three pre-race facts are marked "not available (manual input)" and the explanation is written from the numbers
     only. If a driver/race pair is not in the 2003-2024 table, the form holds training medians and a blue flag says so.
 17. The actual finish is shown only after Predict (never in the header or form).
+
+Styling and fixes (step 6c)
+18. AppTest cannot judge looks. Still to be looked at in a browser: the sticky result column on the Prediction view (CSS position: sticky;
+    needs a browser that supports :has()), the width and readability of the subgraph drawing, the Titillium Web font (needs internet),
+    the kerb stripe / stat bar, the spacing under the answers and the red/grey bars of the SHAP chart.
+19. The persona was renamed Pit Wall -> Gridlytics in llm/prompts.py and prediction/explanation_prompt.py. This changed every prompt text,
+    so all cached model answers were regenerated. After the rename, the check "contributions are worded as associations" failed for one
+    development case (the model wrote "strongest contributions to this higher probability"). Two approved prompt edits in
+    prediction/explanation_prompt.py followed: (a) a rule to use "the model associates <feature> with a higher/lower probability" and not
+    contributes/drives/causes/leads to (this alone still failed, on another case); (b) in the numbered rule, "contributions" became
+    "features" plus "do not use the word contribution(s) for features; start each statement with 'The model associates'". After (b) all
+    six development cases pass. The wording is a model behaviour, not a guarantee: another model or a prompt edit can word it differently,
+    and the check (and a human reader in step 7) is what catches it. The check was never loosened.
+20. The drawing caption: N = distinct nodes of one label in the drawing (DRAW_RULES in app.py, per template), M = rows of the table (or the
+    wins / shared_races column for driver_wins and h2h_teammates). circuit_winners has no total, so its caption gives N only. The
+    drawing's own query (kg/templates.py, frozen) decides which rows are drawn; "first N" is claimed only where the drawing is the
+    top of the table (race_result, quali_race, pit_race).
+21. The prediction boxes show 4 decimals. If a box still holds the 4-decimal text of the loaded value, the exact loaded value is sent
+    (so the display cannot change the model input). Consequence: a user who types exactly that rounded text gets the exact loaded value.
+22. The "unknown (no history yet)" tick box replaces the empty number box. The number box stays visible (training median) and is ignored
+    while the box is ticked. The labels restate the spec help text (they are short names, not new definitions).
+23. Model answers are shown as markdown. Narrow no-break spaces (U+202F) and non-breaking hyphens (U+2011) are replaced by ordinary
+    ones for display only; the stored and cached text is unchanged.

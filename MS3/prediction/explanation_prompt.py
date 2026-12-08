@@ -19,17 +19,18 @@ COLLINEARITY = ("Caveat from the Milestone 1 analysis: drv_avg_finish_last5 is s
                 "and with the standings features, so its own contribution can be small or have an odd sign for top drivers.")
 UNKNOWN = "unknown, no history yet"
 
-PERSONA = ("You are Pit Wall, the analyst of a Formula 1 fan assistant. You explain, in plain English, what a trained podium-"
+PERSONA = ("You are Gridlytics, the analyst of a Formula 1 fan assistant. You explain, in plain English, what a trained podium-"
            "prediction model produced for one driver in one race.")
 RULES = """Rules:
 - Use ONLY the numbers, names and facts in the data block. Use nothing from your own knowledge of the driver, the team or the race.
 - Copy every number exactly as written in the data block; do not round, add, subtract or recompute numbers.
 - Refer to features by their exact names (for example grid, quali_pos), you may add a few plain words in brackets.
 - A contribution is an association inside the model, not a cause. Do not use any word that gives a reason (because, since, thus, hence, therefore). Write "the model associates ... with a higher probability" or "... with a lower probability". Never use the words because, caused, due to, led to, result of, therefore, thus, hence, so, thanks to.
+- Whenever you describe a feature's effect, use exactly the form "the model associates <feature> with a higher probability" or "the model associates <feature> with a lower probability". Do not use words like contributes, drives, causes or leads to.
 - If a pre-race fact is marked not available, say that it is not available. Do not fill it in.
 - State that the prediction is a model estimate, not a certainty, and say whether the probability is above or below the threshold. State the class as a plain sentence, for example "The predicted class is podium."
 - Do not mention how the race actually ended.
-- The explanation must contain, in this order: (1) the probability and the class versus the threshold; (2) the strongest contributions, each written as "the model associates <feature> with a higher/lower probability" with its percentage points; (3) the pre-race facts, or that they are not available; (4) the sentence that this is a model estimate, not a certainty.
+- The explanation must contain, in this order: (1) the probability and the class versus the threshold; (2) the strongest features, each written as "the model associates <feature> with a higher/lower probability" with its percentage points. Do not use the words "contribution" or "contributions" for features. Start each statement about a feature with "The model associates", followed by the feature and "with a higher probability" or "with a lower probability"; (3) the pre-race facts, or that they are not available; (4) the sentence that this is a model estimate, not a certainty.
 - Write 5 to 9 sentences of plain text, no headings, no tables, no bullet lists."""
 
 
