@@ -73,8 +73,8 @@ Update at the end of every step.
 ## 5 User interface
 | Spec sentence | Where | Status |
 |---|---|---|
-| Chat view: history with clarifying questions; two models side by side labelled with the model id; retrieval trace (intent, entities, subgraph drawing + node table + edge table + relationship statements, Cypher + parameters, raw results); out-of-domain refusal with no trace; entity cache visible | `app.py` | missing (step 6) |
-| Prediction view: pre-filled or manual; probability, class, actual finish; plot beside the explanation | `app.py` | missing (step 6) |
+| Chat view: history with clarifying questions; two models side by side labelled with the model id; retrieval trace (intent, entities, subgraph drawing + node table + edge table + relationship statements, Cypher + parameters, raw results); out-of-domain refusal with no trace; entity cache visible | `app.py`, `eval/app_check.py` | partial (step 6a, `app.py`; 60 AppTest checks pass in `eval/app_check.py`: history incl. clarification, two models side by side labelled with model ids, trace with Cypher + parameters + rows + relationship statements + subgraph drawing (graphviz) + node/edge tables read from the stored turn, refusal without trace, entity cache visible, startup checks, empty-result sentence, 'API connection error'; AppTest cannot judge the look and cannot see the graph drawing itself, so the visual result must be looked at by a human; styling = step 6c) |
+| Prediction view: pre-filled or manual; probability, class, actual finish; plot beside the explanation | `app.py` | partial (6a: chat hand-off button + placeholder page showing the pre-filled driver/race/year; the form, probability and plot = step 6b) |
 | "There is no screenshot upload, no photo input, no voice input or output, and no generated-chart path." | design rule | done so far (nothing built) |
 
 ## 6 Experiments, results and improvements (report)

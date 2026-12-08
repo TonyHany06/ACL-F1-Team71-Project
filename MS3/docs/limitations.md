@@ -20,3 +20,12 @@ Prediction inputs (step 5a)
 LLM layer (step 4)
 8. Only the four Groq models that exist on 7 Dec 2026 are used (no Llama chat model left; see `docs/llm_models_note.md`).
 9. The LLM response cache is git-ignored: a fresh run by a grader makes new calls and may word answers differently.
+
+Chat interface (step 6a)
+10. The intent classifier abstains on "How many races did Hamilton win at Silverstone?" (rule: no match, embedding: below the
+    threshold), while "How many wins did Hamilton have at Silverstone?" and "How many races did Hamilton win in Singapore?" work.
+    The first example button therefore uses the working wording. This is a real NLU gap found while building the example
+    questions; it is not fixed (nlu/ is frozen) and is a candidate for the error analysis.
+11. AppTest checks that elements and texts exist; it cannot judge layout, colours, fonts or whether the subgraph drawing is readable.
+    The Titillium Web font is loaded from Google Fonts and needs internet (falls back to a sans-serif font offline).
+12. "Understanding + other" time in the trace is derived (total minus query minus models), not measured separately.
