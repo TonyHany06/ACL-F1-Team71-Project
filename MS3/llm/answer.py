@@ -37,6 +37,8 @@ class LLMAnswer:
     input_tokens: int = None
     output_tokens: int = None
     reason: str = None               # technical reason for the log only (redacted); NOT shown in the interface
+    retries: int = 0                 # retries after HTTP 429/503 in the fresh call (0 for a cached answer; not cached itself)
+    retry_wait_ms: int = 0           # milliseconds slept before those retries
 
 
 def _load_cache():
@@ -91,6 +93,7 @@ def generate(msgs, model_id, fallback_text, use_cache=True, max_tokens=MAX_TOKEN
             return LLMAnswer(text=hit["text"], model=cfg["id"], cached=True, prompt=prompt_text,
                              latency_ms=hit.get("latency_ms"), input_tokens=hit.get("input_tokens"),
                              output_tokens=hit.get("output_tokens"))
+    r = {}
     try:
         r = chat(cfg, msgs, temperature=0.0, max_tokens=max_tokens)
         if not r["text"].strip():
@@ -99,7 +102,9 @@ def generate(msgs, model_id, fallback_text, use_cache=True, max_tokens=MAX_TOKEN
             raise LLMError("answer truncated at the token limit")
     except Exception as err:                                # no key, network, rate limit, timeout, bad response ...
         return LLMAnswer(text=fallback_text, model=cfg["id"], error=API_ERROR, fallback_used=True, prompt=prompt_text,
-                         reason=f"{type(err).__name__}: {err}"[:300])
+                         reason=f"{type(err).__name__}: {err}"[:300],
+                         retries=getattr(err, "retries", r.get("retries", 0)),
+                         retry_wait_ms=getattr(err, "retry_wait_ms", r.get("retry_wait_ms", 0)))
     if use_cache:
         with _lock:
             cache = _load_cache()
@@ -107,4 +112,5 @@ def generate(msgs, model_id, fallback_text, use_cache=True, max_tokens=MAX_TOKEN
                           "input_tokens": r["input_tokens"], "output_tokens": r["output_tokens"]}
             _save_cache(cache)
     return LLMAnswer(text=r["text"], model=cfg["id"], prompt=prompt_text, latency_ms=r["latency_ms"],
-                     input_tokens=r["input_tokens"], output_tokens=r["output_tokens"])
+                     input_tokens=r["input_tokens"], output_tokens=r["output_tokens"],
+                     retries=r.get("retries", 0), retry_wait_ms=r.get("retry_wait_ms", 0))

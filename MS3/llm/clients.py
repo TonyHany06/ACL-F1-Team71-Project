@@ -53,7 +53,20 @@ THINK = re.compile(r"<think>.*?</think>", re.S)
 
 
 def chat(model_cfg, messages, temperature=0.0, max_tokens=500, timeout=60):
-    """Returns dict(text, input_tokens, output_tokens, latency_ms). Raises LLMError on any failure."""
+    """Returns dict(text, input_tokens, output_tokens, latency_ms, finish_reason, retries, retry_wait_ms).
+    Raises LLMError on any failure; the error carries .retries and .retry_wait_ms too (retries after HTTP 429/503 and the
+    milliseconds slept before them; 0 when there were none). Counting only: the retry policy is unchanged."""
+    stats = {"retries": 0, "retry_wait_ms": 0}
+    try:
+        out = _chat(model_cfg, messages, temperature, max_tokens, timeout, stats)
+    except LLMError as err:
+        err.retries, err.retry_wait_ms = stats["retries"], stats["retry_wait_ms"]
+        raise
+    out.update(stats)
+    return out
+
+
+def _chat(model_cfg, messages, temperature, max_tokens, timeout, stats):
     load_env_file()
     prov = PROVIDERS[model_cfg["provider"]]
     headers = {"Content-Type": "application/json"}
@@ -77,6 +90,8 @@ def chat(model_cfg, messages, temperature=0.0, max_tokens=500, timeout=60):
         except ValueError:
             delay = 5
         time.sleep(delay)
+        stats["retries"] += 1
+        stats["retry_wait_ms"] += int(round(delay * 1000))
         try:
             r = requests.post(prov["base_url"] + "/chat/completions", headers=headers, json=body, timeout=timeout)
         except requests.RequestException as err:
