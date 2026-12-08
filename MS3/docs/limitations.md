@@ -29,3 +29,15 @@ Chat interface (step 6a)
 11. AppTest checks that elements and texts exist; it cannot judge layout, colours, fonts or whether the subgraph drawing is readable.
     The Titillium Web font is loaded from Google Fonts and needs internet (falls back to a sans-serif font offline).
 12. "Understanding + other" time in the trace is derived (total minus query minus models), not measured separately.
+
+Prediction view (step 6b)
+13. The design's grey default values are replaced by a caption under each field ("from data", "from your question", "default (training
+    median)", "edited"). The caption compares the last submitted values with the loaded ones, so it updates when Predict is pressed,
+    not while typing (Streamlit forms send values only on submit).
+14. AppTest cannot clear a number box (set_value(None) is ignored), so the "<field> needs a value" refusal is tested in
+    eval/prediction_check.py but not through the page. The charts (SHAP / LIME) are counted, not looked at.
+15. The data split line (train / validation / test) comes from the MS1 feature table. For a race in the training years, the probability is
+    not an independent test of the model, and the page says so.
+16. In manual mode the three pre-race facts are marked "not available (manual input)" and the explanation is written from the numbers
+    only. If a driver/race pair is not in the 2003-2024 table, the form holds training medians and a blue flag says so.
+17. The actual finish is shown only after Predict (never in the header or form).

@@ -10,6 +10,7 @@ import html
 import json
 import os
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -241,6 +242,323 @@ def render_turn(item, idx, is_last, cfg_by_id):
             flag("red", turn.answer)
 
 
+# ---------------------------------------------------------------- prediction view (step 6b)
+GROUPS = [("grid", "Grid", "where the car starts"), ("qualifying", "Qualifying", "Saturday result"),
+          ("driver_form", "Driver form", "last 5 races"), ("constructor_form", "Constructor form", "team record"),
+          ("standings", "Standings", "before the race"), ("context", "Context", "race details")]
+SPLIT_LINES = {
+    "train": "Data split: train (2003-2019). The model was fitted on this race, so this is not an independent test.",
+    "validation": "Data split: validation (2020-2021). The model was not fitted on this race; it was used to choose the "
+                  "decision threshold.",
+    "test": "Data split: test (2022-2024). The model did not see this race in training."}
+ASSOC = "Associations in the model, not causes"
+
+
+def _none(v):
+    return None if v is None or (isinstance(v, float) and v != v) else v
+
+
+def default_values():
+    from prediction.spec import input_fields
+    out = {}
+    for s in input_fields():
+        d = s["default"]
+        out[s["name"]] = int(round(d)) if s["type"] in ("int", "binary") else float(d)
+    return out
+
+
+def sig_of(p):
+    return (p.get("driver_id"), p.get("race_id"), p.get("grid"), p.get("quali_pos"))
+
+
+def load_context(p):
+    """Fill the form from the data table (chat grid / qualifying position win over the table). Runs once per new hand-off."""
+    from prediction.features import lookup_features
+    ss = st.session_state
+    ss.pred_gen = ss.get("pred_gen", 0) + 1
+    ss.pred_result = None
+    ss.pred_errors = None
+    found = lookup_features(p["driver_id"], p["race_id"]) if p.get("driver_id") and p.get("race_id") else None
+    ctx = {"driver_id": p.get("driver_id"), "driver": p.get("driver"), "race_id": p.get("race_id"), "race": p.get("race"),
+           "round": p.get("round")}
+    if found:
+        values = {k: _none(v) for k, v in found["values"].items()}
+        src = {k: "from data" for k in values}
+        for k in ("grid", "quali_pos"):
+            if p.get(k) is not None:
+                values[k] = int(p[k])
+                src[k] = "from your question"
+        ctx.update(mode="data", constructor_id=found["meta"]["constructorId"], split=found["meta"]["split"],
+                   round=found["meta"]["round"], actual=found["actual"])
+    else:
+        values = default_values()
+        src = {k: "default (training median)" for k in values}
+        for k in ("grid", "quali_pos"):
+            if p.get(k) is not None:
+                values[k] = int(p[k])
+                src[k] = "from your question"
+        ctx.update(mode="defaults", constructor_id=None, split=None, actual=None)
+    ss.pred_ctx = ctx
+    ss.pred_values = dict(values)
+    ss.pred_base = dict(values)
+    ss.pred_src = src
+
+
+def start_manual():
+    ss = st.session_state
+    ss.pred_gen = ss.get("pred_gen", 0) + 1
+    ss.pred_result = None
+    ss.pred_errors = None
+    v = default_values()
+    ss.pred_ctx = {"mode": "manual", "driver_id": None, "driver": None, "race_id": None, "race": None, "round": None,
+                   "constructor_id": None, "split": None, "actual": None}
+    ss.pred_values, ss.pred_base = dict(v), dict(v)
+    ss.pred_src = {k: "default (training median)" for k in v}
+
+
+def reset_to_data():
+    ss = st.session_state
+    if ss.prefill:
+        load_context(ss.prefill)
+        ss.pred_prefill_sig = sig_of(ss.prefill)
+
+
+def field_input(s, gen, val):
+    key = f"pf_{gen}_{s['name']}"
+    if s["type"] == "binary":
+        return st.selectbox(s["name"], [0, 1], index=int(val or 0), key=key, help=s["help"])
+    if s["type"] == "int":
+        return st.number_input(s["name"], value=None if val is None else int(val), step=1, format="%d", key=key,
+                               help=s["help"], placeholder="unknown" if s["nullable"] else None)
+    return st.number_input(s["name"], value=None if val is None else float(val), step=0.01, format="%g", key=key,
+                           help=s["help"], placeholder="unknown" if s["nullable"] else None)
+
+
+def clean_number(x):
+    return x                                     # None (empty box) stays None: the validator decides
+
+
+def render_form(gen):
+    """The form. Returns (submitted, values). Nothing here predicts anything."""
+    from prediction.spec import input_fields
+    ss = st.session_state
+    fields = input_fields()
+    values = {}
+    with st.form(f"pform_{gen}", border=True):
+        for gkey, title, sub in GROUPS:
+            group = [s for s in fields if s["group"] == gkey]
+            if not group:
+                continue
+            st.markdown(f"**{title}** · <span class='gl-meta'>{sub}</span>", unsafe_allow_html=True)
+            cols = st.columns(2)
+            for i, s in enumerate(group):
+                with cols[i % 2]:
+                    values[s["name"]] = field_input(s, gen, ss.pred_values.get(s["name"]))
+                    shown = f"{s['min_shown']:g} to {s['max_shown']:g} · {s['unit']}"
+                    base, now = ss.pred_base.get(s["name"]), ss.pred_values.get(s["name"])
+                    src = "edited" if base != now else ss.pred_src.get(s["name"], "")
+                    st.caption(f"{shown} · {src}" + (" · empty = unknown" if s["nullable"] else ""))
+            if gkey == "qualifying":
+                v = ss.pred_values
+                if v.get("grid") is not None and v.get("quali_pos") is not None:
+                    st.caption(f"grid_minus_quali = grid - quali_pos = {v['grid'] - v['quali_pos']} (computed, not entered)")
+                else:
+                    st.caption("grid_minus_quali = grid - quali_pos (computed, not entered)")
+        submitted = st.form_submit_button("Predict", type="primary")
+    return submitted, {k: clean_number(v) for k, v in values.items()}
+
+
+def not_available_facts(reason):
+    from prediction import facts as pfacts
+    return {"race_date": "not applicable", "race": None,
+            "facts": [{"template": t, "rows": [], "scope": None, "params": {}, "available": False, "note": reason}
+                      for t in pfacts.TEMPLATES]}
+
+
+def get_facts(ctx, res):
+    from prediction import facts as pfacts
+    if ctx["mode"] != "data":
+        return not_available_facts("manual input: no driver and race selected" if ctx["mode"] == "manual"
+                                   else "this driver and race are not in the feature table")
+    if res is None:
+        return not_available_facts("the knowledge graph is not reachable")
+    try:
+        return pfacts.pre_race_facts(res.retriever, ctx["driver_id"], ctx["race_id"], ctx["constructor_id"])
+    except pfacts.LeakageError:
+        return not_available_facts("withheld: a fact failed the date check")
+    except Exception:
+        return not_available_facts("the knowledge graph could not be read")
+
+
+def run_prediction(values, res, have_key, model_a):
+    """Only called from the Predict button. validate -> explain (SHAP/LIME, includes the probability) -> facts -> words."""
+    from prediction import explain as pexplain
+    from prediction import explanation_prompt as pprompt
+    from prediction import validate as pvalidate
+    ss = st.session_state
+    ss.pred_values = dict(values)                      # the form keeps what the user typed, valid or not
+    ok, errors = pvalidate.validate_inputs(values)
+    if not ok:
+        ss.pred_errors, ss.pred_result = errors, None
+        return
+    ss.pred_errors = None
+    ctx = ss.pred_ctx
+    with st.spinner("Running the model, then SHAP and LIME on this one entry ..."):
+        ex = pexplain.explain(values)
+        facts = get_facts(ctx, res)
+        driver = ctx["driver"] or "the driver (manual input)"
+        race = ctx["race"] or "the race (manual input)"
+        if have_key:
+            words = pprompt.explain_in_words(ex, driver, race, facts, model_a)
+        else:
+            words = {"text": pprompt.plain_reading(ex, driver, race, facts), "error": None, "model": None, "cached": False,
+                     "latency_ms": None, "input_tokens": None, "output_tokens": None}
+        if words.get("error") and not words.get("text"):
+            words["text"] = pprompt.plain_reading(ex, driver, race, facts)
+    ss.pred_result = {"ex": ex, "facts": facts, "words": words, "ctx": dict(ctx), "values": dict(values),
+                      "edited": values != ss.pred_base, "have_key": have_key}
+
+
+def actual_text(actual):
+    if not actual:
+        return None
+    pos = actual.get("position")
+    if pos is None:
+        return "Actual finish (known): " + ("on the podium" if actual["podium"] else "not on the podium")
+    where = f"P{pos}" if str(pos).isdigit() else f"no classified position (status {pos})"
+    return f"Actual finish (known): {where}, " + ("on the podium" if actual["podium"] else "not on the podium")
+
+
+def render_result_summary(pr):
+    ex, ctx = pr["ex"], pr["ctx"]
+    st.markdown("<span class='gl-meta'>Chance of a podium finish</span>", unsafe_allow_html=True)
+    st.markdown(f"<div style='font-family:Titillium Web,sans-serif;font-size:3rem;font-weight:700;line-height:1.1'>"
+                f"{ex['probability'] * 100:.1f}%</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='gl-answer'><b>Predicted: {'podium' if ex['is_podium'] else 'no podium'}</b></div>",
+                unsafe_allow_html=True)
+    st.caption(f"Threshold: {ex['threshold']:.4f} (podium if the chance is at or above {ex['threshold'] * 100:.2f}%). "
+               "This is a model estimate, not a certainty.")
+    if ctx["mode"] == "data":
+        a = actual_text(ctx.get("actual"))
+        if a:
+            st.markdown(f"<div class='gl-answer'>{html.escape(a)}</div>", unsafe_allow_html=True)
+            if pr["edited"]:
+                st.caption("You edited some inputs. The actual finish is the real result of the original entry.")
+        if ctx.get("split") in SPLIT_LINES:
+            st.caption(SPLIT_LINES[ctx["split"]])
+    secs = ex["seconds"]
+    lime_s = "not run for this entry" if secs.get("lime") is None else f"{secs['lime']:.2f} s"
+    st.caption(f"Measured on this run: SHAP {secs['shap']:.2f} s, LIME {lime_s}.")
+
+
+def shap_chart(contrib):
+    top = sorted(contrib.items(), key=lambda kv: -abs(kv[1]))[:8]
+    df = pd.DataFrame(top, columns=["feature", "pp"])
+    df["direction"] = ["higher" if v > 0 else "lower" for v in df["pp"]]
+    return alt.Chart(df).mark_bar().encode(
+        x=alt.X("pp:Q", title="percentage points"), y=alt.Y("feature:N", sort=list(df["feature"]), title=None),
+        color=alt.Color("direction:N", scale=alt.Scale(domain=["higher", "lower"], range=["#E10600", "#8A8A94"]),
+                        legend=alt.Legend(title="associated with")),
+        tooltip=["feature", "pp"]).properties(height=260)
+
+
+def lime_chart(items):
+    df = pd.DataFrame(items)[["condition", "weight_pp"]]
+    df["direction"] = ["higher" if v > 0 else "lower" for v in df["weight_pp"]]
+    return alt.Chart(df).mark_bar().encode(
+        x=alt.X("weight_pp:Q", title="percentage points"), y=alt.Y("condition:N", sort=list(df["condition"]), title=None),
+        color=alt.Color("direction:N", scale=alt.Scale(domain=["higher", "lower"], range=["#E10600", "#8A8A94"]),
+                        legend=alt.Legend(title="associated with")),
+        tooltip=["condition", "weight_pp"]).properties(height=260)
+
+
+def render_explanations(pr, cfg_by_id):
+    ex, w = pr["ex"], pr["words"]
+    left, right = st.columns(2)
+    with left:
+        tab_shap, tab_lime = st.tabs(["SHAP", "LIME"])
+        with tab_shap:
+            st.altair_chart(shap_chart(ex["shap"]["contributions_pp"]), width="stretch")
+            st.caption(f"Eight largest contributions, in percentage points relative to the model's average prediction "
+                       f"({ex['shap']['base_value'] * 100:.1f}%). Red = associated with a higher chance, grey = lower.")
+            with st.expander("All 18 SHAP values"):
+                st.dataframe(pd.DataFrame(sorted(ex["shap"]["contributions_pp"].items(), key=lambda kv: -abs(kv[1])),
+                                          columns=["feature", "percentage points"]), hide_index=True)
+        with tab_lime:
+            if ex["lime"]:
+                st.altair_chart(lime_chart(ex["lime"]), width="stretch")
+                st.caption("LIME: a local approximation around this entry, in percentage points. It can disagree with SHAP.")
+            else:
+                flag("yellow", ex["lime_message"] or "LIME is not available for this entry.")
+    with right:
+        if w.get("error"):
+            flag("yellow", API_ERROR)                              # only this text; the reason stays in the log
+            st.markdown("<span class='gl-model'>Direct reading</span> <span class='gl-meta'>(from the numbers)</span>",
+                        unsafe_allow_html=True)
+        elif w.get("model"):
+            meta = f"{(w.get('latency_ms') or 0) / 1000:.1f} s" + (" · cached" if w.get("cached") else "")
+            st.markdown(f"<span class='gl-model'>Explanation · {html.escape(model_label(cfg_by_id, w['model']))}</span> "
+                        f"<span class='gl-meta'>{meta}</span>", unsafe_allow_html=True)
+        else:
+            st.markdown("<span class='gl-model'>Direct reading (no language model)</span>", unsafe_allow_html=True)
+        st.markdown(f"<div class='gl-answer'>{as_markdown(w['text'])}</div>", unsafe_allow_html=True)
+        st.caption(ASSOC)
+
+
+def prediction_view(res, bundle_ok, bundle_msg, have_key, model_a, cfg_by_id):
+    ss = st.session_state
+    st.subheader("Podium prediction")
+    if not bundle_ok:
+        flag("red", "Prediction is unavailable: the model file did not load or did not pass its check.", bundle_msg)
+        st.button("Predict", disabled=True, key="predict_disabled")
+        st.caption("The chat view still works.")
+        return
+    p = ss.prefill
+    if p and ss.get("pred_prefill_sig") != sig_of(p):
+        load_context(p)
+        ss.pred_prefill_sig = sig_of(p)
+    ctx = ss.get("pred_ctx")
+    if ctx is None:
+        flag("blue", "Ask a prediction question in the chat (for example: Will Norris finish on the podium at the 2024 "
+                     "Abu Dhabi Grand Prix?) and press Open Prediction, or enter the values yourself.")
+        st.button("Enter values manually", on_click=start_manual, key="manual_start")
+        return
+    if ctx["mode"] == "manual":
+        st.markdown("**Manual input** · no driver or race selected")
+    else:
+        st.markdown(f"**{html.escape(str(ctx['driver']))}** · {html.escape(str(ctx['race']))}"
+                    + (f" (round {ctx['round']})" if ctx.get("round") else ""))
+        if ctx["mode"] == "defaults":
+            flag("blue", "This driver and race are not in the 2003-2024 feature table, so the form holds training medians. "
+                         "Please edit the values.")
+        else:
+            missing = (p or {}).get("missing_from_message") or []
+            if missing:
+                st.caption("Not given in the question, filled from the data: " + ", ".join(missing))
+    b1, b2, _ = st.columns([1, 1, 3])
+    if p:
+        b1.button("Reset to data", on_click=reset_to_data, key="reset_data")
+    b2.button("Enter manually", on_click=start_manual, key="manual_btn")
+    st.caption("Nothing is predicted until you press Predict. Every value is checked first; an invalid value is refused.")
+
+    form_col, result_col = st.columns([5, 6])
+    with form_col:
+        submitted, values = render_form(ss.pred_gen)
+    if submitted:
+        run_prediction(values, res, have_key, model_a)
+    with result_col:
+        if ss.get("pred_errors"):
+            flag("red", "Nothing was predicted. These values were refused:")
+            for e in ss.pred_errors:
+                flag("red", e)
+        elif ss.get("pred_result"):
+            render_result_summary(ss.pred_result)
+        else:
+            st.caption("The result appears here after you press Predict.")
+    if ss.get("pred_result") and not ss.get("pred_errors"):
+        render_explanations(ss.pred_result, cfg_by_id)
+
+
 # ---------------------------------------------------------------- page
 def main():
     st.markdown(CSS, unsafe_allow_html=True)
@@ -330,18 +648,7 @@ def main():
         st.rerun()
 
     if st.session_state.view == "Prediction":
-        st.subheader("Podium prediction")
-        p = st.session_state.prefill
-        if not p:
-            flag("blue", "Ask a prediction question in the chat (for example: Will Norris finish on the podium at the "
-                         "2024 Abu Dhabi Grand Prix?) and press Open Prediction.")
-        else:
-            st.markdown(f"**Driver:** {p.get('driver')}  \n**Race:** {p.get('race')}  \n**Year:** {p.get('season')}  \n"
-                        f"**Round:** {p.get('round')}")
-            missing = p.get("missing_from_message") or []
-            if missing:
-                st.caption("Not given in the question (will be filled from the data in the form): " + ", ".join(missing))
-        flag("blue", "The prediction form comes in step 6b. Nothing has been predicted.")
+        prediction_view(res, bundle_ok, bundle_msg, have_key, model_a, cfg_by_id)
         return
 
     if not neo_ok:
@@ -352,7 +659,7 @@ def main():
         st.caption("Drivers, teams, circuits, seasons, pit stops and podium chances, 1950 to 2024. Tap a question to start.")
         cols = st.columns(2)
         for i, q in enumerate(EXAMPLES):
-            cols[i % 2].button(q, key=f"ex_{i}", on_click=queue_message, args=(q,), use_container_width=True)
+            cols[i % 2].button(q, key=f"ex_{i}", on_click=queue_message, args=(q,), width="stretch")
     for i, item in enumerate(hist):
         render_turn(item, i, i == len(hist) - 1, cfg_by_id)
 
