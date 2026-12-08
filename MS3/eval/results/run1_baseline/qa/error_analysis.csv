@@ -1,0 +1,14 @@
+id,stage,expected_behavior,label_intent,pred_intent,turn_kind,entity_match,behaviour_ok,correct,gold_gap,detail,question
+q07,intent,answer,constructor_performance,season_standings,clarify,exact,False,,yes,"labeled constructor_performance, predicted season_standings",What was Williams' best constructors' championship finish?
+q09,gold_gap,answer_using_previous_turn,head_to_head,head_to_head,answer,n/a,True,,yes,no template of the labeled intent returns the asked quantity (protocol 1.2),And who had more wins?
+q10,gold_gap,answer,head_to_head,head_to_head,answer,exact,True,,yes,no template of the labeled intent returns the asked quantity (protocol 1.2),Compare Alonso and Räikkönen's career podium totals.
+q15,intent,answer,circuit_facts,,rephrase,miss,False,,yes,"labeled circuit_facts, predicted None",How many laps was the 2023 Monaco Grand Prix?
+q19,intent,answer,qualifying_grid,race_result,answer,exact,True,True,no,"labeled qualifying_grid, predicted race_result",Can you list the top three qualifiers for the 2024 Monaco GP?
+q22,gold_gap,answer,pit_stops,pit_stops,answer,exact,True,,yes,no template of the labeled intent returns the asked quantity (protocol 1.2),What was Verstappen's average pit stop time in 2022?
+q27,intent,answer,team_history,circuit_facts,clarify,exact,False,,yes,"labeled team_history, predicted circuit_facts",When did Mercedes return as a works team in Formula 1?
+q28,intent,answer,team_history,constructor_performance,answer,exact,True,,yes,"labeled team_history, predicted constructor_performance",In what year did Renault first enter F1 as a constructor?
+q30,entity,ask_which_race,podium_prediction,podium_prediction,clarify,partial,True,,no,found ['driver=Lando Norris']; missing ['grid_position=2']; wrong [],Will Norris finish on the podium if he starts second?
+q37,intent,refuse,out_of_scope,race_result,empty,n/a,False,,no,"labeled out_of_scope, predicted race_result",Who won the 2024 Le Mans 24 Hours?
+q38,behaviour/guard,empty_message,pit_stops,pit_stops,clarify,exact,False,,no,kind=clarify,Show me pit stop counts for the 2010 season.
+q39,intent,empty_message,season_standings,out_of_scope,refusal,miss,False,,no,"labeled season_standings, predicted out_of_scope",Who led the drivers' championship in 2025?
+q40,intent,empty_message_or_not_found,driver_performance,season_standings,clarify,n/a,True,,no,"labeled driver_performance, predicted season_standings",How many Grand Prix starts did fictional driver Alex Example make?
