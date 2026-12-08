@@ -1,0 +1,37 @@
+id,intent,question
+w01,driver_performance,How many podium finishes did Sebastian Vettel collect in his career?
+w02,driver_performance,What is Fernando Alonso's average finishing position at Suzuka?
+w03,driver_performance,How many races did Nico Rosberg win between 2013 and 2016?
+w04,driver_performance,How many times did Ayrton Senna start from pole position?
+w05,constructor_performance,How many races did Ferrari win between 2000 and 2004?
+w06,constructor_performance,What was Red Bull's reliability from 2015 to 2020?
+w07,constructor_performance,How many points did Mercedes score between 2014 and 2016?
+w08,constructor_performance,How many race entries did Haas have in 2019?
+w09,head_to_head,Did Vettel or Webber finish ahead more often as Red Bull teammates?
+w10,head_to_head,Compare Russell and Hamilton at Mercedes.
+w11,head_to_head,"Who beat whom more often, Leclerc or Sainz, at Ferrari?"
+w12,head_to_head,Compare Senna and Prost as teammates at McLaren.
+w13,race_result,Who finished second at the 2012 Brazilian Grand Prix?
+w14,race_result,Give me the top ten of the 2016 Monaco Grand Prix.
+w15,race_result,What was Ricciardo's result at the 2018 Monaco GP?
+w16,race_result,Who set the fastest lap at the 2019 Italian Grand Prix?
+w17,circuit_facts,In which country is Suzuka located?
+w18,circuit_facts,Spa-Francorchamps has hosted how many World Championship races?
+w19,circuit_facts,Which driver has the most victories at Interlagos?
+w20,circuit_facts,When was the first race at the Circuit de Barcelona-Catalunya?
+w21,qualifying_grid,Who qualified on pole for the 2019 Austrian Grand Prix?
+w22,qualifying_grid,Which three drivers were fastest in qualifying at the 2020 Belgian GP?
+w23,qualifying_grid,How many places did Verstappen gain at the 2018 Brazilian Grand Prix?
+w24,qualifying_grid,Name the driver with the most poles in 2015.
+w25,pit_stops,How many pit stops did Vettel make at the 2013 Singapore Grand Prix?
+w26,pit_stops,At the 2019 German GP, whose pit stop was the fastest?
+w27,pit_stops,What was Bottas's stop count at the 2018 Abu Dhabi GP?
+w28,pit_stops,What was Hamilton's fastest pit stop between 2015 and 2018?
+w29,season_standings,Which driver became world champion in 2005?
+w30,season_standings,List the top constructors of 2014.
+w31,season_standings,How many races were in the 2012 season?
+w32,season_standings,Which driver finished second in the 2018 standings?
+w33,team_history,Which teams did Fernando Alonso race for?
+w34,team_history,Who drove for Williams between 2010 and 2012?
+w35,team_history,Which drivers changed teams between 2018 and 2019?
+w36,team_history,Which constructors did Nico Hulkenberg drive for?

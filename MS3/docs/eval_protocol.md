@@ -306,4 +306,12 @@ number. Two raters; disagreements listed.
   the answers are).
 
 ## Amendments
-(none yet)
+
+**A1, 8 Dec 2026, before run1.** The gold for each answerable item runs the template named in `eval/qa_gold_spec.csv` (and its
+`fallback` if the first returns no rows), with parameters from `expected_entities`. Reason: `plan()` chooses between templates
+using flags set by the NLU from the question words (for example `team_scope` for `season_standings`), which are not in
+`expected_entities`; for q05 and q26, `plan()` with only the year would run `season_drivers`. The gold builder checks, for every
+item, that `plan(intent, slots, question)` with the gold slots plus the flag the spec implies picks the same template; any
+mismatch stops the run and is reported. No test-set label, expected behaviour or metric changes. The spec has two columns
+`fallback` (q08: `h2h_teammates`, fallback `h2h_any`) and `row_select` (q24, q25: `row=3`; q29: `constructor=Ferrari`), with
+`key_rows` numeric only.
