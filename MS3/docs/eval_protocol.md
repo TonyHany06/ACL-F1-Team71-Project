@@ -328,3 +328,13 @@ the pipeline's fixed sentences (`REPHRASE`, the `ASK` texts and `NO_DATA`) are e
 name or number" check of table 1.3, because they contain example names by design. q14/q16 stay as in the spec (no year
 passed to `circuit_info`); for q25 the set of inherited entities is empty ("third" is not an entity), so its behaviour
 condition reduces to `turn.kind == "answer"` with the new year, and the per-item note says so. The error analysis of run1 orders its stages as intent, entity, retrieval/plan, answer_text (the gold template ran and the key facts are in the turn's rows, but not in the answer text), behaviour/guard, gold_gap; the first failing stage wins, gold_gap is the stage only when no other stage failed, and a separate gold_gap column (yes/no) is kept on every row.
+
+**A3, 8 Dec 2026, before the LLM run (no model has been called).** The name rule of section 2.6, "a name is detected as a
+capitalised token that is not the first word of a sentence", is replaced by "a name is detected as a capitalised token,
+including the first word of a sentence, line or bullet, unless it is in the fixed generic-word list in `eval/qa_eval.py`"
+(sentence starters such as The, In, At, On, He, She, They, It, This, That, According, Based, With, After, Both, Overall, Yes, No,
+plus the generic words listed in 2.6). Reason: answers often start with a driver's name, and an invented name in that position would
+be missed. Found in an offline test of the detector with made-up answers, before any model call. Remaining known limitation,
+unchanged: a number that coincides with a numeric token in any returned row (including date parts such as the 12 of
+2019-12-01) is not flagged, because section 2.6 allows every numeric token of the rows; the human review only sees flagged
+answers, so it cannot catch it.

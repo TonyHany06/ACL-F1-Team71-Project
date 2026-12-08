@@ -471,13 +471,20 @@ def save_confusion(rows, path_base):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-llm", action="store_true", help="required: this step never calls a language model")
+    ap.add_argument("--no-llm", action="store_true", help="step 7b: no language model is called")
+    ap.add_argument("--llm", action="store_true", help="step 7c: all models x both prompts on the same retrieved rows")
+    ap.add_argument("--finalize-faithfulness", action="store_true",
+                    help="after the review file is filled by hand: compute the faithfulness pass rates (no network)")
     ap.add_argument("--out", default=DEFAULT_OUT)
     args = ap.parse_args()
-    if not args.no_llm:
-        sys.exit("The model mode is not part of step 7b: run with --no-llm.")
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if args.no_llm + args.llm + args.finalize_faithfulness != 1:
+        sys.exit("Choose exactly one of --no-llm, --llm, --finalize-faithfulness.")
+    if args.llm:
+        return run_llm(args)
+    if args.finalize_faithfulness:
+        return finalize_faithfulness(args.out)
 
     commit = git("rev-parse", "HEAD")
     dirty = bool(git("status", "--porcelain"))           # taken before anything is written
@@ -747,6 +754,360 @@ def print_report(s, per_item, errors):
         for e in items:
             print(f"      {e['id']:4s} {e['detail'][:150]}")
     print("\n  Not run in this step: faithfulness, model latency and tokens, explanation fidelity, qualitative sheet.")
+
+
+# ======================================================================================================== LLM mode (step 7c)
+PROMPT_ARMS = [("zero-shot", False), ("few-shot", True)]          # both prompt version "v1"; same turn.results for all
+RETRY_PASS_WAIT_S = 60
+RULES_TEXT = (
+    "Retrieval runs once per item; every model and both prompts (zero-shot v1, few-shot v1) receive the same turn.results. "
+    "Models called only for answer-type turns with rows (llm.answer.answer). Cache on (logs/llm_cache.json); cached hits are "
+    "excluded from latency and token statistics and counted per cell. A failed or cut-off call is an error: 0 on answer "
+    "correctness, excluded from faithfulness, scored on the model text only (never on the direct-reading fallback). Failures are "
+    "classified as provider failures (HTTP 429/503 after the client's own two retries) or model failures (empty answer, "
+    "truncated at the token limit, context too long / HTTP 400, other). After the main pass the script waits 60 s and retries "
+    "ONLY the provider failures, once, with the same prompt; nothing else is re-run. Per cell the summary reports provider "
+    "failures in the first pass, provider failures after the retry pass, and model failures. The prompt is never shortened "
+    "(allam-2-7b few-shot over its context counts as a model failure). Faithfulness is only flagged by the detector here; the "
+    "reported pass rate is computed by --finalize-faithfulness from the hand-filled faithfulness_review.csv.")
+
+GENERIC_WORDS = {w.lower() for w in (
+    "I The A An It In On At Of For To And But Or If As By With From Formula Grand Prix World Championship Pit Stop Stops "
+    "GP F1 Q1 Q2 Q3 Qualifying Constructor Constructors Driver Drivers Season Seasons Race Races Win Wins Points Podium "
+    "Podiums Pole Knowledge Graph Scope Note According Based Result Results Position Positions Lap Laps Team Teams "
+    "January February March April May June July August September October November December "
+    "Monday Tuesday Wednesday Thursday Friday Saturday Sunday "
+    # common sentence starters (amendment A3: the first word of a sentence is checked too)
+    "He She They We You His Her Their Its This That These Those There Here Both Overall Yes No Not After Before During "
+    "Since While When Where Who What Which Why How Also However Therefore Thus Then So Between Among Across Over Under "
+    "Compared Without Within Total Only Each Every All Some Most Many Several Another Other Such First Second Third "
+    "One Two Three Four Five Six Seven Eight Nine Ten Please Sorry Unfortunately Sure Certainly Here's Based").split()}
+
+
+def failure_class(reason):
+    """('provider' | 'model', short code). Only the exception class and an HTTP status are kept, never provider text."""
+    reason = reason or ""
+    m = re.search(r"HTTP (\d{3})", reason)
+    if m:
+        code = m.group(1)
+        if code in ("429", "503"):
+            return "provider", f"HTTP {code}"
+        return "model", f"HTTP {code}" + (" (context too long or bad request)" if code == "400" else "")
+    if "empty answer" in reason:
+        return "model", "empty answer"
+    if "truncated" in reason:
+        return "model", "truncated at the token limit"
+    return "model", "other (" + reason.split(":")[0].strip()[:40] + ")"
+
+
+def _walk(v):
+    if isinstance(v, (list, tuple)):
+        for x in v:
+            yield from _walk(x)
+    elif v is not None:
+        yield v
+
+
+def allowed_sets(turn, question):
+    """Numbers and name tokens a faithful answer may use (protocol 2.6): everything in the returned rows (any template that
+    ran), the question, the year parameters, the scope notes; plus the integers 1..len(rows) (checked by the caller)."""
+    nums, words, maxrows = set(), set(), 0
+
+    def add_text(s):
+        nums.update(abs(n) for n in numbers_in(norm_text(s)))
+        words.update(norm(w) for w in re.findall(r"[^\W_]+", str(s)))
+
+    for res in turn.results:
+        maxrows = max(maxrows, len(res.rows))
+        for row in res.rows:
+            for v in row.values():
+                for x in _walk(v):
+                    if isinstance(x, (int, float)) and not isinstance(x, bool):
+                        nums.add(abs(float(x)))
+                    else:
+                        add_text(x)
+        for k in ("year_from", "year_to"):
+            if res.params.get(k) is not None:
+                nums.add(float(res.params[k]))
+        add_text(res.scope or "")
+    add_text(question)
+    return nums, words, maxrows
+
+
+def faithfulness_flags(text, turn, question):
+    """Heuristic detector (protocol 2.6 as amended by A3). Returns (flagged_numbers, flagged_names); every flagged answer is read by a human."""
+    nums, words, maxrows = allowed_sets(turn, question)
+    for s in sorted(FIXED_SENTENCES, key=len, reverse=True):           # amendment A2: the pipeline's fixed sentences
+        text = text.replace(s, " ")
+    plain = re.sub(r"[*_`#]", "", text)
+    bad_nums = []
+    for n in numbers_in(norm_text(plain)):
+        if any(abs(abs(n) - x) < 1e-9 for x in nums) or (float(n).is_integer() and 1 <= n <= maxrows):
+            continue
+        if n not in bad_nums:
+            bad_nums.append(n)
+    bad_names = []
+    for seg in re.split(r"\n+|(?<=[.!?:;])\s+", plain):
+        seg = re.sub(r"^\s*(?:[-•–·]|\d+[.)])\s*", "", seg)
+        toks = re.findall(r"[^\W_][\w'’\-]*", seg)
+        for tok in toks:
+            if not tok[0].isupper():                                    # amendment A3: the first word is checked too
+                continue
+            base = re.sub(r"['’]s$", "", tok)
+            if re.fullmatch(r"[A-Z]{1,3}\d*", base):                    # P1, Q3, F1, GP, DNF
+                continue
+            parts = norm(base).split()
+            if parts and all(p in words or p in GENERIC_WORDS for p in parts):
+                continue
+            if base not in bad_names:
+                bad_names.append(base)
+    return bad_nums, bad_names
+
+
+def _lat(xs):
+    xs = [x for x in xs if x is not None]
+    return ({"n": len(xs), "mean": round(statistics.mean(xs), 1), "median": round(statistics.median(xs), 1),
+             "max": round(max(xs), 1)} if xs else None)
+
+
+def _mean(xs):
+    xs = [x for x in xs if x is not None]
+    return round(statistics.mean(xs), 1) if xs else None
+
+
+def _set_answer(rec, a):
+    rec["a"] = a
+    if a is None or a.error is None:
+        rec["status"], rec["code"] = "ok", ""
+    else:
+        rec["status"], rec["code"] = failure_class(a.reason)
+
+
+def run_llm(args):
+    from llm.answer import answer as llm_answer
+    from llm.clients import PROVIDERS, load_env_file, load_models
+    commit = git("rev-parse", "HEAD")
+    dirty = bool(git("status", "--porcelain"))
+    started = time.strftime("%Y-%m-%d %H:%M:%S")
+    if dirty:
+        sys.exit("STOP: the working tree is not clean. Commit eval/qa_eval.py first so the run has a clean commit hash.")
+    load_env_file()
+    key_env = PROVIDERS["groq"]["key_env"]
+    if not os.environ.get(key_env):
+        sys.exit(f"STOP: {key_env} is missing (.env). Nothing was called.")
+    models = [m["id"] for m in load_models()]
+    out = os.path.join(args.out, "llm")
+
+    tests, spec = read_csv(TEST_SET), read_csv(GOLD_SPEC)
+    gaz = get_gazetteer()
+    gb = GoldBuilder(gaz, spec, tests).build()
+    checks = gb.check_plans()
+    if gb.problems or [c for c in checks if not c[6]]:
+        sys.exit("STOP: the gold build failed (A1/A2 check). Nothing was called.")
+    try:
+        from session.pipeline import Resources, Session, Turn
+        res = Resources()
+        res.graph.run("RETURN 1 AS ok", {})
+    except Exception as err:                         # noqa: BLE001
+        sys.exit(f"STOP: cannot start the pipeline or reach Neo4j ({type(err).__name__}). Nothing was called.")
+    gb.run(res.retriever)
+    if gb.problems:
+        sys.exit("STOP: the gold build failed (queries). Nothing was called.")
+
+    # ---- retrieval ONCE per item (no `models` argument: the session itself never calls a model)
+    Session(res, logger=False).handle("Which circuit hosted the 2018 Spanish Grand Prix?")
+    turns, prev_in_conv, cur_conv, session = [], {}, None, None
+    for t in tests:
+        if t["conversation_id"] != cur_conv:
+            cur_conv, session = t["conversation_id"], Session(res)
+        try:
+            turn = session.handle(t["question"])
+        except Exception as err:                     # noqa: BLE001
+            turn = Turn(t["question"], "exception", f"{type(err).__name__}")
+        prev_t = prev_in_conv.get(cur_conv)
+        prev_in_conv[cur_conv] = t
+        turns.append({"t": t, "turn": turn, "r": score_item(t, prev_t, turn, gb, gaz)})
+    res.close()
+
+    committed_path = os.path.join(args.out, "per_item.csv")
+    mism = []
+    if os.path.exists(committed_path):
+        committed = {x["id"]: x for x in read_csv(committed_path)}
+        for x in turns:
+            c, r = committed.get(x["t"]["id"]), x["r"]
+            if c and (c["templates"], c["row_counts"], c["turn_kind"]) != (r["templates"], r["row_counts"], r["turn_kind"]):
+                mism.append(x["t"]["id"])
+    call_turns = [x for x in turns if x["turn"].has_trace and any(rr.rows for rr in x["turn"].results)]
+    print(f"Retrieval done: {len(call_turns)} turns have rows (committed no-LLM run: 21). "
+          f"Differences from the committed per_item.csv (templates, row counts, kind): {mism or 'none'}")
+    print(f"Planned model calls: {len(call_turns)} x {len(models)} models x {len(PROMPT_ARMS)} prompts = "
+          f"{len(call_turns) * len(models) * len(PROMPT_ARMS)} (cache hits are not fresh calls)\n")
+
+    # ---- main pass: item by item, rotating over the models (spreads each model's requests in time)
+    recs = []
+    for x in call_turns:
+        for mid in models:
+            for arm, fs in PROMPT_ARMS:
+                rec = {"x": x, "id": x["t"]["id"], "model": mid, "prompt": arm, "retry_pass": False}
+                _set_answer(rec, llm_answer(x["turn"], mid, few_shot=fs, version="v1"))
+                rec["first_pass_status"], rec["first_pass_code"] = rec["status"], rec["code"]
+                recs.append(rec)
+                a = rec["a"]
+                print(f"  {rec['id']:4s} {mid:14s} {arm:9s} {rec['status']:8s} {rec['code'] or ''}"
+                      f"{' (cached)' if a.cached else ''} {a.latency_ms or ''}")
+    # ---- retry pass: ONLY provider failures (HTTP 429/503), once, same prompt, after a 60 s wait
+    prov = [r for r in recs if r["status"] == "provider"]
+    if prov:
+        print(f"\n{len(prov)} provider failures in the first pass: waiting {RETRY_PASS_WAIT_S} s, then retrying them once.")
+        time.sleep(RETRY_PASS_WAIT_S)
+        for rec in prov:
+            fs = dict(PROMPT_ARMS)[rec["prompt"]]
+            _set_answer(rec, llm_answer(rec["x"]["turn"], rec["model"], few_shot=fs, version="v1"))
+            rec["retry_pass"] = True
+            print(f"  retry {rec['id']:4s} {rec['model']:14s} {rec['prompt']:9s} {rec['status']} {rec['code'] or ''}")
+
+    # ---- per-call scoring: correctness (same scorer as the no-LLM run) and faithfulness flags
+    for rec in recs:
+        r0, a, ok = rec["x"]["r"], rec["a"], rec["status"] == "ok"
+        it = r0["_it"]
+        rec.update({"scored_correctness": bool(r0["scored_correctness"]), "correct": "", "score": "", "facts_found": "",
+                    "facts_total": "", "missing_facts": "", "flagged": False, "flagged_numbers": "", "flagged_names": ""})
+        if r0["scored_correctness"]:
+            facts = it["facts"]
+            found = facts_found(facts, a.text) if ok else [False] * len(facts)
+            rec.update({"facts_found": sum(found), "facts_total": len(facts),
+                        "score": round(sum(found) / len(facts), 3) if facts else 0,
+                        "correct": bool(facts) and all(found),
+                        "missing_facts": "; ".join(f"{c}={v}" for (c, v), f in zip(facts, found) if not f)})
+        if ok:
+            bn, bw = faithfulness_flags(a.text, rec["x"]["turn"], rec["x"]["t"]["question"])
+            rec.update({"flagged": bool(bn or bw), "flagged_numbers": ", ".join(f"{n:g}" for n in bn),
+                        "flagged_names": ", ".join(bw)})
+
+    # ---- outputs
+    os.makedirs(out, exist_ok=True)
+    call_fields = ["id", "model", "prompt", "status", "failure_code", "first_pass_status", "first_pass_code", "retry_pass",
+                   "cached", "retries", "retry_wait_ms", "latency_ms", "input_tokens", "output_tokens", "scored_correctness",
+                   "correct", "score", "facts_found", "facts_total", "missing_facts", "flagged", "flagged_numbers",
+                   "flagged_names", "answer"]
+    with open(os.path.join(out, "calls.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=call_fields, lineterminator="\n")
+        w.writeheader()
+        for rec in recs:
+            a = rec["a"]
+            w.writerow({**{k: rec.get(k, "") for k in call_fields}, "failure_code": rec["code"], "cached": a.cached,
+                        "retries": a.retries, "retry_wait_ms": a.retry_wait_ms, "latency_ms": a.latency_ms,
+                        "input_tokens": a.input_tokens, "output_tokens": a.output_tokens,
+                        "answer": a.text if rec["status"] == "ok" else ""})
+    flagged = [r for r in recs if r["flagged"]]
+    with open(os.path.join(out, "faithfulness_review.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["model", "prompt", "id", "question", "flagged_numbers", "flagged_names", "answer", "verdict", "reviewer"])
+        for r in flagged:
+            w.writerow([r["model"], r["prompt"], r["id"], r["x"]["t"]["question"], r["flagged_numbers"], r["flagged_names"],
+                        r["a"].text, "", ""])
+    err_rows = []
+    for rec in recs:
+        if rec["scored_correctness"] and rec["correct"] is not True and not stage_of(rec["x"]["r"])[0]:
+            detail = (f"call failed ({rec['status']} failure: {rec['code']})" if rec["status"] != "ok"
+                      else f"facts missing from the model's text: {rec['missing_facts']}")
+            err_rows.append({"model": rec["model"], "prompt": rec["prompt"], "id": rec["id"], "stage": "answer_text",
+                             "detail": detail, "question": rec["x"]["t"]["question"]})
+    with open(os.path.join(out, "error_analysis_llm.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["model", "prompt", "id", "stage", "detail", "question"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(err_rows)
+
+    cells, table = {}, []
+    n_scored = sum(1 for x in call_turns if x["r"]["scored_correctness"])
+    for mid in models:
+        for arm, _ in PROMPT_ARMS:
+            cell = [r for r in recs if r["model"] == mid and r["prompt"] == arm]
+            ok = [r for r in cell if r["status"] == "ok"]
+            fresh = [r for r in ok if not r["a"].cached]
+            retried = [r for r in fresh if r["a"].retries > 0 or r["retry_pass"]]
+            plain = [r for r in fresh if r not in retried]
+            scored = [r for r in cell if r["scored_correctness"]]
+            c = {"calls": len(cell), "ok": len(ok), "cached_hits": sum(r["a"].cached for r in cell),
+                 "provider_failures_first_pass": sum(r["first_pass_status"] == "provider" for r in cell),
+                 "provider_failures_after_retry_pass": sum(r["status"] == "provider" for r in cell),
+                 "model_failures": dict(Counter(r["code"] for r in cell if r["status"] == "model")),
+                 "correct": f"{sum(r['correct'] is True for r in scored)}/{len(scored)}",
+                 "mean_score": round(statistics.mean(r["score"] for r in scored), 3) if scored else None,
+                 "latency_ms_fresh_all": _lat([r["a"].latency_ms for r in fresh]),
+                 "latency_ms_fresh_without_retried": _lat([r["a"].latency_ms for r in plain]),
+                 "retried_calls": [{"id": r["id"], "retries": r["a"].retries, "retry_wait_ms": r["a"].retry_wait_ms,
+                                    "retry_pass": r["retry_pass"]} for r in retried],
+                 "mean_input_tokens_fresh": _mean([r["a"].input_tokens for r in fresh]),
+                 "mean_output_tokens_fresh": _mean([r["a"].output_tokens for r in fresh]),
+                 "answers_for_faithfulness": len(ok), "flagged_by_detector": sum(r["flagged"] for r in cell),
+                 "faithfulness": "pending review"}
+            cells[f"{mid} | {arm}"] = c
+            table.append((mid, arm, c))
+    summary = {"commit": commit, "working_tree_dirty_at_start": dirty, "started": started, "models": models,
+               "prompts": [a for a, _ in PROMPT_ARMS], "turns_with_rows": len(call_turns),
+               "scored_correctness_items": n_scored, "planned_calls": len(recs),
+               "pipeline_differences_from_committed_no_llm_run": mism, "rules": RULES_TEXT,
+               "flags_to_review": len(flagged), "answer_text_failures_listed": len(err_rows), "cells": cells}
+    with open(os.path.join(out, "summary_llm.json"), "w", encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=1)
+
+    print("\n" + "=" * 118)
+    print(f"RUN1 WITH MODELS   commit {commit}   dirty at start: {dirty}   scored items per cell: {n_scored}")
+    print("=" * 118)
+    print(f"{'model':14s} {'prompt':9s} {'ok/calls':9s} {'prov1':>5s} {'provN':>5s} {'modelfail':>9s} {'cached':>6s} "
+          f"{'correct':>8s} {'score':>6s} {'lat mean/med/max (fresh ms)':>30s} {'tok in/out':>11s} {'flags':>5s}")
+    for mid, arm, c in table:
+        L = c["latency_ms_fresh_all"]
+        lat = f"{L['mean']}/{L['median']}/{L['max']} (n={L['n']})" if L else "-"
+        print(f"{mid:14s} {arm:9s} {str(c['ok']) + '/' + str(c['calls']):9s} {c['provider_failures_first_pass']:5d} "
+              f"{c['provider_failures_after_retry_pass']:5d} {sum(c['model_failures'].values()):9d} {c['cached_hits']:6d} "
+              f"{c['correct']:>8s} {str(c['mean_score']):>6s} {lat:>30s} "
+              f"{str(c['mean_input_tokens_fresh']) + '/' + str(c['mean_output_tokens_fresh']):>11s} {c['flagged_by_detector']:5d}")
+    print(f"\nModel failures by cell: " + "; ".join(f"{k}: {v['model_failures']}" for k, v in cells.items() if v["model_failures"]))
+    print(f"answer_text failures (model-dependent stage, rows where no earlier stage failed): {len(err_rows)}")
+    print(f"Flags to review in faithfulness_review.csv: {len(flagged)} (faithfulness is NOT computed until it is filled)")
+
+
+def finalize_faithfulness(out_base):
+    """No network. Reads the hand-filled faithfulness_review.csv and computes the pass rate per model x prompt."""
+    d = os.path.join(out_base, "llm")
+    calls = read_csv(os.path.join(d, "calls.csv"))
+    review = read_csv(os.path.join(d, "faithfulness_review.csv"))
+    unfilled = [r for r in review if r["verdict"].strip().upper() not in ("TP", "FP") or not r["reviewer"].strip()]
+    if unfilled:
+        sys.exit(f"STOP: {len(unfilled)} of {len(review)} flagged answers have no verdict (TP/FP) or no reviewer. "
+                 "Faithfulness is not computed until the file is complete.")
+    verdict = {(r["model"], r["prompt"], r["id"]): r["verdict"].strip().upper() for r in review}
+    cells, rows = {}, []
+    for c in calls:
+        if c["status"] != "ok":
+            continue
+        k = (c["model"], c["prompt"])
+        cell = cells.setdefault(k, {"answers": 0, "flagged": 0, "true_positive": 0, "overturned_false_positive": 0})
+        cell["answers"] += 1
+        if c["flagged"] == "True":
+            cell["flagged"] += 1
+            v = verdict.get((c["model"], c["prompt"], c["id"]))
+            if v == "TP":
+                cell["true_positive"] += 1
+                rows.append({"model": c["model"], "prompt": c["prompt"], "id": c["id"], "stage": "hallucination",
+                             "detail": f"numbers {c['flagged_numbers']}; names {c['flagged_names']}"})
+            else:
+                cell["overturned_false_positive"] += 1
+    final = {}
+    print(f"{'model':14s} {'prompt':9s} {'answers':>7s} {'flagged':>7s} {'TP':>4s} {'FP':>4s} {'faithful':>16s}")
+    for (m, p), c in sorted(cells.items()):
+        c["pass_rate"] = round((c["answers"] - c["true_positive"]) / c["answers"], 3) if c["answers"] else None
+        final[f"{m} | {p}"] = c
+        print(f"{m:14s} {p:9s} {c['answers']:7d} {c['flagged']:7d} {c['true_positive']:4d} {c['overturned_false_positive']:4d} "
+              f"{c['answers'] - c['true_positive']}/{c['answers']} = {100 * c['pass_rate']:.1f}%")
+    with open(os.path.join(d, "faithfulness_final.json"), "w", encoding="utf-8") as f:
+        json.dump(final, f, indent=1)
+    with open(os.path.join(d, "error_analysis_hallucination.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["model", "prompt", "id", "stage", "detail"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
 
 
 if __name__ == "__main__":
