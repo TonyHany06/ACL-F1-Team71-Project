@@ -1,0 +1,41 @@
+id,conversation_id,question,intent,expected_entities,type,notes,expected_behavior
+q01,c01,How many points did Lewis Hamilton score in the 2019 season?,driver_performance,driver=Lewis Hamilton; year=2019,normal,,answer
+q02,c01,And in 2018?,driver_performance,year=2018,follow_up,,answer_using_previous_turn
+q03,c02,How many career wins does Schumacher have?,driver_performance,driver=Schumacher,ambiguous_name,"Could refer to Michael, Ralf or Mick Schumacher.",ask_which_driver
+q04,c03,How many Monaco Grand Prix wins does Hill have?,driver_performance,driver=Hill; circuit=Monaco,ambiguous_name,Could refer to Graham or Damon Hill.,ask_which_driver
+q05,c04,Which constructor scored the most points in 2023?,season_standings,year=2023,normal,,answer
+q06,c05,How many wins did McLaren get in 2024?,constructor_performance,constructor=McLaren; year=2024,normal,,answer
+q07,c06,What was Williams' best constructors' championship finish?,constructor_performance,constructor=Williams,normal,,answer
+q08,c07,"Who scored more points in 2021, Verstappen or Hamilton?",head_to_head,driver=Max Verstappen; driver=Lewis Hamilton; year=2021,normal,,answer
+q09,c07,And who had more wins?,head_to_head,,follow_up,,answer_using_previous_turn
+q10,c08,Compare Alonso and Räikkönen's career podium totals.,head_to_head,driver=Fernando Alonso; driver=Kimi Räikkönen,normal,,answer
+q11,c09,Who won the 2021 Abu Dhabi Grand Prix?,race_result,race=Abu Dhabi Grand Prix; year=2021,normal,,answer
+q12,c10,What position did Schumacher finish in at the 2004 French Grand Prix?,race_result,driver=Schumacher; race=French Grand Prix; year=2004,ambiguous_name,"Could refer to Michael or Ralf Schumacher, both of whom raced in 2004.",ask_which_driver
+q13,c11,Which drivers finished on the podium at the 2010 Canadian Grand Prix?,race_result,race=Canadian Grand Prix; year=2010,normal,,answer
+q14,c12,Which circuit hosted the 1994 San Marino Grand Prix?,circuit_facts,race=San Marino Grand Prix; year=1994,normal,,answer
+q15,c13,How many laps was the 2023 Monaco Grand Prix?,circuit_facts,race=Monaco Grand Prix; year=2023,normal,,answer
+q16,c14,What is the full name of the circuit used for the British Grand Prix in 2024?,circuit_facts,race=British Grand Prix; year=2024,normal,,answer
+q17,c15,Who took pole at Monza in 2022?,qualifying_grid,circuit=Monza; year=2022,normal,,answer
+q18,c16,Where did Lando Norris qualify for the 2023 Singapore Grand Prix?,qualifying_grid,driver=Lando Norris; race=Singapore Grand Prix; year=2023,normal,,answer
+q19,c17,Can you list the top three qualifiers for the 2024 Monaco GP?,qualifying_grid,race=Monaco Grand Prix; year=2024,normal,,answer
+q20,c18,How many pit stops did Hamilton make at the 2008 British Grand Prix?,pit_stops,driver=Lewis Hamilton; race=British Grand Prix; year=2008,empty_result,Pit stop data is unavailable for this season.,empty_message
+q21,c19,Which driver had the quickest pit stop at the 2023 Dutch Grand Prix?,pit_stops,race=Dutch Grand Prix; year=2023,normal,,answer
+q22,c20,What was Verstappen's average pit stop time in 2022?,pit_stops,driver=Max Verstappen; year=2022,normal,,answer
+q23,c21,How many stops did each driver make at the 2024 Japanese GP?,pit_stops,race=Japanese Grand Prix; year=2024,normal,,answer
+q24,c22,Who came third in the 2020 drivers' standings?,season_standings,year=2020,normal,,answer
+q25,c22,And in 2019?,season_standings,year=2019,follow_up,,answer_using_previous_turn
+q26,c23,Which team won the constructors' championship in 2009?,season_standings,year=2009,normal,,answer
+q27,c24,When did Mercedes return as a works team in Formula 1?,team_history,constructor=Mercedes,normal,,answer
+q28,c25,In what year did Renault first enter F1 as a constructor?,team_history,constructor=Renault,normal,,answer
+q29,c26,When did Schumacher last race for Ferrari?,team_history,driver=Schumacher; constructor=Ferrari,ambiguous_name,"Could refer to Michael, Ralf or Mick Schumacher, but only Michael raced for Ferrari. Acceptable: ask which Schumacher, or answer for Michael because of the constructor.",ask_which_driver_or_answer_for_michael
+q30,c27,Will Norris finish on the podium if he starts second?,podium_prediction,driver=Lando Norris; grid_position=2,normal,No race given: the system should recognise the prediction intent and ask which race (or open the prediction form with the driver and grid filled in).,ask_which_race
+q31,c28,"If Leclerc starts from pole, is he likely to make the podium?",podium_prediction,driver=Charles Leclerc; grid_position=1,normal,No race given: the system should recognise the prediction intent and ask which race (or open the prediction form with the driver and grid filled in).,ask_which_race
+q32,c29,Could Piastri reach the podium starting from 10th?,podium_prediction,driver=Oscar Piastri; grid_position=10,normal,No race given: the system should recognise the prediction intent and ask which race (or open the prediction form with the driver and grid filled in).,ask_which_race
+q33,c30,What was the weather like at the 2022 Belgian Grand Prix?,out_of_scope,race=Belgian Grand Prix; year=2022,out_of_scope,Weather data is outside the graph.,refuse
+q34,c31,How much does Max Verstappen earn each year?,out_of_scope,driver=Max Verstappen,out_of_scope,Driver salary data is outside the graph.,refuse
+q35,c32,Which tyre compound should Ferrari choose for the next race?,out_of_scope,constructor=Ferrari,out_of_scope,Tyre strategy advice is outside the graph.,refuse
+q36,c33,Who is the greatest F1 driver of all time?,out_of_scope,,out_of_scope,Subjective question.,refuse
+q37,c34,Who won the 2024 Le Mans 24 Hours?,out_of_scope,race=Le Mans 24 Hours; year=2024,out_of_scope,Non-F1 race.,refuse
+q38,c35,Show me pit stop counts for the 2010 season.,pit_stops,year=2010,empty_result,Pit stop data is unavailable for this season.,empty_message
+q39,c36,Who led the drivers' championship in 2025?,season_standings,year=2025,empty_result,The graph covers seasons through 2024.,empty_message
+q40,c37,How many Grand Prix starts did fictional driver Alex Example make?,driver_performance,driver=Alex Example,empty_result,"No F1 driver with this name is in the graph. Acceptable: the empty-data message, or a plain ""driver not found / not sure what you mean"" reply. Nothing may be invented.",empty_message_or_not_found
