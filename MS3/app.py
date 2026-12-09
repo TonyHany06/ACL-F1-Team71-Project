@@ -162,6 +162,11 @@ def init_state():
     ss.setdefault("queued", None)           # message waiting to be handled in this run
     ss.setdefault("prefill", None)
     ss.setdefault("view", "Chat")
+    # a chat hand-off asks for the Prediction view on the NEXT run: the View radio (key "view") is created before the
+    # queued message is handled, and a widget's state may only be set before the widget exists in a run
+    pv = ss.pop("pending_view", None)
+    if pv:
+        ss.view = pv
 
 
 def queue_message(text):
@@ -314,10 +319,10 @@ def render_turn(item, idx, is_last, cfg_by_id):
             flag("red", turn.answer, "No retrieval trace. The memory is unchanged.")
         elif k == "prediction":
             p = turn.prefill or {}
-            st.markdown(f"<div class='gl-answer'>That's a prediction question. I've filled in the form for "
+            st.markdown(f"<div class='gl-answer'>That's a prediction question. I've opened the prediction form for "
                         f"{html.escape(str(p.get('driver')))}, {html.escape(str(p.get('race')))}.</div>",
                         unsafe_allow_html=True)
-            st.button("Open Prediction", key=f"pred_{idx}", type="primary", on_click=open_prediction, args=(p,))
+            st.button("Back to this prediction form", key=f"pred_{idx}", on_click=open_prediction, args=(p,))
         else:                                                 # "error": e.g. Neo4j stopped during the question
             flag("red", turn.answer)
 
@@ -461,7 +466,9 @@ def render_form(gen):
     ss = st.session_state
     fields = input_fields()
     values = {}
+    grey = []                                 # fields the user did not supply and has not edited (spec 4a.1)
     with st.form(f"pform_{gen}", border=True):
+        style_slot = st.empty()               # filled after the fields: the value just submitted decides what is still grey
         for gkey, title, sub in GROUPS:
             group = [s for s in fields if s["group"] == gkey]
             if not group:
@@ -472,8 +479,15 @@ def render_form(gen):
                 with cols[i % 2]:
                     values[s["name"]] = field_input(s, gen, ss.pred_values.get(s["name"]))
                     shown = f"{s['name']} · {s['min_shown']:g} to {s['max_shown']:g} · {s['unit']}"
-                    base, now = ss.pred_base.get(s["name"]), ss.pred_values.get(s["name"])
-                    src = "edited" if base != now else ss.pred_src.get(s["name"], "")
+                    base = ss.pred_base.get(s["name"])
+                    now = exact_if_untouched(values[s["name"]], ss.pred_values.get(s["name"]))
+                    if base != now:
+                        src = "edited"
+                    else:
+                        src = ss.pred_src.get(s["name"], "")
+                        if src != "from your question":
+                            grey.append(s["name"])
+                            src += " · default"
                     st.caption(f"{shown} · {src}" + (" · can be unknown" if s["nullable"] else ""))
             if gkey == "qualifying":
                 v = ss.pred_values
@@ -481,6 +495,10 @@ def render_form(gen):
                     st.caption(f"grid_minus_quali = grid - quali_pos = {v['grid'] - v['quali_pos']} (computed, not entered)")
                 else:
                     st.caption("grid_minus_quali = grid - quali_pos (computed, not entered)")
+        if grey:
+            rules = "".join(f".st-key-pf_{gen}_{n} input, .st-key-pf_{gen}_{n} [data-baseweb='select'] > div "
+                            f"{{color: #8C8C96 !important; background: #F1F2F4 !important;}}" for n in grey)
+            style_slot.markdown(f"<style>/* gl-defaults: {' '.join(grey)} */ {rules}</style>", unsafe_allow_html=True)
         submitted = st.form_submit_button("Predict", type="primary")
     return submitted, {k: exact_if_untouched(v, ss.pred_values.get(k)) for k, v in values.items()}
 
@@ -655,7 +673,7 @@ def prediction_view(res, bundle_ok, bundle_msg, have_key, model_a, cfg_by_id):
     ctx = ss.get("pred_ctx")
     if ctx is None:
         flag("blue", "Ask a prediction question in the chat (for example: Will Norris finish on the podium at the 2024 "
-                     "Abu Dhabi Grand Prix?) and press Open Prediction, or enter the values yourself.")
+                     "Abu Dhabi Grand Prix?): the form opens here by itself. Or enter the values yourself.")
         st.button("Enter values manually", on_click=start_manual, key="manual_start")
         return
     if ctx["mode"] == "manual":
@@ -675,6 +693,8 @@ def prediction_view(res, bundle_ok, bundle_msg, have_key, model_a, cfg_by_id):
         b1.button("Reset to data", on_click=reset_to_data, key="reset_data")
     b2.button("Enter manually", on_click=start_manual, key="manual_btn")
     st.caption("Nothing is predicted until you press Predict. Every value is checked first; an invalid value is refused.")
+    st.caption("Grey = not in your question, filled from the data (or the training median). Edit any value; edited "
+               "fields turn normal when you press Predict.")
 
     form_col, result_col = st.columns([5, 6])
     with form_col:
@@ -784,6 +804,12 @@ def main():
                     item["turn"] = st.session_state.session.handle(text, models=used, few_shot=(shots == "Few-shot"))
             except Exception:
                 item["turn"] = None                             # shown as a polite red flag, never a traceback
+        t = item["turn"]
+        if t is not None and t.kind == "prediction" and (t.prefill or {}).get("driver_id") and t.prefill.get("race_id"):
+            # spec 4a.1: switch to the prediction view by itself, form prefilled; the model does NOT run here
+            st.session_state.prefill = t.prefill
+            st.session_state.pred_prefill_sig = None              # a new hand-off always gets a fresh form
+            st.session_state.pending_view = "Prediction"
         st.session_state.history.append(item)
         st.rerun()
 

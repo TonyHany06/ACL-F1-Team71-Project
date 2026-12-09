@@ -3,6 +3,7 @@ Runs the real app.py against the real pipeline (Neo4j must be running and GROQ_A
 AppTest checks what is on the page (elements and text), not how it looks."""
 import html
 import os
+import re
 import sys
 from unittest import mock
 
@@ -70,10 +71,19 @@ Q_NORRIS = "Will Norris finish on the podium at the 2024 Abu Dhabi Grand Prix?"
 
 
 def handoff(question=Q_NORRIS):
+    """Step 6e: the app switches to the Prediction view by itself (no button)."""
     at = fresh()
     send(at, question)
-    buttons(at)["Open Prediction"].click().run()
     return at
+
+
+def grey_fields(at):
+    """Names of the form fields shown grey (read from the style block the form injects)."""
+    for el in at.markdown:
+        m = re.search(r"gl-defaults: ([^*]*?)\*/", str(el.value))
+        if m:
+            return m.group(1).split()
+    return []
 
 
 def direct_prefill(driver_id, driver, race_id, race, rnd):
@@ -488,24 +498,60 @@ def main():
     check("direct reading of the rows shown below it", "From the knowledge graph" in txt and "Verstappen" in txt)
     common(at, "model failure")
 
-    print("\n=== 6. prediction question -> button only, no prediction")
+    print("\n=== 6. prediction question -> the app switches to the prediction view by itself, no prediction")
     with mock.patch("prediction.predict.predict", side_effect=AssertionError("predict must not run")), \
-            mock.patch("prediction.explain.explain", side_effect=AssertionError("explain must not run")):
+            mock.patch("prediction.explain.explain", side_effect=AssertionError("explain must not run")), \
+            mock.patch("prediction.explanation_prompt.explain_in_words", side_effect=AssertionError("llm must not run")):
         at = fresh()
-        send(at, "Will Norris finish on the podium at the 2024 Abu Dhabi Grand Prix?")
+        send(at, Q_NORRIS)
         txt = page_text(at)
-        check("one short line + Open Prediction button", "That's a prediction question" in txt
-              and "Open Prediction" in buttons(at))
-        check("no probability shown", "Chance of a podium" not in txt and "probability" not in txt.lower())
-        common(at, "prediction line")
-        buttons(at)["Open Prediction"].click().run()
-        txt = page_text(at)
-        check("prediction view opens with the form prefilled for Norris / Abu Dhabi (no placeholder text left)",
-              "Lando Norris" in txt and "2024 Abu Dhabi Grand Prix" in txt and "step 6b" not in txt)
+        check("the View radio follows the switch (Prediction) and nothing raised",
+              at.radio(key="view").value == "Prediction" and len(at.exception) == 0)
+        check("prediction view shows the form prefilled for Norris / Abu Dhabi (no button needed)",
+              "Lando Norris" in txt and "2024 Abu Dhabi Grand Prix" in txt and "Predict" in buttons(at))
+        check("the old 'Open Prediction' button is gone", "Open Prediction" not in buttons(at))
         check("nothing predicted yet: no probability, no actual finish, no data split",
               "Chance of a podium" not in txt and "Actual finish" not in txt and "Predicted:" not in txt
               and "Data split" not in txt and "on the podium" not in txt)
-        common(at, "prediction view opened")
+        common(at, "prediction view opened by itself")
+        at.radio(key="view").set_value("Chat").run()
+        txt = page_text(at)
+        check("back on Chat: the history is intact (question + one short line, no probability)",
+              Q_NORRIS in txt and "That's a prediction question. I've opened the prediction form for Lando Norris, "
+              "2024 Abu Dhabi Grand Prix." in txt and "Chance of a podium" not in txt)
+        check("a way back to the same prefilled form is on the chat line", "Back to this prediction form" in buttons(at))
+        buttons(at)["Back to this prediction form"].click().run()
+        check("the button returns to the Prediction view with the same form",
+              at.radio(key="view").value == "Prediction" and "Lando Norris" in page_text(at))
+        common(at, "back to the form")
+
+    print("\n=== 6b. prediction question without a race -> clarifying question, NO switch")
+    with mock.patch("prediction.predict.predict", side_effect=AssertionError("predict must not run")), \
+            mock.patch("prediction.explain.explain", side_effect=AssertionError("explain must not run")):
+        at = fresh()
+        send(at, "Will Norris get a podium?")
+        txt = page_text(at)
+        check("stays on Chat", at.radio(key="view").value == "Chat")
+        check("blue clarifying question asks for the race", "Which race?" in txt)
+        check("no prediction form, no prefill", "Podium prediction" not in txt and at.session_state["prefill"] is None)
+        common(at, "no-race prediction question")
+
+    print("\n=== 6c. grey defaults: only what the user did not supply; an edited field stops being grey")
+    at = handoff()
+    g = grey_fields(at)
+    check("question gave no grid / qualifying position: all 17 fields are grey", len(g) == 17 and "grid" in g)
+    check("captions mark them as defaults", page_text(at).count("· default") >= 17)
+    at = handoff(Q_NORRIS.replace("podium at", "podium starting from P3 at"))
+    g = grey_fields(at)
+    check("grid given in the question is NOT grey, the other 16 are", "grid" not in g and len(g) == 16)
+    check("the grid box holds the value from the question", widget(at, "grid").value == 3)
+    check("the model has not run", "Chance of a podium" not in page_text(at))
+    at = handoff()
+    widget(at, "round").set_value(5)
+    predict_click(at)
+    g = grey_fields(at)
+    check("after editing round and pressing Predict, round is no longer grey", "round" not in g and "grid" in g)
+    common(at, "grey defaults")
 
     print("\n=== 7. out of scope -> refusal, no trace")
     at = fresh()
