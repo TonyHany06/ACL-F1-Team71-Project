@@ -1,0 +1,58 @@
+{
+ "allam-2-7b | few-shot": {
+  "answers": 21,
+  "flagged": 3,
+  "true_positive": 3,
+  "overturned_false_positive": 0,
+  "pass_rate": 0.857
+ },
+ "allam-2-7b | zero-shot": {
+  "answers": 21,
+  "flagged": 5,
+  "true_positive": 5,
+  "overturned_false_positive": 0,
+  "pass_rate": 0.762
+ },
+ "gpt-oss-120b | few-shot": {
+  "answers": 21,
+  "flagged": 1,
+  "true_positive": 1,
+  "overturned_false_positive": 0,
+  "pass_rate": 0.952
+ },
+ "gpt-oss-120b | zero-shot": {
+  "answers": 21,
+  "flagged": 3,
+  "true_positive": 0,
+  "overturned_false_positive": 3,
+  "pass_rate": 1.0
+ },
+ "gpt-oss-20b | few-shot": {
+  "answers": 21,
+  "flagged": 9,
+  "true_positive": 3,
+  "overturned_false_positive": 6,
+  "pass_rate": 0.857
+ },
+ "gpt-oss-20b | zero-shot": {
+  "answers": 21,
+  "flagged": 4,
+  "true_positive": 1,
+  "overturned_false_positive": 3,
+  "pass_rate": 0.952
+ },
+ "qwen3.8-27b | few-shot": {
+  "answers": 21,
+  "flagged": 1,
+  "true_positive": 0,
+  "overturned_false_positive": 1,
+  "pass_rate": 1.0
+ },
+ "qwen3.8-27b | zero-shot": {
+  "answers": 21,
+  "flagged": 0,
+  "true_positive": 0,
+  "overturned_false_positive": 0,
+  "pass_rate": 1.0
+ }
+}

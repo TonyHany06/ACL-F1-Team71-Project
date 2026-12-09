@@ -1,0 +1,19 @@
+model,prompt,id,stage,detail,question
+gpt-oss-20b,few-shot,q02,answer_text,facts missing from the model's text: points=408.0,And in 2018?
+qwen3.8-27b,few-shot,q02,answer_text,facts missing from the model's text: points=408.0,And in 2018?
+allam-2-7b,few-shot,q02,answer_text,facts missing from the model's text: points=408.0,And in 2018?
+allam-2-7b,few-shot,q05,answer_text,facts missing from the model's text: constructor=Red Bull; points=790.0,Which constructor scored the most points in 2023?
+allam-2-7b,few-shot,q11,answer_text,facts missing from the model's text: driver=Max Verstappen,Who won the 2021 Abu Dhabi Grand Prix?
+allam-2-7b,zero-shot,q13,answer_text,facts missing from the model's text: driver=Fernando Alonso,Which drivers finished on the podium at the 2010 Canadian Grand Prix?
+allam-2-7b,few-shot,q13,answer_text,facts missing from the model's text: driver=Lewis Hamilton; driver=Jenson Button; driver=Fernando Alonso,Which drivers finished on the podium at the 2010 Canadian Grand Prix?
+allam-2-7b,zero-shot,q21,answer_text,facts missing from the model's text: fastest_stop_seconds=18.706,Which driver had the quickest pit stop at the 2023 Dutch Grand Prix?
+allam-2-7b,few-shot,q21,answer_text,facts missing from the model's text: driver=Max Verstappen; fastest_stop_seconds=18.706,Which driver had the quickest pit stop at the 2023 Dutch Grand Prix?
+allam-2-7b,zero-shot,q23,answer_text,facts missing from the model's text: stops=4; driver=Sergio Pérez; driver=George Russell; driver=Fernando Alonso; driver=Lando Norris; driver=Pierre Gasly,How many stops did each driver make at the 2024 Japanese GP?
+allam-2-7b,few-shot,q23,answer_text,facts missing from the model's text: driver=Oscar Piastri; driver=Lance Stroll; stops=4; driver=Sergio Pérez; driver=George Russell; driver=Fernando Alonso; driver=Lando Norris; driver=Pierre Gasly; driver=Carlos Sainz,How many stops did each driver make at the 2024 Japanese GP?
+allam-2-7b,zero-shot,q24,answer_text,facts missing from the model's text: driver=Max Verstappen,Who came third in the 2020 drivers' standings?
+allam-2-7b,few-shot,q24,answer_text,facts missing from the model's text: driver=Max Verstappen,Who came third in the 2020 drivers' standings?
+gpt-oss-20b,few-shot,q25,answer_text,facts missing from the model's text: driver=Max Verstappen,And in 2019?
+gpt-oss-120b,zero-shot,q25,answer_text,facts missing from the model's text: driver=Max Verstappen,And in 2019?
+gpt-oss-120b,few-shot,q25,answer_text,facts missing from the model's text: driver=Max Verstappen,And in 2019?
+allam-2-7b,zero-shot,q25,answer_text,facts missing from the model's text: driver=Max Verstappen,And in 2019?
+allam-2-7b,few-shot,q25,answer_text,facts missing from the model's text: driver=Max Verstappen,And in 2019?
