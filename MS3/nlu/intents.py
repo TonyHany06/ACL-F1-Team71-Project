@@ -147,6 +147,7 @@ PATTERNS = {
         (r"\b(chance|chances|probability|odds|likely|likelihood|unlikely)\b", 3),
         (r"\b(will|would|could|can|might|going to|gonna)\b.*\b(podium|top (3|three)|on the box)\b", 4),
         (r"\bnext race\b", 3), (r"\bmodel\b", 3),
+        (r"\b(what|how) (are|is|s)? ?(the )?(chances?|odds|probability|likely)\b", 2),
     ],
     "pit_stops": [
         (r"\bpit ?stops?\b", 4), (r"\bpit(s|ted|ting)?\b", 3), (r"\bstops?\b", 2), (r"\bstopped\b", 2),
@@ -189,7 +190,8 @@ PATTERNS = {
         (r"\b(champion|champions|championship|title|standings|table|leader|led|topped|top of)\b", 3),
         (r"\b(most|highest) (points|wins|victories|race wins)\b", 3), (r"\btop (\d+|three|five|ten)\b", 2),
         (r"\b(ranking|ranked|points order|scorers)\b", 2),
-        (r"\bhow many (races|rounds|grands prix|grand prix|weekends|events)\b", 3), (r"\b(calendar|schedule)\b", 3),
+        (r"\bhow many (races|rounds|grands prix|grand prix|weekends|events)\b(?! (did|do|does|has|have|had)\b)", 3),
+        (r"\b(calendar|schedule)\b", 3),
         (r"\bhow many (different )?drivers\b", 3), (r"\b(competed|took part|entered)\b", 2),
         (r"\bseason\b", 1), (r"\b(constructors|teams|drivers)\b", 1),
     ],
@@ -209,7 +211,7 @@ PATTERNS = {
     "driver_performance": [
         (r"\b(average|avg|typical|mean) (finish\w*|position|result|place)\b", 3),
         (r"\b(on average|averag\w*)\b.*\bfinish\w*\b", 3),
-        (r"\b(best|top|highest|worst) (result|finish|position|placing)s?\b", 3), (r"\b(stats|statistics|numbers)\b", 2),
+        (r"\b(best|top|highest|worst) (\w+ ){0,2}(result|finish|position|placing|place)s?\b", 3), (r"\b(stats|statistics|numbers)\b", 2),
         (r"\bhow did \w+ (do|perform|get on)\b", 2), (r"\b(career|overall|in total|total)\b", 1),
     ],
 }
@@ -232,6 +234,9 @@ OOS_PATTERNS = [
     r"\b(dating|girlfriend|boyfriend|wife|husband|married|instagram|twitter|social media|birthday|height)\b",
     r"\b(lap ?times|lap by lap|sector times?|per lap|top speed|telemetry)\b",
     r"\bsprints?\b",
+    r"\b(indycar|indy ?car|nascar|moto ?gp|moto[23]|superbikes?|formula e|e ?prix|formula (2|3|4|regional)|f[234]|wec|wrc|"
+    r"rally|rallies|dakar|dtm|supercars|imsa|daytona|bathurst|touring cars?|endurance|long ?distance)\b",
+    r"\b\d{1,2} ?(hours?|hrs?)\b|\b\d{2}h\b",
     r"\bnext (season|year)\b",
 ]
 
@@ -240,6 +245,19 @@ F1_WORDS = (r"\b(f1|formula ?1|formula one|grand prix|grands prix|gp|race|races|
             r"wins|won|season|championship|champion|teammates?|finish\w*|standings|lap|laps)\b")
 
 PREDICTION_CUE = 4
+
+FUTURE_WORDS = re.compile(r"\b(will|going to|gonna|next|upcoming|predict\w*|forecast\w*|expected|expect|future|likely|chances?|"
+                          r"projected|would)\b")
+
+# team chronology: debut, first/last season, entering, leaving or returning to the sport
+CHRONO = re.compile(r"\b(debut\w*|(first|last|final|earliest|latest) (season|year|appearance|entry|time)|"
+                    r"(first|last) (enter|entered|appear|appeared|compete|competed|race|raced)|"
+                    r"(enter|entered|join|joined|leave|left|withdraw|withdrew|quit|return|returned|exit|exited|stop|stopped|"
+                    r"start|started|begin|began) (competing|racing|f1|formula one|formula 1|the (grid|sport|championship))|"
+                    r"(return|returned|returning) (to|as)|appearance on the grid)\b")
+# questions about the length of a race
+LAPS_COUNT = re.compile(r"\b(how many laps|number of laps|laps? count|race distance|in laps|total laps|how long (was|is|did))\b")
+COUNT_QUESTION = re.compile(r"^how many\b")
 
 YEAR_ANY = re.compile(r"\b(19\d\d|20\d\d)\b")
 
@@ -289,6 +307,22 @@ class RuleIntentClassifier:
                 s["season_standings"] += 2 + (1 if stat else 0)
             if (ents.grid or ents.quali_pos) and n_drivers:
                 s["podium_prediction"] += 2
+            specific_race = place and ents.year_from
+            only_one = (n_drivers == 1 and not team) or (team and not n_drivers)
+            if COUNT_QUESTION.search(t) and n_drivers == 1 and not specific_race:
+                # "how many races did X win / finish on the podium ...": a count over X's career, not one race or a season
+                s["race_result"] = max(0, s["race_result"] - 3)
+                s["driver_performance"] += 2
+            if only_one and not ents.year_from and re.search(r"\b(champion\w*|title|standings|ranked|ranking)\b", t):
+                # standings words about ONE driver or team with no season: that entity's record, not a season table
+                s["season_standings"] = max(0, s["season_standings"] - 3)
+                s["constructor_performance" if team else "driver_performance"] += 3
+            if team and not n_drivers and CHRONO.search(t):
+                s["team_history"] += 6
+            if place and not n_drivers and LAPS_COUNT.search(t):
+                s["circuit_facts"] += 6
+            if n_drivers == 1 and re.search(r"\blaps? (completed|run|driven|covered)\b|\b(completed|covered) \d* ?laps\b", t):
+                s["race_result"] += 3
         else:
             s["driver_performance"] += stat
         return s
@@ -299,7 +333,7 @@ class RuleIntentClassifier:
         t = norm(text)
         if any(p.search(t) for p in self.oos):
             return True
-        return any(int(y) > self.max_year for y in YEAR_ANY.findall(t))
+        return bool(FUTURE_WORDS.search(t)) and any(int(y) > self.max_year for y in YEAR_ANY.findall(t))
 
     def no_f1_content(self, text, ents):
         """No F1 name, year or pronoun and no F1 vocabulary at all."""

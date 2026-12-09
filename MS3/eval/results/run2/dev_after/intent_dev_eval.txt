@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 4627.24it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+DEV rule      acc 0.946  with-cache 1.0  abstain 6  wrong 0  by kind ambiguous 0.67, follow_up 1.00, normal 0.94, oos 1.00
+DEV embedding acc 0.866  with-cache 1.0  abstain 12  wrong 3  by kind ambiguous 1.00, follow_up 1.00, normal 0.83, oos 1.00
+DEV hybrid    acc 1.000  with-cache 1.0  abstain 0  wrong 0  by kind ambiguous 1.00, follow_up 1.00, normal 1.00, oos 1.00
+DEV entities: {'checked': 100, 'all_correct': 100, 'accuracy': 1.0}
