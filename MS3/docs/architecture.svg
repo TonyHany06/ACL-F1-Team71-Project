@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Titillium Web, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15151E"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E10600"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#15151E;stroke-width:1.6}
+      .hd{font-size:15px;font-weight:700;fill:#15151E}
+      .tx{font-size:12.5px;fill:#15151E}
+      .sm{font-size:11.5px;fill:#555}
+      .lane{font-size:13px;font-weight:700;fill:#E10600;letter-spacing:.08em}
+      .arr{stroke:#15151E;stroke-width:1.8;fill:none}
+      .arrr{stroke:#E10600;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ECEDEF"/>
+  <rect x="0" y="0" width="1200" height="48" fill="#15151E"/>
+  <rect x="0" y="48" width="1200" height="5" fill="#E10600"/>
+  <text x="24" y="31" font-size="20" font-weight="700" fill="#fff">Gridlytics: architecture (one knowledge graph, two paths)</text>
+
+  <!-- lane 1 -->
+  <text x="24" y="86" class="lane">QUESTION ANSWERING (chat view)</text>
+  <rect x="24" y="100" width="150" height="120" class="box"/>
+  <text x="38" y="124" class="hd">User message</text>
+  <text x="38" y="146" class="tx">Streamlit chat</text>
+  <text x="38" y="164" class="tx">(st.chat_input)</text>
+  <text x="38" y="186" class="sm">two models picked</text>
+  <text x="38" y="202" class="sm">in the sidebar</text>
+
+  <rect x="214" y="100" width="260" height="190" class="box"/>
+  <text x="228" y="124" class="hd">1. Preprocessing</text>
+  <text x="228" y="146" class="tx">Entity extraction (nlu/entities.py)</text>
+  <text x="228" y="162" class="sm">names → graph IDs, years, GP + year</text>
+  <text x="228" y="184" class="tx">Intent: hybrid (nlu/hybrid.py)</text>
+  <text x="228" y="200" class="sm">rules first, embedding if unsure,</text>
+  <text x="228" y="214" class="sm">out of scope only by rule gate</text>
+  <text x="228" y="238" class="tx">Session (session/pipeline.py)</text>
+  <text x="228" y="254" class="sm">entity cache, follow-ups,</text>
+  <text x="228" y="268" class="sm">clarifying questions, log</text>
+
+  <rect x="514" y="100" width="230" height="190" class="box"/>
+  <text x="528" y="124" class="hd">2. Retrieval</text>
+  <text x="528" y="146" class="tx">plan(intent, slots) → templates</text>
+  <text x="528" y="162" class="sm">24 parameterised Cypher templates,</text>
+  <text x="528" y="176" class="sm">IDs as parameters, LIMIT or</text>
+  <text x="528" y="190" class="sm">aggregation, named columns</text>
+  <text x="528" y="214" class="tx">Empty result → "no data"</text>
+  <text x="528" y="230" class="sm">(the model is not called)</text>
+  <text x="528" y="254" class="tx">Out of scope → refusal, no trace</text>
+
+  <rect x="784" y="100" width="200" height="190" class="box"/>
+  <text x="798" y="124" class="hd">3. LLM layer</text>
+  <text x="798" y="146" class="tx">Persona + context + task</text>
+  <text x="798" y="162" class="sm">only the retrieved rows</text>
+  <text x="798" y="184" class="tx">2 chosen models, same rows</text>
+  <text x="798" y="200" class="sm">(4 compared in the evaluation)</text>
+  <text x="798" y="224" class="tx">Call fails →</text>
+  <text x="798" y="240" class="sm">"API connection error" +</text>
+  <text x="798" y="254" class="sm">direct reading of the rows</text>
+
+  <rect x="1024" y="100" width="152" height="190" class="box"/>
+  <text x="1038" y="124" class="hd">4. Interface</text>
+  <text x="1038" y="146" class="tx">Answers side by</text>
+  <text x="1038" y="162" class="tx">side, model ids</text>
+  <text x="1038" y="184" class="tx">Retrieval trace:</text>
+  <text x="1038" y="200" class="sm">intent, entities,</text>
+  <text x="1038" y="214" class="sm">Cypher + params,</text>
+  <text x="1038" y="228" class="sm">rows, subgraph</text>
+  <text x="1038" y="250" class="tx">Entity cache</text>
+
+  <path d="M174,160 H214" class="arr" marker-end="url(#a)"/>
+  <path d="M474,160 H514" class="arr" marker-end="url(#a)"/>
+  <path d="M744,160 H784" class="arr" marker-end="url(#a)"/>
+  <path d="M984,160 H1024" class="arr" marker-end="url(#a)"/>
+
+  <!-- shared graph -->
+  <rect x="470" y="355" width="260" height="92" rx="14" class="box" style="fill:#15151E"/>
+  <text x="600" y="385" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Neo4j knowledge graph (MS2)</text>
+  <text x="600" y="406" text-anchor="middle" font-size="12" fill="#ddd">9 labels, 51,113 nodes, 163,510 relationships</text>
+  <text x="600" y="424" text-anchor="middle" font-size="12" fill="#ddd">schema unchanged, read only</text>
+  <path d="M629,290 V355" class="arr" marker-end="url(#a)"/>
+  <text x="640" y="326" class="sm">Cypher + parameters</text>
+
+  <!-- hand-off -->
+  <path d="M1100,290 V330 H1100 V500" class="arrr" marker-end="url(#r)" stroke-dasharray="6 4"/>
+  <text x="1112" y="395" class="sm" fill="#E10600" style="fill:#E10600">prediction</text>
+  <text x="1112" y="410" class="sm" style="fill:#E10600">question →</text>
+  <text x="1112" y="425" class="sm" style="fill:#E10600">hand-off</text>
+  <text x="1112" y="440" class="sm" style="fill:#E10600">(form prefilled)</text>
+
+  <!-- lane 2 -->
+  <text x="24" y="486" class="lane">PODIUM PREDICTION AND EXPLANATION (prediction view)</text>
+  <rect x="24" y="500" width="220" height="200" class="box"/>
+  <text x="38" y="524" class="hd">Input</text>
+  <text x="38" y="546" class="tx">From chat: driver, race, year</text>
+  <text x="38" y="562" class="sm">(+ grid, quali position if given)</text>
+  <text x="38" y="584" class="tx">Or manual form: 17 inputs</text>
+  <text x="38" y="600" class="sm">validated against 2003-2024 ranges,</text>
+  <text x="38" y="614" class="sm">missing / out of range → refused,</text>
+  <text x="38" y="628" class="sm">no probability</text>
+  <text x="38" y="652" class="tx">Defaults shown grey (stored row)</text>
+  <text x="38" y="668" class="sm">artifacts/features_2003_2024.csv</text>
+  <text x="38" y="682" class="sm">(MS1 CSVs, MS1 leakage rules)</text>
+
+  <rect x="284" y="500" width="230" height="200" class="box"/>
+  <text x="298" y="524" class="hd">Saved MS1 model</text>
+  <text x="298" y="546" class="tx">podium_model.joblib (loaded,</text>
+  <text x="298" y="562" class="tx">never refitted)</text>
+  <text x="298" y="584" class="sm">imputer → scaler → MLP (64,32)</text>
+  <text x="298" y="606" class="tx">Probability + class at 0.2602</text>
+  <text x="298" y="630" class="tx">Live local explanation</text>
+  <text x="298" y="646" class="sm">SHAP permutation (seed 42) and</text>
+  <text x="298" y="660" class="sm">LIME, MS1 setup, + global SHAP</text>
+  <text x="298" y="676" class="sm">ranking from MS1</text>
+
+  <rect x="554" y="500" width="230" height="200" class="box"/>
+  <text x="568" y="524" class="hd">Pre-race graph facts</text>
+  <text x="568" y="546" class="tx">pre_driver_circuit</text>
+  <text x="568" y="562" class="tx">pre_constructor_form</text>
+  <text x="568" y="578" class="tx">pre_driver_season</text>
+  <text x="568" y="604" class="sm">races strictly before the date of</text>
+  <text x="568" y="618" class="sm">the scored race; manual input →</text>
+  <text x="568" y="632" class="sm">"not available"</text>
+  <path d="M669,447 V500" class="arr" marker-end="url(#a)"/>
+  <text x="680" y="478" class="sm">Cypher</text>
+
+  <rect x="824" y="500" width="190" height="200" class="box"/>
+  <text x="838" y="524" class="hd">Explanation LLM</text>
+  <text x="838" y="546" class="tx">feature values, top up /</text>
+  <text x="838" y="562" class="tx">down contributions, global</text>
+  <text x="838" y="578" class="tx">SHAP, graph facts</text>
+  <text x="838" y="604" class="sm">"the model associates…",</text>
+  <text x="838" y="618" class="sm">never a cause; no invented</text>
+  <text x="838" y="632" class="sm">feature or value</text>
+
+  <rect x="1044" y="500" width="132" height="200" class="box"/>
+  <text x="1056" y="524" class="hd">Prediction</text>
+  <text x="1056" y="540" class="hd">view</text>
+  <text x="1056" y="562" class="tx">probability,</text>
+  <text x="1056" y="578" class="tx">class, actual</text>
+  <text x="1056" y="594" class="tx">finish</text>
+  <text x="1056" y="618" class="tx">SHAP / LIME</text>
+  <text x="1056" y="634" class="tx">plot beside</text>
+  <text x="1056" y="650" class="tx">the text</text>
+
+  <path d="M244,600 H284" class="arr" marker-end="url(#a)"/>
+  <path d="M514,600 H554" class="arr" marker-end="url(#a)"/>
+  <path d="M784,600 H824" class="arr" marker-end="url(#a)"/>
+  <path d="M1014,600 H1044" class="arr" marker-end="url(#a)"/>
+  <text x="24" y="738" class="sm">Secrets (config.txt, .env) stay outside the repository. Every chat turn is logged (message, intent, entities, template, Cypher, rows, prompt, answer, model, latency, tokens).</text>
+  <text x="24" y="754" class="sm">The language model never writes Cypher and never fills a gap from its own knowledge. The podium model runs only when the user presses Predict (grid_minus_quali is derived, not asked).</text>
+</svg>

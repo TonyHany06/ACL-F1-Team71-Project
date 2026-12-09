@@ -8,7 +8,7 @@ Update at the end of every step.
 | Spec sentence | Where | Status |
 |---|---|---|
 | "The system classifies the intent, extracts the entities, runs the matching Cypher query, and passes only the retrieved results to the language model." | `nlu/hybrid.py`, `nlu/entities.py`, `kg/retrieval.py`, `session/pipeline.py` | done (step 3b; scripted conversation passes; LLM step still missing) |
-| "The user either asks the chat about a driver, which opens the prediction view with the extracted details pre-filled, or enters the pre-race features directly." | `prediction/`, `app.py: prediction_view` | done in 6b (chat hand-off button -> form prefilled from the data table; 'Enter manually' with training-median defaults; AppTest P1, P9; browser look = Tony to check) |
+| "The user either asks the chat about a driver, which opens the prediction view with the extracted details pre-filled, or enters the pre-race features directly." | `prediction/`, `app.py: prediction_view` | done in 6b (chat hand-off button -> form prefilled from the data table; 'Enter manually' with training-median defaults; AppTest P1, P9; browser look = the team to check) |
 | "You CANNOT rename or remove any label or relationship already in the Milestone 2 schema." | `kg/templates.py` only reads the MS2 schema; README statement | partial (no schema change made; README line pending, step 8) |
 | "compute those features from the Milestone 1 CSVs with the same leakage rules as Milestone 1" | `artifacts/features_2003_2024.csv` (MS1 `build_features`) | done for the artifact; the app lookup is missing (step 5) |
 | "Do not retrain the podium model inside the application. Load the saved model and its preprocessing from file." | `prediction/bundle.py` | done (`prediction/bundle.py` loads the saved pipeline, asserts sklearn 1.9.1 and the 0.708 check record; no fit call anywhere; recomputed test PR-AUC 0.7082 vs MS1 0.708) |
@@ -80,22 +80,22 @@ Update at the end of every step.
 ## 6 Experiments, results and improvements (report)
 | Spec sentence | Where | Status |
 |---|---|---|
-| System architecture diagram | README / report | missing (step 8) |
-| Question types table (entities, example, template result) | README / report | missing (step 8) |
-| "Intent comparison: accuracy and a confusion matrix for the rule-based and the neural approach, and which one is deployed." | `eval/results/run2/`, `docs/ta_questions.md` | partial (numbers done; written report pending) |
-| LLM comparison metrics (correctness, faithfulness, OOS refusal, explanation fidelity, latency, tokens) | `eval/` | missing (step 7) |
-| Qualitative sheet (1-5 fluency, two raters, causal-language flag, 40 items per model) | `eval/` | missing (step 7) |
-| Error analysis grouped by stage | intent stage started (`eval/results/run2/test_predictions.csv`, Q7 in TA notes) | partial |
-| Before/after note (zero-shot vs few-shot; weakest metric improved) | intent side: `eval/results/run1_baseline/` vs `run2/` (63.6% -> 92.0% rule, 96.6% hybrid on different test sets) | partial (LLM side missing) |
-| Improvements incl. at least one issue and the fix | e.g. follow-up detection (17% -> 100%), entity masking | partial (examples exist, write-up pending) |
-| Remaining limitations | `docs/limitations.md` (running list, copied into the README in step 8); `docs/ta_questions.md` Q7, Q8 | partial |
-| "At least 30 question-answering items ... The gold facts are the results returned by the correct template at evaluation time" | `eval/qa_test_set.*` | missing (step 7) |
-| "At least 5 driver-and-race explanation cases, including one predicted podium and one predicted non-podium." | `eval/` | missing (step 7) |
+| System architecture diagram | `docs/architecture.svg`, `docs/architecture.png`, report section 1, README | done (step 8) |
+| Question types table (entities, example, template result) | `docs/report.md` section 2 | done (step 8; results from a scripted run of the example questions) |
+| "Intent comparison: accuracy and a confusion matrix for the rule-based and the neural approach, and which one is deployed." | `eval/results/run2/`, `docs/ta_questions.md` | done (report section 3; hybrid deployed; confusion matrices embedded) |
+| LLM comparison metrics (correctness, faithfulness, OOS refusal, explanation fidelity, latency, tokens) | `eval/results/run1_baseline/qa/`, `run2/qa/llm/`, report section 4 | done for the automated metrics (4 models, same rows; both fidelity definitions; run1 latency/tokens); gold-gap review still PENDING (`gold_gap_claims.csv`) |
+| Qualitative sheet (1-5 fluency, two raters, causal-language flag, 40 items per model) | `eval/qualitative_sheet.py`, `eval/results/qualitative/` | sheets generated (blind, 160 items per rater); scores PENDING (raters fill `rater_1.xlsx`, `rater_2.xlsx`, then `--score`); report section 7 has placeholders |
+| Error analysis grouped by stage | `run*/qa/error_analysis.csv`, `run*/qa/llm/`, `eval/results/spec_examples/`, report section 8 | done (examples written; gold-gap claim count PENDING) |
+| Before/after note (zero-shot vs few-shot; weakest metric improved) | report sections 5 and 6; `run1_baseline` vs `run2`, dev and frozen-set results | done (intent 80 % to 95 % on the QA test set, dev 26/57 to 56/57, frozen 87-set hybrid unchanged at 96.6 %; the test set was read, so only the frozen set is close to independent, amendment A6) |
+| Improvements incl. at least one issue and the fix | report section 9 | done |
+| Remaining limitations | `docs/limitations.md` (items 1-30), report section 10, README | done |
+| "At least 30 question-answering items ... The gold facts are the results returned by the correct template at evaluation time" | `eval/qa_test_set.csv` (40 items), `eval/qa_gold_spec.csv`, gold rows saved per run | done (8 gold sets spot-checked against the raw CSVs, 28/28) |
+| "At least 5 driver-and-race explanation cases, including one predicted podium and one predicted non-podium." | `eval/explanation_eval.py`, `eval/results/run1_baseline/qa/explanation_*` | done (3 podium + 2 non-podium, chosen by a rule written before running) |
 
 ## Submission
 | Spec sentence | Where | Status |
 |---|---|---|
 | "Submit the GitHub repository on a branch named Milestone3" | branch `Milestone3`, pushed to `origin` | done (branch exists; form not yet submitted) |
-| README: how to run; how pre-race features are computed; graph schema unchanged; which questions are refused | `MS3/README.md` | missing (step 8) |
-| "The repository must remain private. Change it to public during the first 5 minutes of your evaluation" | GitHub settings | to verify by Tony (private status not checked by me) |
+| README: how to run; how pre-race features are computed; graph schema unchanged; which questions are refused | `MS3/README.md` | done (step 8, awaiting review) |
+| "The repository must remain private. Change it to public during the first 5 minutes of your evaluation" | GitHub settings | to verify by the team (private status not checked) |
 | Panel of TAs: every member explains the full pipeline | `docs/ta_questions.md` | in progress |

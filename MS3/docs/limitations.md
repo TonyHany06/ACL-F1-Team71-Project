@@ -19,7 +19,9 @@ Prediction inputs (step 5a)
 
 LLM layer (step 4)
 8. Only the four Groq models that exist on 7 Dec 2026 are used (no Llama chat model left; see `docs/llm_models_note.md`).
-9. The LLM response cache is git-ignored: a fresh run by a grader makes new calls and may word answers differently.
+9. The LLM response cache `logs/llm_cache.json` is git-ignored (it also holds development calls). The entries of the evaluation runs are committed in
+   `eval/cache/llm_cache_eval.json`; a grader who copies that file to `logs/llm_cache.json` gets identical answers for the evaluation prompts. Any other
+   question, or a rerun without the file, makes new calls and the hosted models may word answers differently.
 
 Chat interface (step 6a)
 10. FIXED in step 7d (type T2): "How many races did Hamilton win at Silverstone?" used to abstain (rule tie, embedding below the
@@ -73,3 +75,17 @@ Styling and fixes (step 6c)
     while the box is ticked. The labels restate the spec help text (they are short names, not new definitions).
 23. Model answers are shown as markdown. Narrow no-break spaces (U+202F) and non-breaking hyphens (U+2011) are replaced by ordinary
     ones for display only; the stored and cached text is unchanged.
+
+Found after the evaluation was frozen (step 8 spec-examples check, `eval/results/spec_examples/`; reported, not fixed)
+24. 7 of 36 spec-example questions fail (29 of 34 new phrasings pass; w12 and w19 fail). Four (s07, s15, s28, w19) share one mechanism: the hybrid trusts a
+    one-point rule lead built from generic words ("championship", "most victories", "constructors' table", "per race") over a confident embedding.
+    s21 is a three-way rule tie plus an embedding gap below the margin: the pipeline abstains and then reads "his" as a pronoun and asks "Which driver do you mean?".
+25. "Senna" with no year resolves to Bruno Senna (the only Senna active since 2010) and the pair Senna-Prost at McLaren returns "no data" (w12). The specification
+    asks to ask when a name fits several drivers; the other driver's era (Prost, 1980s) is not used to disambiguate.
+26. A country name used as a race name ("Hungary 2021") is not read as a Grand Prix; the app asks which race (s26). "starts second" is not read as grid position 2 (q30).
+27. "Who won the Premier League in 2019?" is read as a race question and answered with "Which Grand Prix or circuit do you mean?" instead of a refusal; football, FIFA, capital-of and similar
+    words are in the out-of-scope patterns, but a league name is not.
+28. Run1 vs run2 faithfulness percentages are not directly comparable: run2 has 24 answers per cell (21 in run1) because the step-7d intent fixes let three more questions reach a model.
+    Latency and token figures in the report come from run1 (all calls fresh); run2 was mostly served from the cache.
+29. A stricter "v2" task prompt exists in `llm/prompts.py` but was not evaluated; the before/after improvement of the report is on intent accuracy (the weakest run1 metric by the protocol rule).
+30. The before/after figure that is closest to independent is the frozen 87-question intent set (the dev set and the QA test set were both read); see protocol amendment A6.

@@ -1,0 +1,37 @@
+id,spec_type,question,intent,expected_templates
+s01,driver: season points and wins,What were Max Verstappen's points and win count in 2022?,driver_performance,driver_stats
+s02,driver: season points and wins,Tell me Charles Leclerc's wins and total points for 2019.,driver_performance,driver_stats
+s03,driver: career podiums,What is Lewis Hamilton's total number of podiums?,driver_performance,driver_stats
+s04,driver: career podiums,Count Fernando Alonso's career podium finishes.,driver_performance,driver_stats
+s05,driver: average finish at a circuit,"Mean finishing place for Verstappen at the Japanese circuit, Suzuka?",driver_performance,driver_stats
+s06,driver: average finish at a circuit,Typical result of Sebastian Vettel at Monza: what is his mean finish?,driver_performance,driver_stats
+s07,constructor: season points,"What did Ferrari end 2018 with in the constructors' table, points-wise?",constructor_performance,constructor_stats
+s08,constructor: season points,What was McLaren's points total in 2012?,constructor_performance,constructor_stats
+s09,constructor: reliability over a period,How often did Ferrari's cars reach the flag between 2005 and 2010?,constructor_performance,constructor_stats
+s10,constructor: reliability over a period,Give me the reliability record of Mercedes from 2015 to 2020.,constructor_performance,constructor_stats
+s11,head-to-head: teammates in shared races,Which of Hamilton and Rosberg finished ahead more often as Mercedes teammates?,head_to_head,h2h_teammates;h2h_any
+s12,head-to-head: teammates in shared races,Between Vettel and Webber at Red Bull who beat the other more often in races?,head_to_head,h2h_teammates;h2h_any
+s13,race/circuit: winner and podium,Name the podium of the 2012 Brazilian Grand Prix.,race_result,race_result
+s14,race/circuit: winner and podium,Which driver crossed the line first in Singapore in 2017?,race_result,race_result
+s15,race/circuit: races held at a circuit,What is the number of championship races run at Spa?,circuit_facts,circuit_info
+s16,race/circuit: races held at a circuit,How many races took place at the Hungaroring?,circuit_facts,circuit_info
+s17,race/circuit: circuit location,In which city and country is the Suzuka circuit?,circuit_facts,circuit_info
+s18,race/circuit: circuit location,Where exactly is the Albert Park track?,circuit_facts,circuit_info
+s19,qualifying: pole positions,"Top pole-sitter of 2015, who was it?",qualifying_grid,quali_season_poles
+s20,qualifying: pole positions,How many pole positions did Lewis Hamilton have in 2018?,qualifying_grid,quali_driver;quali_season_poles
+s21,qualifying: grid vs finish gains,"At the 2018 Austrian Grand Prix, whose finish was furthest ahead of his grid slot?",qualifying_grid,grid_gains
+s22,qualifying: grid vs finish gains,Who gained the most positions compared with their grid slot at the 2012 Belgian Grand Prix?,qualifying_grid,grid_gains
+s23,qualifying: Q3 appearances,How many times did Charles Leclerc get into Q3 in 2021?,qualifying_grid,quali_driver
+s24,qualifying: Q3 appearances,In how many qualifying sessions did Lando Norris make Q3 in 2022?,qualifying_grid,quali_driver
+s25,pit stops: fastest stop in a race,"Fastest stop in the pits during Bahrain 2022, and who made it?",pit_stops,pit_race
+s26,pit stops: fastest stop in a race,Hungary 2021: shortest time spent in the pit lane?,pit_stops,pit_race
+s27,pit stops: average stops per driver,On average how many pit stops did Lewis Hamilton make per race in 2019?,pit_stops,pit_driver
+s28,pit stops: average stops per driver,How many stops per race did Max Verstappen average in 2021?,pit_stops,pit_driver
+s29,season: points leader,Which driver topped the 2017 points table at the end of the season?,season_standings,season_drivers
+s30,season: points leader,Who was world champion in 2008 on points?,season_standings,season_drivers
+s31,season: drivers per season,How many different drivers raced in 2010?,season_standings,season_drivers;season_summary
+s32,season: drivers per season,List the drivers who took part in the 2015 season.,season_standings,season_drivers
+s33,season: team changes between seasons,Which drivers switched teams from 2016 to 2017?,team_history,team_changes
+s34,season: team changes between seasons,Who moved to a different constructor between 2018 and 2019?,team_history,team_changes
+w12,qualitative sheet item (found by hand),Compare Senna and Prost as teammates at McLaren.,head_to_head,h2h_teammates;h2h_any
+w19,qualitative sheet item (found by hand),Which driver has the most victories at Interlagos?,circuit_facts,circuit_winners

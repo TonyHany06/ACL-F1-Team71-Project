@@ -364,3 +364,13 @@ sections 4 and 6 is unchanged. Record: the two `allam-2-7b` explanation texts of
 first, fresh call; the first 15 texts (three models) were generated first and the 5 `gpt-oss-20b` texts right after the decision, both before this amendment
 was written and before any rating, with no case or
 prompt change in between.
+
+**A6, 9 Dec 2026, after run2 and before the report is written (step 8).** Section 5.5 calls the dev set "the unbiased before/after figure". That
+is wrong for the step-7d result: the 7d rules were written while looking at the 57 dev rows, so the dev result (26/57 to 56/57) is a fit, and the QA test
+set was read during error analysis (5.5 first half). The figure closest to independent is the frozen 87-question intent set
+(`eval/results/run2/nlu_test_before` and `nlu_test_after`), which was scored but not read during the fix loop. The report therefore shows all three
+(QA test set 32/40 to 38/40; dev 26/57 to 56/57; frozen set rule-based 92.0 % to 94.3 %, hybrid 96.6 % to 96.6 %) and names the frozen set as the most
+independent one. Section 5.5 is not edited; this amendment replaces its second half. Also recorded: the spec-examples check
+(`eval/spec_examples_check.py`, `eval/spec_examples.csv`, results in `eval/results/spec_examples/`) was added after run2, not as an evaluation of the
+tuned system but as a look for gaps; its 2 x 17 questions were not used to change any code, and its failures are listed in `docs/limitations.md` (items 24 to 27).
+
