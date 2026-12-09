@@ -21,3 +21,6 @@ h19,season: team changes between seasons,Name the drivers whose team differed in
 h20,"race/circuit: winner and podium (circuit, most wins)",Who has the most victories at Spa?,circuit_facts,circuit_winners
 h21,pit stops: average stops per driver,"Hamilton, 2020: mean number of pit visits per Grand Prix?",pit_stops,pit_driver
 h22,out of scope: non-F1 sport,Who won the 2022 Super Bowl?,out_of_scope,
+h23,out of scope: non-F1 league,Which club lifted the La Liga title in 2016?,out_of_scope,
+h24,out of scope: non-F1 league,Who took the NBA Finals trophy in 2008?,out_of_scope,
+h25,out of scope: non-F1 sport,Name the Wimbledon men's singles champion of 2013.,out_of_scope,
