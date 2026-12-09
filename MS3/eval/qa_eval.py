@@ -49,6 +49,12 @@ STAGES = ["intent", "entity", "retrieval/plan", "answer_text", "behaviour/guard"
 
 
 # ======================================================================================================== text helpers
+def code_is_dirty():
+    """True when tracked or untracked files OUTSIDE eval/results differ from the commit. Result files written by an earlier
+    mode of the same run (for example the no-LLM per_item.csv before the --llm mode) do not change the code the commit hash names."""
+    return bool(git("status", "--porcelain", "--", ".", ":(exclude)eval/results"))
+
+
 def read_csv(path):
     with open(path, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
@@ -476,6 +482,10 @@ def main():
     ap.add_argument("--finalize-faithfulness", action="store_true",
                     help="after the review file is filled by hand: compute the faithfulness pass rates (no network)")
     ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--reuse-verdicts", metavar="REVIEW_CSV", default=None,
+                    help="with --llm: a flagged answer that is byte-identical (model, prompt, id, answer text) to a row of this "
+                         "earlier, fully reviewed faithfulness_review.csv, with the same detector flags, gets that verdict and "
+                         "reviewer pre-filled (protocol amendment A4 point 5); every other flagged answer stays empty for review")
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -487,7 +497,7 @@ def main():
         return finalize_faithfulness(args.out)
 
     commit = git("rev-parse", "HEAD")
-    dirty = bool(git("status", "--porcelain"))           # taken before anything is written
+    dirty = code_is_dirty()                              # taken before anything is written
     started = time.strftime("%Y-%m-%d %H:%M:%S")
 
     tests, spec = read_csv(TEST_SET), read_csv(GOLD_SPEC)
@@ -887,10 +897,10 @@ def run_llm(args):
     from llm.answer import answer as llm_answer
     from llm.clients import PROVIDERS, load_env_file, load_models
     commit = git("rev-parse", "HEAD")
-    dirty = bool(git("status", "--porcelain"))
+    dirty = code_is_dirty()
     started = time.strftime("%Y-%m-%d %H:%M:%S")
     if dirty:
-        sys.exit("STOP: the working tree is not clean. Commit eval/qa_eval.py first so the run has a clean commit hash.")
+        sys.exit("STOP: the code is not committed (files outside eval/results differ). Commit it first so the run has a clean commit hash.")
     load_env_file()
     key_env = PROVIDERS["groq"]["key_env"]
     if not os.environ.get(key_env):
@@ -1000,12 +1010,23 @@ def run_llm(args):
                         "input_tokens": a.input_tokens, "output_tokens": a.output_tokens,
                         "answer": a.text if rec["status"] == "ok" else ""})
     flagged = [r for r in recs if r["flagged"]]
+    reuse = {}
+    if args.reuse_verdicts:
+        for x in read_csv(args.reuse_verdicts):
+            if x["verdict"].strip().upper() in ("TP", "FP") and x["reviewer"].strip():
+                reuse[(x["model"], x["prompt"], x["id"], x["answer"], x["flagged_numbers"], x["flagged_names"])] = (
+                    x["verdict"].strip().upper(), x["reviewer"].strip())
+    n_reused = 0
     with open(os.path.join(out, "faithfulness_review.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["model", "prompt", "id", "question", "flagged_numbers", "flagged_names", "answer", "verdict", "reviewer"])
+        w.writerow(["model", "prompt", "id", "question", "flagged_numbers", "flagged_names", "answer", "verdict", "reviewer",
+                    "verdict_source"])
         for r in flagged:
+            hit = reuse.get((r["model"], r["prompt"], r["id"], r["a"].text, r["flagged_numbers"], r["flagged_names"]))
+            n_reused += hit is not None
             w.writerow([r["model"], r["prompt"], r["id"], r["x"]["t"]["question"], r["flagged_numbers"], r["flagged_names"],
-                        r["a"].text, "", ""])
+                        r["a"].text, hit[0] if hit else "", hit[1] if hit else "",
+                        "reused from " + os.path.relpath(args.reuse_verdicts, ROOT).replace(os.sep, "/") if hit else "new"])
     err_rows = []
     for rec in recs:
         if rec["scored_correctness"] and rec["correct"] is not True and not stage_of(rec["x"]["r"])[0]:
@@ -1066,7 +1087,8 @@ def run_llm(args):
               f"{str(c['mean_input_tokens_fresh']) + '/' + str(c['mean_output_tokens_fresh']):>11s} {c['flagged_by_detector']:5d}")
     print(f"\nModel failures by cell: " + "; ".join(f"{k}: {v['model_failures']}" for k, v in cells.items() if v["model_failures"]))
     print(f"answer_text failures (model-dependent stage, rows where no earlier stage failed): {len(err_rows)}")
-    print(f"Flags to review in faithfulness_review.csv: {len(flagged)} (faithfulness is NOT computed until it is filled)")
+    print(f"Flags in faithfulness_review.csv: {len(flagged)}; verdict reused from the earlier review: {n_reused}; "
+          f"NEW flags to review by hand: {len(flagged) - n_reused} (faithfulness is NOT computed until all are filled)")
 
 
 def finalize_faithfulness(out_base):
