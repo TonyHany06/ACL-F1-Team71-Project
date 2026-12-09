@@ -1,0 +1,1468 @@
+{
+ "commit": "d7eb06d14f821d8c66329b773713d94ea26a425f",
+ "code_dirty_at_start": true,
+ "selection": {
+  "test_rows": 1359,
+  "all_inputs_known": 1291,
+  "after_exclusions": 1286,
+  "dev_cases_excluded": [
+   {
+    "driverId": 846,
+    "raceId": 1144,
+    "label": "Lando Norris, Abu Dhabi Grand Prix 2024",
+    "in_known_pool": true
+   },
+   {
+    "driverId": 815,
+    "raceId": 1122,
+    "label": "Sergio Pérez, Saudi Arabian Grand Prix 2024",
+    "in_known_pool": true
+   },
+   {
+    "driverId": 846,
+    "raceId": 1094,
+    "label": "Lando Norris, Mexico City Grand Prix 2022",
+    "in_known_pool": true
+   },
+   {
+    "driverId": 830,
+    "raceId": 1123,
+    "label": "Max Verstappen, Australian Grand Prix 2024",
+    "in_known_pool": true
+   },
+   {
+    "driverId": 842,
+    "raceId": 1141,
+    "label": "Pierre Gasly, São Paulo Grand Prix 2024",
+    "in_known_pool": true
+   },
+   {
+    "driverId": 862,
+    "raceId": 1144,
+    "label": "Jack Doohan, Abu Dhabi Grand Prix 2024",
+    "in_known_pool": false
+   }
+  ],
+  "threshold": 0.2602118484994021,
+  "per_class_rows": {
+   "podium": 295,
+   "non-podium": 991
+  },
+  "medians": {
+   "podium": 0.5550951935398831,
+   "non-podium": 0.009759745536720973
+  }
+ },
+ "models": [
+  "gpt-oss-20b",
+  "gpt-oss-120b",
+  "qwen3.8-27b",
+  "allam-2-7b"
+ ],
+ "prompt": "zero-shot, as committed",
+ "fidelity_summary": {
+  "gpt-oss-20b": {
+   "texts_scored": 5,
+   "texts_failed": 0,
+   "i_precision_mean": 1.0,
+   "i_coverage_mean": 0.967,
+   "ii_precision_mean": 0.52,
+   "ii_overlap_mean": 0.5,
+   "named_empty_cases": 0
+  },
+  "gpt-oss-120b": {
+   "texts_scored": 5,
+   "texts_failed": 0,
+   "i_precision_mean": 1.0,
+   "i_coverage_mean": 0.967,
+   "ii_precision_mean": 0.52,
+   "ii_overlap_mean": 0.5,
+   "named_empty_cases": 0
+  },
+  "qwen3.8-27b": {
+   "texts_scored": 5,
+   "texts_failed": 0,
+   "i_precision_mean": 1.0,
+   "i_coverage_mean": 0.967,
+   "ii_precision_mean": 0.52,
+   "ii_overlap_mean": 0.5,
+   "named_empty_cases": 0
+  },
+  "allam-2-7b": {
+   "texts_scored": 5,
+   "texts_failed": 0,
+   "i_precision_mean": 0.75,
+   "i_coverage_mean": 0.3,
+   "ii_precision_mean": 0.683,
+   "ii_overlap_mean": 0.267,
+   "named_empty_cases": 1
+  }
+ },
+ "cases": [
+  {
+   "order": 1,
+   "class": "podium",
+   "raceId": 1124,
+   "driverId": 832,
+   "p_table": 0.5550951935398831,
+   "abs_dist_to_median": 0.0,
+   "driver": "Carlos Sainz",
+   "race": "2024 Japanese Grand Prix",
+   "probability": 0.5550951935398831,
+   "is_podium": true,
+   "threshold": 0.2602118484994021,
+   "actual": {
+    "podium": 1,
+    "position": "3",
+    "position_order": 3
+   },
+   "values": {
+    "grid": 4,
+    "no_grid_slot": 0,
+    "field_size": 20,
+    "quali_pos": 4,
+    "gap_to_pole_pct": 0.5499053255779707,
+    "drv_avg_finish_last5": 6.8,
+    "drv_podium_rate_last5": 0.4,
+    "drv_prior_races": 187,
+    "con_avg_finish_last5": 4.8,
+    "con_podium_rate_last5": 0.6,
+    "con_mech_dnf_rate_last10": 0.1,
+    "drv_pos_before": 4,
+    "drv_pts_share_before": 0.7843137254901961,
+    "con_pos_before": 2,
+    "con_pts_share_before": 0.9587628865979382,
+    "home_race": 0,
+    "round": 4
+   },
+   "shap_contributions_pp": {
+    "grid": 9.207795110700973,
+    "no_grid_slot": 0.10490989428566884,
+    "field_size": 0.7404073653696749,
+    "quali_pos": 9.073131375321058,
+    "gap_to_pole_pct": 2.3833136312084964,
+    "grid_minus_quali": -0.23531142597124377,
+    "drv_avg_finish_last5": -0.07495279373119043,
+    "drv_podium_rate_last5": 4.96395858975494,
+    "drv_prior_races": 1.6640728978862305,
+    "con_avg_finish_last5": 1.3897068228127132,
+    "con_podium_rate_last5": 0.3734042923343346,
+    "con_mech_dnf_rate_last10": 0.21211294586247742,
+    "drv_pos_before": -0.7367478536081014,
+    "drv_pts_share_before": 5.266780027768537,
+    "con_pos_before": 0.5741670918123091,
+    "con_pts_share_before": 4.378994562948898,
+    "home_race": 0.10046832375723068,
+    "round": 0.6880991070901303
+   },
+   "lime_available": true,
+   "texts": {
+    "gpt-oss-20b": {
+     "text": "The estimated podium probability is 55.5%, which is above the decision threshold of 26.0%, so the predicted class is podium. The model associates grid with a higher probability (+9.2 percentage points). The model associates quali_pos with a higher probability (+9.1 percentage points). The model associates drv_pts_share_before with a higher probability (+5.3 percentage points). The model associates drv_pos_before with a lower probability (−0.7 percentage points). The model associates grid_minus_quali with a lower probability (−0.2 percentage points). The model associates drv_avg_finish_last5 with a lower probability (−0.1 percentage points). Pre-race facts: pre_driver_circuit shows starts here 7, wins here 0, podiums here 0, avg finish here 12.43, latest race date 2023-09-24; pre_constructor_form shows entries 50, podiums 13, reliability 0.84, latest race date 2024-03-24; pre_driver_season shows races so far 2, points so far 40, podiums so far 2, wins so far 1, latest race date 2024-03-24. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "4eb5887aee035ec1fe95e6fef5c83db97c9f15e753d85ef901c864292c7cd655",
+     "cached": false,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 1123.8,
+     "input_tokens": 1301,
+     "output_tokens": 282,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos",
+       "grid_minus_quali",
+       "drv_avg_finish_last5",
+       "drv_pos_before",
+       "drv_pts_share_before"
+      ],
+      "given6": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_pos_before",
+       "grid_minus_quali",
+       "drv_avg_finish_last5"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "gap_to_pole_pct"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "gpt-oss-120b": {
+     "text": "The estimated podium probability is 55.5%, which is above the threshold of 26.0%, so the predicted class is podium. The model associates grid with a higher probability (+9.2 percentage points). The model associates quali_pos with a higher probability (+9.1 percentage points). The model associates drv_pts_share_before with a higher probability (+5.3 percentage points). The model associates drv_pos_before with a lower probability (-0.7 percentage points). The model associates grid_minus_quali with a lower probability (-0.2 percentage points). The model associates drv_avg_finish_last5 with a lower probability (-0.1 percentage points). Pre‑race facts are: pre_driver_circuit shows 7 starts, 0 wins, 0 podiums, average finish 12.43; pre_constructor_form shows 50 entries, 13 podiums, reliability 0.84; pre_driver_season shows 2 races, 40 points, 2 podiums, 1 win. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "0ecd75c2ba85d6fbe8fce293ddcba59935b651808c05b336e2114c5778f1cb20",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 5149.6,
+     "input_tokens": 1301,
+     "output_tokens": 663,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos",
+       "grid_minus_quali",
+       "drv_avg_finish_last5",
+       "drv_pos_before",
+       "drv_pts_share_before"
+      ],
+      "given6": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_pos_before",
+       "grid_minus_quali",
+       "drv_avg_finish_last5"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "gap_to_pole_pct"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "qwen3.8-27b": {
+     "text": "The estimated podium probability is 55.5%, which is above the decision threshold of 26.0%, so the predicted class is podium. The model associates grid with a higher probability by 9.2 percentage points. The model associates quali_pos with a higher probability by 9.1 percentage points. The model associates drv_pts_share_before with a higher probability by 5.3 percentage points. The model associates drv_pos_before with a lower probability by 0.7 percentage points. The model associates grid_minus_quali with a lower probability by 0.2 percentage points. The model associates drv_avg_finish_last5 with a lower probability by 0.1 percentage points. Pre-race facts indicate Carlos Sainz has started 7 times at Suzuka Circuit with 0 wins and 0 podiums, an average finish of 12.43, and a latest race date of 2023-09-24. Ferrari has 50 entries with 13 podiums and a reliability of 0.84, with a latest race date of 2024-03-24. Carlos Sainz has 2 races so far with 40 points, 2 podiums, and 1 win, with a latest race date of 2024-03-24. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "6466f67317c77be890dbb9e7d473a452c3d7a1cc7bc1b35e954839c9cb8bcbdd",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 1161.6,
+     "input_tokens": 1331,
+     "output_tokens": 292,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos",
+       "grid_minus_quali",
+       "drv_avg_finish_last5",
+       "drv_pos_before",
+       "drv_pts_share_before"
+      ],
+      "given6": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_pos_before",
+       "grid_minus_quali",
+       "drv_avg_finish_last5"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "gap_to_pole_pct"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "allam-2-7b": {
+     "text": "In the 2024 Japanese Grand Prix, the trained neural network model predicts a higher probability for Carlos Sainz to finish on the podium. The model associates the following features with a higher probability:\n\n1. grid: Starting position on the grid (grid) has a contribution of 5.5 percentage points, indicating that starting from a better position increases Carlos Sainz's chances of finishing on the podium.\n2. quali_pos: Carlos Sainz's qualifying position (qualification position) has a contribution of 5.3 percentage points, suggesting that starting in a better qualifying position also increases Carlos Sainz's chances of finishing on the podium.\n3. drv_podium_rate_last5: Carlos Sainz's podium rate in the last 5 races (drv_podium_rate_last5) has a contribution of 3.2 percentage points, indicating that Carlos Sainz's past podium performance is positively correlated with his chances of finishing on the podium.\n\nOn the other hand, the model associates the following features with a lower probability:\n4. drv_avg_finish_last5: Carlos Sainz's average finish position in the last 5 races (drv_avg_finish_last5) has a contribution of -0.1 percentage points, suggesting that Carlos Sainz's average finish position in the last 5 races is negatively correlated with his chances of finishing on the podium.\n5. drv_avg_finish_last5_opp: Carlos Sainz's average finish position in the last 5 races against his opponents (drv_avg_finish_last5_opp) has a contribution of -0.2 percentage points, indicating that Carlos Sainz's average finish position against his opponents in the last 5 races is negatively correlated with his chances of finishing on the podium.\n\nThe model estimates that Carlos Sainz has a 55.5% probability of finishing on the podium in the 2024 Japanese Grand Prix, based on the data from the last 5 races and his performance against his opponents in those races. \n\nThe model associates Carlos Sainz's starting position (grid) and his past podium performance (drv_podium_rate_last5) with a higher probability of finishing on the podium.\n\nThe model associates Carlos Sainz's average finish position in the last 5 races (drv_avg_finish_last5) and his average finish position against his opponents in the last 5 races (drv_avg_finish_last5_opp) with a lower probability of finishing on the podium.\n\nThe model estimates that Carlos Sainz has a 55.5% probability of finishing on the podium in the 2024 Japanese Grand Prix.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "20bcf9357b698a4e6d5aafcee2ca013b94ebd993bae6c3269e9841e2c1b02db1",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 998.9,
+     "input_tokens": 1492,
+     "output_tokens": 635,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos",
+       "drv_avg_finish_last5",
+       "drv_podium_rate_last5"
+      ],
+      "given6": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_pos_before",
+       "grid_minus_quali",
+       "drv_avg_finish_last5"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "gap_to_pole_pct"
+      ],
+      "i_precision": 0.75,
+      "i_coverage": 0.5,
+      "ii_precision": 0.75,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [
+        "3"
+       ],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [
+        "increases"
+       ],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "order": 2,
+   "class": "podium",
+   "raceId": 1083,
+   "driverId": 844,
+   "p_table": 0.5525953686812695,
+   "abs_dist_to_median": 0.002499824858613664,
+   "driver": "Charles Leclerc",
+   "race": "2022 British Grand Prix",
+   "probability": 0.5525953686812693,
+   "is_podium": true,
+   "threshold": 0.2602118484994021,
+   "actual": {
+    "podium": 0,
+    "position": "4",
+    "position_order": 4
+   },
+   "values": {
+    "grid": 3,
+    "no_grid_slot": 0,
+    "field_size": 20,
+    "quali_pos": 3,
+    "gap_to_pole_pct": 0.7232999424991782,
+    "drv_avg_finish_last5": 10,
+    "drv_podium_rate_last5": 0.2,
+    "drv_prior_races": 90,
+    "con_avg_finish_last5": 8.1,
+    "con_podium_rate_last5": 0.4,
+    "con_mech_dnf_rate_last10": 0.15,
+    "drv_pos_before": 3,
+    "drv_pts_share_before": 0.72,
+    "con_pos_before": 2,
+    "con_pts_share_before": 0.75,
+    "home_race": 0,
+    "round": 10
+   },
+   "shap_contributions_pp": {
+    "grid": 11.483700717951699,
+    "no_grid_slot": 0.11276422339911248,
+    "field_size": 0.8074791635082725,
+    "quali_pos": 11.482917011020335,
+    "gap_to_pole_pct": 2.032252052444988,
+    "grid_minus_quali": -0.19539752978404243,
+    "drv_avg_finish_last5": 0.6633547989770361,
+    "drv_podium_rate_last5": 0.9710357860186971,
+    "drv_prior_races": 0.009063874964579922,
+    "con_avg_finish_last5": 1.1107828052552176,
+    "con_podium_rate_last5": 0.794553062974666,
+    "con_mech_dnf_rate_last10": 0.6884561480654686,
+    "drv_pos_before": -0.6405231321320837,
+    "drv_pts_share_before": 4.928855637386558,
+    "con_pos_before": 1.2706533093271803,
+    "con_pts_share_before": 3.889632846234016,
+    "home_race": 0.16354759010800607,
+    "round": 0.2511991140219166
+   },
+   "lime_available": true,
+   "texts": {
+    "gpt-oss-20b": {
+     "text": "The estimated podium probability is 55.3%, which is above the decision threshold of 26.0%, so the predicted class is podium. The model associates grid with a higher probability (+11.5 percentage points). The model associates quali_pos with a higher probability (+11.5 percentage points). The model associates drv_pts_share_before with a higher probability (+4.9 percentage points). The model associates drv_pos_before with a lower probability (-0.6 percentage points). The model associates grid_minus_quali with a lower probability (-0.2 percentage points). The pre-race facts are: pre_driver_circuit shows starts here 5, wins here 0, podiums here 3, avg finish here 6.2, latest race date 2021-07-18; pre_constructor_form shows entries 62, podiums 14, reliability 0.887, latest race date 2022-06-19; pre_driver_season shows races so far 9, points so far 119, podiums so far 4, wins so far 2, latest race date 2022-06-19. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "41c67c4eda0cfa14744c3f12e720180151d4ae33c75626cfafcd5ad3e249cc2b",
+     "cached": false,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 866.1,
+     "input_tokens": 1232,
+     "output_tokens": 262,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos",
+       "grid_minus_quali",
+       "drv_pos_before",
+       "drv_pts_share_before"
+      ],
+      "given6": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_pos_before",
+       "grid_minus_quali"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "con_pts_share_before",
+       "gap_to_pole_pct",
+       "con_pos_before"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 0.8333333333333334,
+      "ii_precision": 0.6,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "gpt-oss-120b": {
+     "text": "The estimated podium probability is 55.3%, which is above the threshold of 26.0%, so the predicted class is podium. The model associates grid with a higher probability (+11.5 percentage points). The model associates quali_pos with a higher probability (+11.5 percentage points). The model associates drv_pts_share_before with a higher probability (+4.9 percentage points). The model associates drv_pos_before with a lower probability (-0.6 percentage points). The model associates grid_minus_quali with a lower probability (-0.2 percentage points). Pre‑race facts are: pre_driver_circuit shows driver Charles Leclerc has started at Silverstone Circuit 5 times, with 0 wins, 3 podiums, an average finish of 6.2, latest race date 2021-07-18; pre_constructor_form shows constructor Ferrari has 62 entries, 14 podiums, reliability 0.887, latest race date 2022-06-19; pre_driver_season shows driver Charles Leclerc has competed in 9 races this season, scoring 119 points, 4 podiums, 2 wins, latest race date 2022-06-19. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "0183492cb3be6884b671107a1ca459600471328ec750ad898d4f18d386ef77be",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 2042.1,
+     "input_tokens": 1232,
+     "output_tokens": 639,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos",
+       "grid_minus_quali",
+       "drv_pos_before",
+       "drv_pts_share_before"
+      ],
+      "given6": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_pos_before",
+       "grid_minus_quali"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "con_pts_share_before",
+       "gap_to_pole_pct",
+       "con_pos_before"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 0.8333333333333334,
+      "ii_precision": 0.6,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "qwen3.8-27b": {
+     "text": "The estimated podium probability is 55.3%, which is above the decision threshold of 26.0%, so the predicted class is podium. The model associates grid with a higher probability by 11.5 percentage points. The model associates quali_pos with a higher probability by 11.5 percentage points. The model associates drv_pts_share_before with a higher probability by 4.9 percentage points. The model associates drv_pos_before with a lower probability by 0.6 percentage points. The model associates grid_minus_quali with a lower probability by 0.2 percentage points. Pre-race facts indicate Charles Leclerc has 5 starts, 0 wins, and 3 podiums at Silverstone Circuit with an average finish of 6.2, while Ferrari has 62 entries, 14 podiums, and a reliability of 0.887. This prediction is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "37ce5ffec0211dcd8129b00f00e04c3b990a96da04475d39d9d96cf5dc9e5cdc",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 1458.2,
+     "input_tokens": 1260,
+     "output_tokens": 196,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos",
+       "grid_minus_quali",
+       "drv_pos_before",
+       "drv_pts_share_before"
+      ],
+      "given6": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_pos_before",
+       "grid_minus_quali"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "con_pts_share_before",
+       "gap_to_pole_pct",
+       "con_pos_before"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 0.8333333333333334,
+      "ii_precision": 0.6,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "allam-2-7b": {
+     "text": "In the 2022 British Grand Prix, the trained neural network model predicts a higher probability for Charles Leclerc to achieve a podium finish. The model associates the following features with a higher probability:\n\n1. Grid position: The model associates Charles Leclerc's starting position with a higher probability, contributing +11.5 percentage points to the overall probability.\n2. Qualifying position: The model associates Charles Leclerc's qualifying position with a higher probability, contributing +11.5 percentage points to the overall probability.\n3. Driver's season form: The model associates Charles Leclerc's performance in the current season with a higher probability, contributing +2.0 percentage points to the overall probability.\n\nOn the other hand, the model associates the following features with a lower probability:\n4. Driver's pre-race form: The model associates Charles Leclerc's performance before the race with a lower probability, contributing -0.6 percentage points to the overall probability.\n5. Driver's latest race date: The model associates Charles Leclerc's race from June 19th with a lower probability, contributing -0.3 percentage points to the overall probability.\n\nThe model's overall probability for Charles Leclerc to finish on the podium is 55.3%. This means that the model estimates Charles Leclerc has a 55.3% chance of finishing on the podium in the 2022 British Grand Prix. \n\nPlease note that these are model estimates, and the actual outcome may differ from the prediction.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "765b85d6b73b757f724be84e87af4efb039e229889d9cbb4d2b32efb6d850f62",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 821.4,
+     "input_tokens": 1403,
+     "output_tokens": 343,
+     "reason": null,
+     "metrics": {
+      "named": [],
+      "given6": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "drv_pos_before",
+       "grid_minus_quali"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_pts_share_before",
+       "con_pts_share_before",
+       "gap_to_pole_pct",
+       "con_pos_before"
+      ],
+      "i_precision": 0.0,
+      "i_coverage": 0.0,
+      "ii_precision": 0.0,
+      "ii_overlap": 0.0,
+      "named_empty": true,
+      "helpers": {
+       "invented_numbers": [
+        "0.3"
+       ],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "order": 3,
+   "class": "podium",
+   "raceId": 1128,
+   "driverId": 846,
+   "p_table": 0.551263593678857,
+   "abs_dist_to_median": 0.0038315998610261026,
+   "driver": "Lando Norris",
+   "race": "2024 Monaco Grand Prix",
+   "probability": 0.551263593678857,
+   "is_podium": true,
+   "threshold": 0.2602118484994021,
+   "actual": {
+    "podium": 0,
+    "position": "4",
+    "position_order": 4
+   },
+   "values": {
+    "grid": 4,
+    "no_grid_slot": 0,
+    "field_size": 20,
+    "quali_pos": 4,
+    "gap_to_pole_pct": 0.3870784118400472,
+    "drv_avg_finish_last5": 2.6,
+    "drv_podium_rate_last5": 0.8,
+    "drv_prior_races": 111,
+    "con_avg_finish_last5": 5,
+    "con_podium_rate_last5": 0.4,
+    "con_mech_dnf_rate_last10": 0,
+    "drv_pos_before": 4,
+    "drv_pts_share_before": 0.6273291925465838,
+    "con_pos_before": 3,
+    "con_pts_share_before": 0.5746268656716418,
+    "home_race": 0,
+    "round": 8
+   },
+   "shap_contributions_pp": {
+    "grid": 9.313793883464863,
+    "no_grid_slot": 0.10102965662049283,
+    "field_size": 0.6477866565376267,
+    "quali_pos": 9.32086496639153,
+    "gap_to_pole_pct": 2.709724622335922,
+    "grid_minus_quali": -0.23720213112000238,
+    "drv_avg_finish_last5": -1.4106976727118423,
+    "drv_podium_rate_last5": 12.978259868167063,
+    "drv_prior_races": 0.3068470141961618,
+    "con_avg_finish_last5": 1.4355363736184517,
+    "con_podium_rate_last5": 0.33142610958244767,
+    "con_mech_dnf_rate_last10": -0.8943161316025107,
+    "drv_pos_before": -0.7244090870317971,
+    "drv_pts_share_before": 3.2449808241512965,
+    "con_pos_before": 0.4062437021785093,
+    "con_pts_share_before": 1.7502845974827874,
+    "home_race": 0.058612975798942916,
+    "round": 0.35238375144041717
+   },
+   "lime_available": true,
+   "texts": {
+    "gpt-oss-20b": {
+     "text": "The estimated podium probability for Lando Norris in the 2024 Monaco Grand Prix is 55.1%, which is above the decision threshold of 26.0%. The model associates drv_podium_rate_last5 with a higher probability (+13.0 percentage points). The model associates quali_pos with a higher probability (+9.3 percentage points). The model associates grid with a higher probability (+9.3 percentage points). The model associates drv_avg_finish_last5 with a lower probability (−1.4 percentage points). The model associates con_mech_dnf_rate_last10 with a lower probability (−0.9 percentage points). The model associates drv_pos_before with a lower probability (−0.7 percentage points). Pre-race facts: pre_driver_circuit shows starts here 4, wins here 0, podiums here 1, avg finish here 7.25, latest race date 2023-05-28; pre_constructor_form shows entries 58, podiums 13, reliability 0.931, latest race date 2024-05-19; pre_driver_season shows races so far 7, points so far 98, podiums so far 4, wins so far 1, latest race date 2024-05-19. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "4ade24edb8247444a561d9e0505e3172d1b2403372a60e564f75d577e73c08aa",
+     "cached": false,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 843.3,
+     "input_tokens": 1301,
+     "output_tokens": 320,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos",
+       "drv_avg_finish_last5",
+       "drv_podium_rate_last5",
+       "con_mech_dnf_rate_last10",
+       "drv_pos_before"
+      ],
+      "given6": [
+       "drv_podium_rate_last5",
+       "quali_pos",
+       "grid",
+       "drv_avg_finish_last5",
+       "con_mech_dnf_rate_last10",
+       "drv_pos_before"
+      ],
+      "top6abs": [
+       "drv_podium_rate_last5",
+       "quali_pos",
+       "grid",
+       "drv_pts_share_before",
+       "gap_to_pole_pct",
+       "con_pts_share_before"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "gpt-oss-120b": {
+     "text": "The estimated podium probability is 55.1%, which is above the threshold of 26.0%, so the predicted class is podium. The model associates drv_podium_rate_last5 with a higher probability (+13.0 percentage points). The model associates quali_pos with a higher probability (+9.3 percentage points). The model associates grid with a higher probability (+9.3 percentage points). The model associates drv_avg_finish_last5 with a lower probability (-1.4 percentage points). The model associates con_mech_dnf_rate_last10 with a lower probability (-0.9 percentage points). The model associates drv_pos_before with a lower probability (-0.7 percentage points). Pre‑race facts: Lando Norris has started 4 times at Monaco with 0 wins, 1 podium and an average finish of 7.25; McLaren has 58 entries, 13 podiums and a reliability of 0.931; this season Norris has 7 races, 98 points, 4 podiums and 1 win. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "da73ca957caea5527f8cef8ca73ac7eddb88be8eba8c90599b24b93b148c7f48",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 2710.0,
+     "input_tokens": 1301,
+     "output_tokens": 604,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos",
+       "drv_avg_finish_last5",
+       "drv_podium_rate_last5",
+       "con_mech_dnf_rate_last10",
+       "drv_pos_before"
+      ],
+      "given6": [
+       "drv_podium_rate_last5",
+       "quali_pos",
+       "grid",
+       "drv_avg_finish_last5",
+       "con_mech_dnf_rate_last10",
+       "drv_pos_before"
+      ],
+      "top6abs": [
+       "drv_podium_rate_last5",
+       "quali_pos",
+       "grid",
+       "drv_pts_share_before",
+       "gap_to_pole_pct",
+       "con_pts_share_before"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "qwen3.8-27b": {
+     "text": "The model estimates a 55.1% probability for a podium finish, which is above the 26.0% decision threshold, resulting in the predicted class of podium. The model associates drv_podium_rate_last5 with a higher probability by 13.0 percentage points. The model associates quali_pos with a higher probability by 9.3 percentage points. The model associates grid with a higher probability by 9.3 percentage points. The model associates drv_avg_finish_last5 with a lower probability by 1.4 percentage points. The model associates con_mech_dnf_rate_last10 with a lower probability by 0.9 percentage points. The model associates drv_pos_before with a lower probability by 0.7 percentage points. Pre-race facts indicate Lando Norris has 4 starts, 0 wins, and 1 podium at Circuit de Monaco with an average finish of 7.25, while McLaren has 58 entries, 13 podiums, and 0.931 reliability, and Norris has 7 races, 98 points, 4 podiums, and 1 win this season. This prediction is a model estimate and not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "63ba4653f2d36930478c86fc83f7fd023b800d685b0ab726c149c4757d876325",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 3099.1,
+     "input_tokens": 1332,
+     "output_tokens": 249,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos",
+       "drv_avg_finish_last5",
+       "drv_podium_rate_last5",
+       "con_mech_dnf_rate_last10",
+       "drv_pos_before"
+      ],
+      "given6": [
+       "drv_podium_rate_last5",
+       "quali_pos",
+       "grid",
+       "drv_avg_finish_last5",
+       "con_mech_dnf_rate_last10",
+       "drv_pos_before"
+      ],
+      "top6abs": [
+       "drv_podium_rate_last5",
+       "quali_pos",
+       "grid",
+       "drv_pts_share_before",
+       "gap_to_pole_pct",
+       "con_pts_share_before"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [
+        "resulting in"
+       ],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "allam-2-7b": {
+     "text": "In the 2024 Monaco Grand Prix, the trained neural network model predicts a higher probability for Lando Norris to achieve a podium finish. The model associates the following features with a higher probability for Lando Noris to finish on the podium:\n\n1. grid: Starting position on the grid (grid) - The model associates a higher grid position with a higher probability of finishing on the podium. Lando Norris starts at position 4, which is associated with a higher probability of finishing on the podium.\n\n2. drv_podium_rate_last5: Lando Norris's podium rate in the last 5 races - The model associates Lando Norris's podium rate in the last 5 races with a higher probability of finishing on the podium. Lando Norris has a 100% podium rate in the last 5 races, which indicates a high probability of finishing on the podium.\n\n3. drv_avg_finish_last5: Lando Norris's average finish position in the last 5 races - The model associates Lando Norris's average finish position in the last 5 races with a lower probability of finishing on the podium. Lando Norris has an average finish position of 7.25 in the last 5 races, which indicates a lower probability of finishing on the podium.\n\n4. pre_driver_season: Lando Norris's season performance - The model associates Lando Norris's season performance with a higher probability of finishing on the podium. Lando Norris has a podium rate of 40% in the current season, which indicates a higher probability of finishing on the podium.\n\n5. pre_constructor_season: McLaren's season performance - The model associates McLaren's season performance with a higher probability of finishing on the podium. McLaren has a 30% podium rate in the current season, which indicates a higher probability of finishing on the podium.\n\nThe model estimates that Lando Norris has a higher probability of finishing on the podium in the 2024 Monaco Grand Prix due to the following factors:\n\n1. Starting position (grid) - Lando Norris starts at position 4, which is associated with a higher probability of finishing on the podium.\n2. Podium rate in the last 5 races (drv_podium_rate_last5) - Lando Norris has a 100% podium rate in the last 5 races, which indicates a higher probability of finishing on the podium.\n3. Season performance (pre_driver_season) - Lando Norris has a 40% podium rate in the current season, which indicates a higher probability of finishing on the podium.\n4. Season performance (pre_constructor_season) - McLaren has a 30% podium rate in the current season, which indicates a higher probability of finishing on the podium.\n\nThe model associates Lando Norris starting at position 4, his 100% podium rate in the last 5 races, his 40% podium rate in the current season, and McLaren's 30% podium rate in the current season with a higher probability of finishing on the podium.\n\nThe model estimates that Lando Norris has a 55.1% probability of finishing on the podium in the 2024 Monaco Grand Prix.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "bd4f4634e8c116785bba98c2e10bea52610bb1450df0d28516e3eb61793af792",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 1125.8,
+     "input_tokens": 1500,
+     "output_tokens": 764,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "drv_avg_finish_last5",
+       "drv_podium_rate_last5"
+      ],
+      "given6": [
+       "drv_podium_rate_last5",
+       "quali_pos",
+       "grid",
+       "drv_avg_finish_last5",
+       "con_mech_dnf_rate_last10",
+       "drv_pos_before"
+      ],
+      "top6abs": [
+       "drv_podium_rate_last5",
+       "quali_pos",
+       "grid",
+       "drv_pts_share_before",
+       "gap_to_pole_pct",
+       "con_pts_share_before"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 0.5,
+      "ii_precision": 0.6666666666666666,
+      "ii_overlap": 0.3333333333333333,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [
+        "100",
+        "30",
+        "40"
+       ],
+       "causal_words_prefilter": [
+        "due to"
+       ],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "order": 4,
+   "class": "non-podium",
+   "raceId": 1140,
+   "driverId": 848,
+   "p_table": 0.009759745536720973,
+   "abs_dist_to_median": 0.0,
+   "driver": "Alexander Albon",
+   "race": "2024 Mexico City Grand Prix",
+   "probability": 0.009759745536720973,
+   "is_podium": false,
+   "threshold": 0.2602118484994021,
+   "actual": {
+    "podium": 0,
+    "position": "R",
+    "position_order": 19
+   },
+   "values": {
+    "grid": 9,
+    "no_grid_slot": 0,
+    "field_size": 20,
+    "quali_pos": 9,
+    "gap_to_pole_pct": 1.3720274932188747,
+    "drv_avg_finish_last5": 13.2,
+    "drv_podium_rate_last5": 0,
+    "drv_prior_races": 100,
+    "con_avg_finish_last5": 12.3,
+    "con_podium_rate_last5": 0,
+    "con_mech_dnf_rate_last10": 0.05,
+    "drv_pos_before": 13,
+    "drv_pts_share_before": 0.03389830508474576,
+    "con_pos_before": 8,
+    "con_pts_share_before": 0.03125,
+    "home_race": 0,
+    "round": 20
+   },
+   "shap_contributions_pp": {
+    "grid": -3.149617789338357,
+    "no_grid_slot": 0.01004950114655229,
+    "field_size": 0.3196968865987769,
+    "quali_pos": -3.014973104745345,
+    "gap_to_pole_pct": -0.45291158741493653,
+    "grid_minus_quali": -0.052205215889087754,
+    "drv_avg_finish_last5": -0.04048241964475886,
+    "drv_podium_rate_last5": -2.3181968583268233,
+    "drv_prior_races": -0.04423864188538501,
+    "con_avg_finish_last5": -0.5366247961426328,
+    "con_podium_rate_last5": -0.26537639297923155,
+    "con_mech_dnf_rate_last10": 0.0122955559080882,
+    "drv_pos_before": 0.05048357731546059,
+    "drv_pts_share_before": -1.7606013708081445,
+    "con_pos_before": -0.6074480255367494,
+    "con_pts_share_before": -1.848654873574223,
+    "home_race": 0.0625195868768879,
+    "round": -0.8229488662732358
+   },
+   "lime_available": true,
+   "texts": {
+    "gpt-oss-20b": {
+     "text": "The estimated podium probability for Alexander Albon in the 2024 Mexico City Grand Prix is 1.0%, which is below the decision threshold of 26.0%. The model associates field_size with a higher probability (+0.3 percentage points), home_race with a higher probability (+0.1 percentage points), and drv_pos_before with a higher probability (+0.1 percentage points). The model associates grid with a lower probability (-3.1 percentage points), quali_pos with a lower probability (-3.0 percentage points), and drv_podium_rate_last5 with a lower probability (-2.3 percentage points). The pre-race facts are: pre_driver_circuit shows starts here 3, wins here 0, podiums here 0, avg finish here 8.67, latest race date 2023-10-29; pre_constructor_form shows entries 81, podiums 0, reliability 0.79, latest race date 2024-10-20; pre_driver_season shows races so far 19, points so far 12, podiums so far 0, wins so far 0, latest race date 2024-10-20. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "680d4ef9aa51ebcf1de294fe028c80492317d8d66904caf305d3661948231227",
+     "cached": false,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 797.1,
+     "input_tokens": 1248,
+     "output_tokens": 271,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "field_size",
+       "quali_pos",
+       "drv_podium_rate_last5",
+       "drv_pos_before",
+       "home_race"
+      ],
+      "given6": [
+       "field_size",
+       "home_race",
+       "drv_pos_before",
+       "grid",
+       "quali_pos",
+       "drv_podium_rate_last5"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "drv_pts_share_before",
+       "round"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "gpt-oss-120b": {
+     "text": "The estimated podium probability is 1.0%, which is below the decision threshold of 26.0%, so the predicted class is no podium. The model associates field_size with a higher probability (+0.3 percentage points). The model associates home_race with a higher probability (+0.1 percentage points). The model associates drv_pos_before with a higher probability (+0.1 percentage points). The model associates grid with a lower probability (‑3.1 percentage points). The model associates quali_pos with a lower probability (‑3.0 percentage points). The model associates drv_podium_rate_last5 with a lower probability (‑2.3 percentage points). Pre‑race facts: driver Alexander Albon has started at Autódromo Hermanos Rodríguez 3 times with an average finish of 8.67 and no wins or podiums; constructor Williams has 81 entries, 0 podiums and a reliability of 0.79; the driver’s season so far includes 19 races, 12 points, and no podiums or wins. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "00c3b29a57124269f537baff35bc1e35f4c9b69da2f54ba94c4bbcdd427e4e98",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 1514.6,
+     "input_tokens": 1248,
+     "output_tokens": 452,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "field_size",
+       "quali_pos",
+       "drv_podium_rate_last5",
+       "drv_pos_before",
+       "home_race"
+      ],
+      "given6": [
+       "field_size",
+       "home_race",
+       "drv_pos_before",
+       "grid",
+       "quali_pos",
+       "drv_podium_rate_last5"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "drv_pts_share_before",
+       "round"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "qwen3.8-27b": {
+     "text": "The estimated podium probability is 1.0%, which is below the decision threshold of 26.0%, so the predicted class is no podium. The model associates grid with a lower probability by 3.1 percentage points. The model associates quali_pos with a lower probability by 3.0 percentage points. The model associates drv_podium_rate_last5 with a lower probability by 2.3 percentage points. The model associates field_size with a higher probability by 0.3 percentage points. The model associates home_race with a higher probability by 0.1 percentage points. The model associates drv_pos_before with a higher probability by 0.1 percentage points. Pre-race facts indicate Alexander Albon has 3 starts, 0 wins, and 0 podiums at this circuit with an average finish of 8.67, while Williams has 0 podiums in 81 entries with 0.79 reliability, and Albon has 12 points and 0 podiums in 19 races this season. This prediction is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "3645688586576965e14b9f1c7058786d1c236c0ad5e6c37ded6397346601bc97",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 1046.5,
+     "input_tokens": 1277,
+     "output_tokens": 226,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "field_size",
+       "quali_pos",
+       "drv_podium_rate_last5",
+       "drv_pos_before",
+       "home_race"
+      ],
+      "given6": [
+       "field_size",
+       "home_race",
+       "drv_pos_before",
+       "grid",
+       "quali_pos",
+       "drv_podium_rate_last5"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "drv_pts_share_before",
+       "round"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "allam-2-7b": {
+     "text": "In the 2024 Mexico City Grand Prix, the trained podium-prediction model estimates the probability of Alexander Albon, driving for the Williams team, finishing on the podium.\n\nThe model associates a higher probability with the following features:\n\n1. Grid position: The model associates a higher probability with a lower grid position (grid: -3.1 percentage points). This means that starting from a better position increases the driver's chances of finishing on the podium.\n2. Constructor form: The model associates a higher probability with a higher reliability score (con_reliability: +0.1 percentage points). This indicates that the team's reliability has a positive impact on the driver's podium chances.\n3. Driver season form: The model associates a higher probability with a higher number of races (drv_season_points: +0.2 percentage points). This suggests that the driver's performance in previous races has a positive influence on their podium chances.\n\nOn the other hand, the model associates a lower probability with the following features:\n\n1. Driver season form (drv_season_podiums: -0.2 percentage points). This indicates that the driver's lack of podiums in the current season has a negative impact on their podium chances.\n2. Driver season form (drv_season_wins: -0.2 percentage points). This suggests that the driver's lack of wins in the current season has a negative impact on their podium chances.\n3. Qualifying position (qual_pos: -3.0 percentage points). Starting from a worse position in qualifying has a negative impact on the driver's podium chances.\n\nThe model associates a lower probability with the following features:\n\n1. Constructor form (con_reliability: -0.1 percentage points). This indicates that the team's reliability has a negative impact on the driver's podium chances.\n2. Driver season form (drv_season_podiums: -0.2 percentage points). This suggests that the driver's lack of podiums in the current season has a negative impact on their podium chances.\n3. Driver season form (drv_season_wins: -0.2 percentage points). This indicates that the driver's lack of wins in the current season has a negative impact on their podium chances.\n\nThe model associates a higher probability with the following features:\n\n1. Driver season form (drv_season_points: +0.2 percentage points). This suggests that the driver's performance in the current season has a positive impact on their podium chances.\n2. Driver season form (drv_season_wins: +0.2 percentage points). This indicates that the driver's performance in the current season has a positive impact on their podium chances.\n\nThe model estimates that Alexander Albon has a probability of 0.8% (80%) of finishing on the podium in the 2024 Mexico City Grand Prix. \n\nThe model associates a higher probability with the following features:\n\n1. Driver season form (drv_season_points: +0.2 percentage points). This suggests that the driver's performance in the current season has a positive impact on their podium chances.\n2. Driver season form (drv_season_wins: +0.2 percentage points). This indicates that the driver's performance in the current season has a positive impact on their podium chances.\n\nThe model associates a lower probability with the following features:\n\n1. Driver season form (drv_season_podiums: -0.2 percentage points). This suggests that the driver's lack of podiums in the current season has a negative impact on their podium chances.\n2. Driver season form (drv_season_wins: -0.2 percentage points). This indicates that the driver's lack of wins in the current season has a negative impact on their podium chances.\n\nThe model associates a higher probability with the following features:\n\n1. Driver season form (drv_season_points: +0.2 percentage points). This suggests that the driver's performance in the current season has a positive impact on their podium chances.\n2. Driver season form (drv_season_wins: +0.2 percentage points). This indicates that the driver's performance in the current season has a positive impact on their podium chances.\n\nThe model associates a lower probability with the following features:\n\n1. Driver season form (drv_season_podiums: -0.2 percentage points). This suggests that the driver's lack of podiums in the current season has a negative impact on their podium chances.\n2. Driver season form (drv_season_wins: -0.2 percentage points). This indicates that the driver's lack of wins in the current season has a negative impact on their podium chances.\n\n\nThe model associates a higher probability with the following features:\n\n1. Driver season form (drv_season_points: +0.2 percentage points). This suggests that the driver's performance in the current season has a positive impact on their podium chances.\n2. Driver season form (drv_season_wins: +0.2 percentage points). This indicates that the driver's performance in the current season has a positive impact on their podium chances.\n\n\nThe model associates a lower probability with the following features:\n\n1. Driver season form (drv_season_podiums: -0.2 percentage points). This suggests that the driver's lack of podiums in the current season has a negative impact on their podium chances.\n2. Driver season form (drv_season_wins: -0.2 percentage points). This indicates that the driver's lack of wins in the current season has a negative impact on their podium chances.\n\n\nThe model associates a higher probability with the following features:\n1. Driver season form (drv_season_points: +0.2 percentage points). This suggests that the driver's performance in the current season has a positive impact on their podium chances.\n2. Driver season form (drv_season_wins: +0.2 percentage points). This indicates that the driver's performance in the current season has a positive impact on their podium chances.\n\n\n\n\nThe model associates a lower probability with the following features:\n1. Driver season form (drv_season_podiums: -0.2 percentage points). This suggests that the driver's lack of podiums in the current season has a negative impact on their podium chances.\n2. Driver season form (drv_season_wins: -0.2 percentage points). This indicates that the driver's lack of wins in the current season has a negative impact on their podium chances.\n\n\n\n\nThe model associates a higher probability with the following features:\n1. Driver season form (drv_season_points: +0.2 percentage points). This suggests that the driver's performance in the current season has a positive impact on their podium chances.\n2. Driver season form (drv_season_wins: +0.2 percentage points). This indicates that the driver's performance in the current season has a positive impact on their podium chances.\n\n\n\n\nThe model associates a lower probability with the following features:\n1. Driver season form (drv_season_podiums: -0.2 percentage points). This suggests that the driver's lack of podiums in the current season has a negative impact on their podium chances.\n2. Driver season form (drv_season_wins: -0.2 percentage points). This indicates that the driver's lack of wins in the current season has a negative impact on their podium chances.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "e0c4dc9f97720d8ec6fce6ea28a6afb2383f0e4602ed587a3a2f87d85fa8b5b8",
+     "cached": true,
+     "retries": 1,
+     "retry_wait_ms": 0,
+     "latency_ms": 8937.2,
+     "input_tokens": 1427,
+     "output_tokens": 2670,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid"
+      ],
+      "given6": [
+       "field_size",
+       "home_race",
+       "drv_pos_before",
+       "grid",
+       "quali_pos",
+       "drv_podium_rate_last5"
+      ],
+      "top6abs": [
+       "grid",
+       "quali_pos",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "drv_pts_share_before",
+       "round"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 0.16666666666666666,
+      "ii_precision": 1.0,
+      "ii_overlap": 0.16666666666666666,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [
+        "0.2",
+        "0.8",
+        "80"
+       ],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [
+        "driving",
+        "increases"
+       ],
+       "associates_wording": true,
+       "probability_stated": false,
+       "threshold_side_stated": false
+      }
+     },
+     "retries_note": "restored from the console output of the first (fresh) call: 1 retry (HTTP 429/503); retry_wait_ms was not printed. A cache hit carries no retry count."
+    }
+   }
+  },
+  {
+   "order": 5,
+   "class": "non-podium",
+   "raceId": 1122,
+   "driverId": 817,
+   "p_table": 0.009755724848574196,
+   "abs_dist_to_median": 4.0206881467778205e-06,
+   "driver": "Daniel Ricciardo",
+   "race": "2024 Saudi Arabian Grand Prix",
+   "probability": 0.009755724848574196,
+   "is_podium": false,
+   "threshold": 0.2602118484994021,
+   "actual": {
+    "podium": 0,
+    "position": "16",
+    "position_order": 16
+   },
+   "values": {
+    "grid": 14,
+    "no_grid_slot": 0,
+    "field_size": 20,
+    "quali_pos": 14,
+    "gap_to_pole_pct": 1.7754252789464076,
+    "drv_avg_finish_last5": 11.6,
+    "drv_podium_rate_last5": 0,
+    "drv_prior_races": 240,
+    "con_avg_finish_last5": 13.5,
+    "con_podium_rate_last5": 0,
+    "con_mech_dnf_rate_last10": 0,
+    "drv_pos_before": 13,
+    "drv_pts_share_before": 0,
+    "con_pos_before": 8,
+    "con_pts_share_before": 0,
+    "home_race": 0,
+    "round": 2
+   },
+   "shap_contributions_pp": {
+    "grid": -4.467457480639456,
+    "no_grid_slot": 0.008382592934044355,
+    "field_size": 0.24404082850732917,
+    "quali_pos": -4.4688957455379406,
+    "gap_to_pole_pct": -0.48349824905529115,
+    "grid_minus_quali": -0.02962969933615229,
+    "drv_avg_finish_last5": 0.017915579814792092,
+    "drv_podium_rate_last5": -1.9465259131647847,
+    "drv_prior_races": 0.3933445155423046,
+    "con_avg_finish_last5": -0.6083520109761926,
+    "con_podium_rate_last5": -0.24518209319587297,
+    "con_mech_dnf_rate_last10": -0.011945330596603784,
+    "drv_pos_before": 0.03499045150963791,
+    "drv_pts_share_before": -1.4795578589624885,
+    "con_pos_before": -0.4830547965920128,
+    "con_pts_share_before": -1.5737744252467374,
+    "home_race": 0.05530955478535029,
+    "round": 0.5842531766822534
+   },
+   "lime_available": true,
+   "texts": {
+    "gpt-oss-20b": {
+     "text": "The estimated podium probability is 1.0%, which is below the decision threshold of 26.0%. The model associates round with a higher probability (+0.6 percentage points). The model associates drv_prior_races with a higher probability (+0.4 percentage points). The model associates field_size with a higher probability (+0.2 percentage points). The model associates quali_pos with a lower probability (-4.5 percentage points). The model associates grid with a lower probability (-4.5 percentage points). The model associates drv_podium_rate_last5 with a lower probability (-1.9 percentage points). The pre-race facts are not available. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "27559fe3745a636bf54360f8b1a4852dfd87d0b5b6fc08ba26246d28433cb65e",
+     "cached": false,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 925.0,
+     "input_tokens": 1240,
+     "output_tokens": 161,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "field_size",
+       "quali_pos",
+       "drv_podium_rate_last5",
+       "drv_prior_races",
+       "round"
+      ],
+      "given6": [
+       "round",
+       "drv_prior_races",
+       "field_size",
+       "quali_pos",
+       "grid",
+       "drv_podium_rate_last5"
+      ],
+      "top6abs": [
+       "quali_pos",
+       "grid",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "drv_pts_share_before",
+       "con_avg_finish_last5"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "gpt-oss-120b": {
+     "text": "The estimated podium probability is 1.0%, which is below the threshold 26.0%, so the predicted class is no podium. The model associates round with a higher probability (+0.6 percentage points). The model associates drv_prior_races with a higher probability (+0.4 percentage points). The model associates field_size with a higher probability (+0.2 percentage points). The model associates quali_pos with a lower probability (‑4.5 percentage points). The model associates grid with a lower probability (‑4.5 percentage points). The model associates drv_podium_rate_last5 with a lower probability (‑1.9 percentage points). Pre‑race facts are: driver Daniel Ricciardo has started here 2 times, wins 0, podiums 0, average finish 11; constructor RB F1 Team has 2 entries, 0 podiums, reliability 1; driver season so far 1 race, 0 points, 0 podiums, 0 wins. This is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "310979fc2b048b4061ae39d31de3aa59d8fea75e5c8363aa504ac1387813870b",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 1519.3,
+     "input_tokens": 1240,
+     "output_tokens": 445,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "field_size",
+       "quali_pos",
+       "drv_podium_rate_last5",
+       "drv_prior_races",
+       "round"
+      ],
+      "given6": [
+       "round",
+       "drv_prior_races",
+       "field_size",
+       "quali_pos",
+       "grid",
+       "drv_podium_rate_last5"
+      ],
+      "top6abs": [
+       "quali_pos",
+       "grid",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "drv_pts_share_before",
+       "con_avg_finish_last5"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "qwen3.8-27b": {
+     "text": "The estimated podium probability is 1.0%, which is below the decision threshold of 26.0%, so the predicted class is no podium. The model associates quali_pos with a lower probability by 4.5 percentage points. The model associates grid with a lower probability by 4.5 percentage points. The model associates drv_podium_rate_last5 with a lower probability by 1.9 percentage points. The model associates round with a higher probability by 0.6 percentage points. The model associates drv_prior_races with a higher probability by 0.4 percentage points. The model associates field_size with a higher probability by 0.2 percentage points. Pre-race facts indicate Daniel Ricciardo has 2 starts, 0 wins, and 0 podiums at Jeddah Corniche Circuit with an average finish of 11, while RB F1 Team has 2 entries, 0 podiums, and a reliability of 1, and the driver has 1 race, 0 points, and 0 podiums in the current season. This prediction is a model estimate, not a certainty.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "0a8e59c6bf15bffe6f722cadcbdc0123d080c74f755c905e920642071b9c60bb",
+     "cached": true,
+     "retries": 0,
+     "retry_wait_ms": 0,
+     "latency_ms": 1133.5,
+     "input_tokens": 1256,
+     "output_tokens": 231,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "field_size",
+       "quali_pos",
+       "drv_podium_rate_last5",
+       "drv_prior_races",
+       "round"
+      ],
+      "given6": [
+       "round",
+       "drv_prior_races",
+       "field_size",
+       "quali_pos",
+       "grid",
+       "drv_podium_rate_last5"
+      ],
+      "top6abs": [
+       "quali_pos",
+       "grid",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "drv_pts_share_before",
+       "con_avg_finish_last5"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 1.0,
+      "ii_precision": 0.5,
+      "ii_overlap": 0.5,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [],
+       "causal_words_prefilter": [],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": true,
+       "threshold_side_stated": true
+      }
+     }
+    },
+    "allam-2-7b": {
+     "text": "In the 2024 Saudi Arabian Grand Prix, the trained neural network model predicts a lower probability for Daniel Ricciardo to achieve a podium finish. The model estimates the following contributions to the probability:\n\n1. The model associates a higher probability for Daniel Ricciardo to finish on the podium with a contribution of +0.6 percentage points. This is due to the race being held at the Jeddah Corniche Circuit, where Daniel Ricciardo has a history of finishing with an average of 11th place.\n2. The model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -4.5 percentage points. This is due to Daniel Ricciardo's position in the grid (grid) and his qualifying position (quali_pos), which are both associated with a lower probability of finishing on the podium.\n3. The model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -1.3 percentage points. This is due to Daniel Ricciardo's points before the race (points_so_far) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n4. The model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.9 percentage points. This is due to Daniel Ricciardo's constructor (constructor) and his points for his constructor (points_so_far_constructor), which are both associated with a lower probability of finishing on the podium.\n5. The model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.4 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.2 percentage points. This is due to Daniel Ricciardo's points before the race (points_so_far) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.1 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.05 percentage points. This is due to Daniel Ricciardo's points before the race (points_so_far) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.02 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.01 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.005 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.002 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.001 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.0005 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.0002 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.0001 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00005 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00002 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00003 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00004 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00005 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00006 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00007 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00008 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00009 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00010 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00011 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00012 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00013 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00014 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00015 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.\n\n\n\nThe model associates a lower probability for Daniel Ricciardo to finish on the podium with a contribution of -0.00016 percentage points. This is due to Daniel Ricciardo's position in the championship (championship_position) and his wins before the race (wins_so_far), which are both associated with a lower probability of finishing on the podium.",
+     "error": null,
+     "fallback_used": false,
+     "cache_key": "aee12b8106ce248bfaed24fb1978c923a2ff6801f9f69bf8cfc0a43eddf712b7",
+     "cached": true,
+     "retries": 1,
+     "retry_wait_ms": 0,
+     "latency_ms": 20903.3,
+     "input_tokens": 1402,
+     "output_tokens": 2695,
+     "reason": null,
+     "metrics": {
+      "named": [
+       "grid",
+       "quali_pos"
+      ],
+      "given6": [
+       "round",
+       "drv_prior_races",
+       "field_size",
+       "quali_pos",
+       "grid",
+       "drv_podium_rate_last5"
+      ],
+      "top6abs": [
+       "quali_pos",
+       "grid",
+       "drv_podium_rate_last5",
+       "con_pts_share_before",
+       "drv_pts_share_before",
+       "con_avg_finish_last5"
+      ],
+      "i_precision": 1.0,
+      "i_coverage": 0.3333333333333333,
+      "ii_precision": 1.0,
+      "ii_overlap": 0.3333333333333333,
+      "named_empty": false,
+      "helpers": {
+       "invented_numbers": [
+        "0.00002",
+        "0.00003",
+        "0.00004",
+        "0.00005",
+        "0.00006",
+        "0.00007",
+        "0.00008",
+        "0.00009",
+        "0.0001",
+        "0.00011",
+        "0.00012",
+        "0.00013",
+        "0.00014",
+        "0.00015",
+        "0.00016",
+        "0.0002",
+        "0.0005",
+        "0.001",
+        "0.002",
+        "0.005",
+        "0.01",
+        "0.02",
+        "0.05",
+        "0.1",
+        "0.9",
+        "3",
+        "4"
+       ],
+       "causal_words_prefilter": [
+        "due to"
+       ],
+       "leaning_verbs_prefilter": [],
+       "associates_wording": true,
+       "probability_stated": false,
+       "threshold_side_stated": false
+      }
+     },
+     "retries_note": "restored from the console output of the first (fresh) call: 1 retry (HTTP 429/503); retry_wait_ms was not printed. A cache hit carries no retry count."
+    }
+   }
+  }
+ ]
+}

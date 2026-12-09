@@ -1,0 +1,4 @@
+qid,intent,question,turn_kind,text_source,models_affected
+w12,head_to_head,Compare Senna and Prost as teammates at McLaren.,empty,pipeline,allam-2-7b;qwen3.8-27b;gpt-oss-20b;gpt-oss-120b
+w14,race_result,Give me the top ten of the 2016 Monaco Grand Prix.,answer,fallback_api_error,allam-2-7b
+w19,circuit_facts,Which driver has the most victories at Interlagos?,clarify,pipeline,gpt-oss-20b;allam-2-7b;qwen3.8-27b;gpt-oss-120b

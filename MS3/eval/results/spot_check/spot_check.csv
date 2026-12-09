@@ -1,0 +1,29 @@
+id,key_fact,gold_value,csv_value,matches,note
+q02,Hamilton 2018 points,408.0,408.0,yes,21 result rows summed
+q06,McLaren 2024 wins,6,6,yes,results with position = 1 for McLaren in 2024 races
+q11,winner 2021 Abu Dhabi GP,Max Verstappen,Max Verstappen,yes,
+q14,circuit 1994 San Marino GP,Autodromo Enzo e Dino Ferrari,Autodromo Enzo e Dino Ferrari,yes,
+q17,pole Monza 2022,Charles Leclerc,Charles Leclerc,yes,
+q19,qualifying P1 2024 Monaco GP,Charles Leclerc,Charles Leclerc,yes,
+q19,qualifying P2 2024 Monaco GP,Oscar Piastri,Oscar Piastri,yes,
+q19,qualifying P3 2024 Monaco GP,Carlos Sainz,Carlos Sainz,yes,
+q23,stops Oscar Piastri 2024 Japanese GP,3,3,yes,max(stop) per driver in pit_stops.csv
+q23,stops Lance Stroll 2024 Japanese GP,4,4,yes,max(stop) per driver in pit_stops.csv
+q23,stops Sergio Pérez 2024 Japanese GP,3,3,yes,max(stop) per driver in pit_stops.csv
+q23,stops George Russell 2024 Japanese GP,3,3,yes,max(stop) per driver in pit_stops.csv
+q23,stops Fernando Alonso 2024 Japanese GP,3,3,yes,max(stop) per driver in pit_stops.csv
+q23,stops Lando Norris 2024 Japanese GP,3,3,yes,max(stop) per driver in pit_stops.csv
+q23,stops Pierre Gasly 2024 Japanese GP,3,3,yes,max(stop) per driver in pit_stops.csv
+q23,stops Carlos Sainz 2024 Japanese GP,3,3,yes,max(stop) per driver in pit_stops.csv
+q23,stops Max Verstappen 2024 Japanese GP,3,3,yes,max(stop) per driver in pit_stops.csv
+q23,stops Charles Leclerc 2024 Japanese GP,2,2,yes,max(stop) per driver in pit_stops.csv
+q23,note on the template LIMIT,10 drivers in the gold rows,18 drivers with stops in the CSV,n/a,"the question asks for every driver; the template returns only 10, so only those 10 can be checked"
+q25,third in the 2019 drivers' standings,Max Verstappen,Max Verstappen,yes,sum of results.points over the 2019 races; top 5 listed
+q02,run2 gold_rows.json equals run1 gold_rows.json,,,yes,
+q06,run2 gold_rows.json equals run1 gold_rows.json,,,yes,
+q11,run2 gold_rows.json equals run1 gold_rows.json,,,yes,
+q14,run2 gold_rows.json equals run1 gold_rows.json,,,yes,
+q17,run2 gold_rows.json equals run1 gold_rows.json,,,yes,
+q19,run2 gold_rows.json equals run1 gold_rows.json,,,yes,
+q23,run2 gold_rows.json equals run1 gold_rows.json,,,yes,
+q25,run2 gold_rows.json equals run1 gold_rows.json,,,yes,

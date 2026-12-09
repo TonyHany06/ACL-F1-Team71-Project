@@ -1,0 +1,21 @@
+case,class,driver,race,model,named,n_named,named_empty,i_precision,i_coverage,ii_precision,ii_overlap,invented_numbers,probability_stated,threshold_side_stated,associates_wording,causal_words_prefilter
+1,podium,Carlos Sainz,2024 Japanese Grand Prix,gpt-oss-20b,grid quali_pos grid_minus_quali drv_avg_finish_last5 drv_pos_before drv_pts_share_before,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+2,podium,Charles Leclerc,2022 British Grand Prix,gpt-oss-20b,grid quali_pos grid_minus_quali drv_pos_before drv_pts_share_before,5,False,1.0,0.833,0.6,0.5,,True,True,True,
+3,podium,Lando Norris,2024 Monaco Grand Prix,gpt-oss-20b,grid quali_pos drv_avg_finish_last5 drv_podium_rate_last5 con_mech_dnf_rate_last10 drv_pos_before,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+4,non-podium,Alexander Albon,2024 Mexico City Grand Prix,gpt-oss-20b,grid field_size quali_pos drv_podium_rate_last5 drv_pos_before home_race,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+5,non-podium,Daniel Ricciardo,2024 Saudi Arabian Grand Prix,gpt-oss-20b,grid field_size quali_pos drv_podium_rate_last5 drv_prior_races round,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+1,podium,Carlos Sainz,2024 Japanese Grand Prix,gpt-oss-120b,grid quali_pos grid_minus_quali drv_avg_finish_last5 drv_pos_before drv_pts_share_before,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+2,podium,Charles Leclerc,2022 British Grand Prix,gpt-oss-120b,grid quali_pos grid_minus_quali drv_pos_before drv_pts_share_before,5,False,1.0,0.833,0.6,0.5,,True,True,True,
+3,podium,Lando Norris,2024 Monaco Grand Prix,gpt-oss-120b,grid quali_pos drv_avg_finish_last5 drv_podium_rate_last5 con_mech_dnf_rate_last10 drv_pos_before,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+4,non-podium,Alexander Albon,2024 Mexico City Grand Prix,gpt-oss-120b,grid field_size quali_pos drv_podium_rate_last5 drv_pos_before home_race,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+5,non-podium,Daniel Ricciardo,2024 Saudi Arabian Grand Prix,gpt-oss-120b,grid field_size quali_pos drv_podium_rate_last5 drv_prior_races round,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+1,podium,Carlos Sainz,2024 Japanese Grand Prix,qwen3.8-27b,grid quali_pos grid_minus_quali drv_avg_finish_last5 drv_pos_before drv_pts_share_before,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+2,podium,Charles Leclerc,2022 British Grand Prix,qwen3.8-27b,grid quali_pos grid_minus_quali drv_pos_before drv_pts_share_before,5,False,1.0,0.833,0.6,0.5,,True,True,True,
+3,podium,Lando Norris,2024 Monaco Grand Prix,qwen3.8-27b,grid quali_pos drv_avg_finish_last5 drv_podium_rate_last5 con_mech_dnf_rate_last10 drv_pos_before,6,False,1.0,1.0,0.5,0.5,,True,True,True,resulting in
+4,non-podium,Alexander Albon,2024 Mexico City Grand Prix,qwen3.8-27b,grid field_size quali_pos drv_podium_rate_last5 drv_pos_before home_race,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+5,non-podium,Daniel Ricciardo,2024 Saudi Arabian Grand Prix,qwen3.8-27b,grid field_size quali_pos drv_podium_rate_last5 drv_prior_races round,6,False,1.0,1.0,0.5,0.5,,True,True,True,
+1,podium,Carlos Sainz,2024 Japanese Grand Prix,allam-2-7b,grid quali_pos drv_avg_finish_last5 drv_podium_rate_last5,4,False,0.75,0.5,0.75,0.5,3,True,False,True,
+2,podium,Charles Leclerc,2022 British Grand Prix,allam-2-7b,,0,True,0.0,0.0,0.0,0.0,0.3,True,False,True,
+3,podium,Lando Norris,2024 Monaco Grand Prix,allam-2-7b,grid drv_avg_finish_last5 drv_podium_rate_last5,3,False,1.0,0.5,0.667,0.333,100 30 40,True,False,True,due to
+4,non-podium,Alexander Albon,2024 Mexico City Grand Prix,allam-2-7b,grid,1,False,1.0,0.167,1.0,0.167,0.2 0.8 80,False,False,True,
+5,non-podium,Daniel Ricciardo,2024 Saudi Arabian Grand Prix,allam-2-7b,grid quali_pos,2,False,1.0,0.333,1.0,0.333,0.00002 0.00003 0.00004 0.00005 0.00006 0.00007 0.00008 0.00009 0.0001 0.00011 0.00012 0.00013 0.00014 0.00015 0.00016 0.0002 0.0005 0.001 0.002 0.005 0.01 0.02 0.05 0.1 0.9 3 4,False,False,True,due to

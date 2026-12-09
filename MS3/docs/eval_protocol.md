@@ -354,3 +354,13 @@ a flagged answer that is byte-identical (same model, prompt, id and answer text)
 are reviewed by hand. This needs a scorer change in `eval/qa_eval.py`, made in its own commit before the run2 `--llm` run. (6) The
 dev-only fix loop is limited to 90 minutes; types not fixed by then are reported as not fixed. Run1 files, the test set, the gold
 spec and sections 0-8 are not edited.
+
+**A5, 9 Dec 2026, before any rating and before the qualitative sheet is generated.** Sections 4a and 6 name three rated models
+(`gpt-oss-120b`, `qwen3.8-27b`, `allam-2-7b`) and say `gpt-oss-20b` is "not rated by hand". Spec section 6 asks for the answers of
+every compared model, and four models were compared, so the rated set is ALL FOUR: `gpt-oss-20b`, `gpt-oss-120b`, `qwen3.8-27b`,
+`allam-2-7b`. Consequences: the explanation evaluation of 4a/4b covers 4 models x 5 cases = 20 texts (fidelity for all four); the
+qualitative sheet has 40 items per model (36 questions + 4 explanation texts) = 160 items per rater, 2 raters. Everything else in
+sections 4 and 6 is unchanged. Record: the two `allam-2-7b` explanation texts of cases 4 and 5 had 1 retry (HTTP 429/503) on their
+first, fresh call; the first 15 texts (three models) were generated first and the 5 `gpt-oss-20b` texts right after the decision, both before this amendment
+was written and before any rating, with no case or
+prompt change in between.
