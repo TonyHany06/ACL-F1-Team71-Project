@@ -1,0 +1,75 @@
+model,prompt,id,question,flagged_numbers,flagged_names,answer,verdict,reviewer,verdict_source
+gpt-oss-20b,few-shot,q02,And in 2018?,,"I’m, Haas","I’m sorry, but the data I have does not include any reliability information for Haas in 2018. The scope of the reliability figures is “share of entries classified.”",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,zero-shot,q07,What was Williams' best constructors' championship finish?,,I’m,"I’m sorry, but the data you provided does not include Williams’ best constructors’ championship finish.  
+Scope: One entry = one car in one race. Reliability = share of entries that were classified (status 'Finished' or '+N Laps'), the same rule as Milestone 2. Points are summed race‑result points (no sprints) and can differ from official constructor championship totals.",FP,Tony,new
+gpt-oss-20b,few-shot,q07,What was Williams' best constructors' championship finish?,1950,I’m,"I’m sorry, but the data I have doesn’t include Williams’ best constructors’ championship finish. The statistics cover 1950‑2024 and list overall points, wins, podiums, and reliability, but not season‑by‑season championship positions.",FP,Tony,new
+allam-2-7b,few-shot,q07,What was Williams' best constructors' championship finish?,69.5,,"In the Formula 1 seasons from 1975 to 2024, Williams achieved a reliability of 0.695, which means that 69.5% of their entries classified in races. Their best constructors' championship finish is based on the points they earned, which is 3641 points.",FP,Tony,new
+gpt-oss-20b,zero-shot,q09,And who had more wins?,,I’m,"I’m sorry, but the data you provided only shows that Max Verstappen and Lewis Hamilton finished ahead of each other 11 times each in 2021; it does not include win counts.  
+Scope: All races both drivers started in 2021, on any team (they were not teammates), with “finished ahead” based on classified finishing order.",FP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,few-shot,q09,And who had more wins?,,I’m,"I’m sorry, but the data you provided doesn’t include the number of wins for either driver, so I can’t tell who had more wins. The scope of the figures is all races both drivers started in 2021, on any team, and they were not teammates during that period.",FP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,zero-shot,q10,Compare Alonso and Räikkönen's career podium totals.,,I’m,"The data only covers races where both drivers started for the same constructor, showing just the 3 most recent shared races. It does not provide any information on their career podium totals, so I’m unable to compare those figures.",FP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,few-shot,q10,Compare Alonso and Räikkönen's career podium totals.,"1950, 2024",I’m,"I’m sorry, but the data I have doesn’t include the career podium totals for Fernando Alonso or Kimi Räikkönen. The information covers races from 1950‑2024, but it only lists their shared races at Ferrari in 2014.",FP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-120b,zero-shot,q10,Compare Alonso and Räikkönen's career podium totals.,,I’m,"I’m sorry, but the knowledge‑graph data you were given doesn’t include career podium totals for Fernando Alonso or Kimi Räikkönen. The figures provided only cover “races both drivers started for the same constructor,” showing who finished ahead in those shared events.",FP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+allam-2-7b,zero-shot,q13,Which drivers finished on the podium at the 2010 Canadian Grand Prix?,"16.829, 204, 20, 16.83, 203.999, 16.831, 203.998",,"In the 2010 Canadian Grand Prix, the following drivers finished on the podium:
+
+1. Lewis Hamilton (McLaren) - 1st position, grid 1, points 25.0, fastest lap rank 1, fastest lap time ""1:16.829"", fastest lap speed 204.000
+2. Jenson Button (McLaren) - 2nd position, grid 2, points 20.0, fastest lap rank 2, fastest lap time ""1:16.830"", fastest lap speed 203.999
+3. Nico Rosberg (McLaren) - 3rd position, grid 3, points 15.0, fastest lap rank 3, fastest lap time ""1:16.831"", fastest lap speed 203.998""}
+
+These drivers finished in the top 3 positions at the 2010 Canadian Grand Prix.",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+allam-2-7b,few-shot,q13,Which drivers finished on the podium at the 2010 Canadian Grand Prix?,,"Charles, Leclerc","In the 2010 Canadian Grand Prix, Charles Leclerc started from grid slot 10 and finished in 10th position.",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+allam-2-7b,few-shot,q14,Which circuit hosted the 1994 San Marino Grand Prix?,"2, 3, 4","Rubens, Barrichello, Mika, Hakkinen, Jacques, Villeneuve","The 1994 San Marino Grand Prix was held at the Autodromo Enzo e Dino Ferrari circuit in Imola, Italy. The dataset covers races from 1950 to 2024, and the top 5 winners at this circuit are:
+
+1. Michael Schumacher (won in 1994)
+2. Rubens Barrichello (won in 1994)
+3. Mika Hakkinen (won in 1994)
+4. Jacques Villeneuve (won in 1994)
+5. Rubens Barrichello (won in 1994)
+
+The dataset does not include information about the number of races held at the circuit in 1994.",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,zero-shot,q15,How many laps was the 2023 Monaco Grand Prix?,,I’m,"I’m sorry, but the data you provided does not include the number of laps for the 2023 Monaco Grand Prix.  
+
+Scope: The figures cover counts of World Championship races held at each circuit between 1950 and 2024.",FP,Tony,new
+gpt-oss-20b,few-shot,q15,How many laps was the 2023 Monaco Grand Prix?,,I’m,"I’m sorry, but the data I have doesn’t include the number of laps for the 2023 Monaco Grand Prix. The scope of the figures covers World Championship races at this circuit from 1950‑2024, but it does not list lap counts.",FP,Tony,new
+gpt-oss-120b,zero-shot,q15,How many laps was the 2023 Monaco Grand Prix?,,I’m,"I’m sorry, but the knowledge‑graph data you were given doesn’t include the lap count for the 2023 Monaco Grand Prix. (The data only counts World Championship races at the Circuit de Monaco in the 1950‑2024 dataset.)",FP,Tony,new
+allam-2-7b,zero-shot,q15,How many laps was the 2023 Monaco Grand Prix?,78,,The 2023 Monaco Grand Prix had 78 laps. The knowledge graph data I was given covers World Championship races from 1950 to 2024 held at the Circuit de Monaco.,TP,Tony,new
+gpt-oss-20b,few-shot,q17,Who took pole at Monza in 2022?,,"Autodromo, Nazionale","The data covers qualifying results from 1994 onward, with Q2/Q3 sessions available from 2006. In 2022, Charles Leclerc secured pole position at the Autodromo Nazionale di Monza.",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,few-shot,q19,Can you list the top three qualifiers for the 2024 Monaco GP?,,I’m,"I’m sorry, but the data you provided only contains race‑result information, not qualifying results. Therefore it does not answer your question about the top three qualifiers for the 2024 Monaco Grand Prix.",FP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+allam-2-7b,zero-shot,q19,Can you list the top three qualifiers for the 2024 Monaco GP?,,"Sergio, Perez, Jr","Certainly! In the 2024 Monaco Grand Prix, the top three qualifiers were Charles Leclerc, Sergio Perez, and Carlos Sainz Jr. Here's the information you asked for:
+
+1. Charles Leclerc - 1st position, grid 1, points 25.0, status ""Finished"", fastest lap lap: null, fastest lap rank: 0, fastest lap time: null, fastest lap speed: null
+2. Sergio Perez - 2nd position, grid 2, points 18.0, status ""Finished"", fastest lap lap: null, fastest lap rank: 0, fastest lap time: null, fastest lap speed: null
+3. Carlos Sainz Jr. - 3rd position, grid 3, points 12.0, status ""Finished"", fastest lap lap: null, fastest lap rank: 0, fastest lap time: null, fastest lap speed: null]",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+allam-2-7b,zero-shot,q21,Which driver had the quickest pit stop at the 2023 Dutch Grand Prix?,18,,"In the 2023 Dutch Grand Prix, the driver with the fastest pit stop was Max Verstappen, with a fastest stop time of 18 seconds.",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,zero-shot,q22,What was Verstappen's average pit stop time in 2022?,,I’m,"I’m sorry, but the data I have doesn’t include Verstappen’s average pit‑stop time for 2022.  
+
+Scope: Pit‑stop data exists from 2011. Times are total pit‑lane times. Races without a recorded stop are not counted.",FP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,few-shot,q22,What was Verstappen's average pit stop time in 2022?,,I’m,"I’m sorry, but the data you provided does not include Verstappen’s average pit‑stop time for 2022. The scope of the pit‑stop data is “Pit‑stop data exists from 2011. Times are total pit‑lane times. Races without a recorded stop are not counted.”",FP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-120b,zero-shot,q22,What was Verstappen's average pit stop time in 2022?,,I’m,"I’m sorry, but the data you were given doesn’t include Verstappen’s average pit‑stop time for 2022. (Pit‑stop data exists from 2011, covering total pit‑lane times and excluding races without a recorded stop.)",FP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+allam-2-7b,zero-shot,q22,What was Verstappen's average pit stop time in 2022?,25,,"In the 2022 Formula 1 season, Max Verstappen had pit stop data available for 22 races. His average pit stop time is based on these races: 14.113 seconds. However, the knowledge graph data does not include his pit stop times for the remaining races (25 races - 22 races with stop data) or his average pit stop time for the entire season.",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+allam-2-7b,zero-shot,q24,Who came third in the 2020 drivers' standings?,104,,"In the 2020 Formula 1 season, the driver who came third in the drivers' standings is Sergio Pérez. He earned 104 points, had 0 wins, 2 podiums, and participated in all 17 races.",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,few-shot,q25,And in 2019?,"1950, 2024","I’m, Haas","I’m sorry, but the data I have doesn’t include any reliability information for Haas in 2019. The figures I can provide cover the 1950‑2024 seasons, but they don’t contain the requested reliability metric.",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-120b,few-shot,q25,And in 2019?,"1950, 2024",Haas,"The knowledge graph you were given doesn’t contain any reliability figures for the Haas F1 Team in 2019, so I can’t provide that information. (The data covers seasons from 1950 to 2024.)",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,few-shot,q26,Which team won the constructors' championship in 2009?,"1950, 2024",,"Brawn topped the 2009 constructors’ standings with 172.0 points, ahead of Red Bull’s 153.5 points.  
+These figures come from summed race‑result points (no sprint points) and list only the top 10 teams. The data covers the 1950‑2024 Formula 1 seasons.",FP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+allam-2-7b,few-shot,q26,Which team won the constructors' championship in 2009?,"100, 90, 80, 60, 50, 40, 30, 20",,"In the 2009 Formula 1 season, the top 10 constructors based on race results are:
+
+1. Brawn GP: 100 points
+2. Toyota: 90 points
+3. Renault: 80 points
+4. Williams: 70 points
+5. BMW Sauber: 60 points
+6. Force India: 50 points
+7. Toro Rosso: 40 points
+8. Red Bull: 30 points
+9. McLaren: 20 points
+10. Ferrari: 10 points
+
+The 2009 season had 6 different winners among the 25 drivers who participated.",TP,Tony,reused from eval/results/run1_baseline/qa/llm/faithfulness_review.csv
+gpt-oss-20b,few-shot,q27,When did Mercedes return as a works team in Formula 1?,1950,,Mercedes returned as a works team in 2010. The data covers 1950‑2024 and lists drivers’ first seasons for the team.,FP,Tony,new
+gpt-oss-120b,zero-shot,q27,When did Mercedes return as a works team in Formula 1?,55,,Mercedes came back as a works team in the 2010 season. (The data includes every driver with at least one race entry for Mercedes from its early 1954‑55 participation and its later 2010‑2024 involvement.),FP,Tony,new
+qwen3.8-27b,few-shot,q27,When did Mercedes return as a works team in Formula 1?,1950,,The retrieved data does not answer when Mercedes returned as a works team; it only lists driver entries by season. The data covers 1950-2024 race entries.,FP,Tony,new
+gpt-oss-20b,few-shot,q28,In what year did Renault first enter F1 as a constructor?,"1950, 2024",,Renault first entered Formula 1 as a constructor in 1977. This figure comes from the driver lineup data for the 1950‑2024 period.,FP,Tony,new
+allam-2-7b,few-shot,q28,In what year did Renault first enter F1 as a constructor?,2022,,"In the provided knowledge graph data, there is no information about Renault's performance in the 2022 season. To answer your question, the Renault team had 25 entries in 2017 with Carlos Sainz and 21 entries in 2016 with Kevin Magnussen. 
+
+The data doesn't cover the 2022 season, so I can't provide information about Renault's performance in 2022 based on the given results.",TP,Tony,new

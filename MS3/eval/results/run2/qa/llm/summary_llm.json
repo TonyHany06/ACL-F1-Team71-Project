@@ -1,0 +1,255 @@
+{
+ "commit": "99e7131f1def5218ff9744cc54887c357d4c0715",
+ "working_tree_dirty_at_start": false,
+ "started": "2026-12-09 16:30:25",
+ "models": [
+  "gpt-oss-20b",
+  "gpt-oss-120b",
+  "qwen3.8-27b",
+  "allam-2-7b"
+ ],
+ "prompts": [
+  "zero-shot",
+  "few-shot"
+ ],
+ "turns_with_rows": 24,
+ "scored_correctness_items": 17,
+ "planned_calls": 192,
+ "pipeline_differences_from_committed_no_llm_run": [],
+ "rules": "Retrieval runs once per item; every model and both prompts (zero-shot v1, few-shot v1) receive the same turn.results. Models called only for answer-type turns with rows (llm.answer.answer). Cache on (logs/llm_cache.json); cached hits are excluded from latency and token statistics and counted per cell. A failed or cut-off call is an error: 0 on answer correctness, excluded from faithfulness, scored on the model text only (never on the direct-reading fallback). Failures are classified as provider failures (HTTP 429/503 after the client's own two retries) or model failures (empty answer, truncated at the token limit, context too long / HTTP 400, other). After the main pass the script waits 60 s and retries ONLY the provider failures, once, with the same prompt; nothing else is re-run. Per cell the summary reports provider failures in the first pass, provider failures after the retry pass, and model failures. The prompt is never shortened (allam-2-7b few-shot over its context counts as a model failure). Faithfulness is only flagged by the detector here; the reported pass rate is computed by --finalize-faithfulness from the hand-filled faithfulness_review.csv.",
+ "flags_to_review": 34,
+ "answer_text_failures_listed": 18,
+ "cells": {
+  "gpt-oss-20b | zero-shot": {
+   "calls": 24,
+   "ok": 24,
+   "cached_hits": 20,
+   "provider_failures_first_pass": 0,
+   "provider_failures_after_retry_pass": 0,
+   "model_failures": {},
+   "correct": "17/17",
+   "mean_score": 1.0,
+   "latency_ms_fresh_all": {
+    "n": 4,
+    "mean": 1769.5,
+    "median": 1106.9,
+    "max": 4095.0
+   },
+   "latency_ms_fresh_without_retried": {
+    "n": 4,
+    "mean": 1769.5,
+    "median": 1106.9,
+    "max": 4095.0
+   },
+   "retried_calls": [],
+   "mean_input_tokens_fresh": 695.5,
+   "mean_output_tokens_fresh": 220.8,
+   "answers_for_faithfulness": 24,
+   "flagged_by_detector": 5,
+   "faithfulness": "pending review"
+  },
+  "gpt-oss-20b | few-shot": {
+   "calls": 24,
+   "ok": 24,
+   "cached_hits": 20,
+   "provider_failures_first_pass": 0,
+   "provider_failures_after_retry_pass": 0,
+   "model_failures": {},
+   "correct": "14/17",
+   "mean_score": 0.824,
+   "latency_ms_fresh_all": {
+    "n": 4,
+    "mean": 984.5,
+    "median": 1044.0,
+    "max": 1076.8
+   },
+   "latency_ms_fresh_without_retried": {
+    "n": 4,
+    "mean": 984.5,
+    "median": 1044.0,
+    "max": 1076.8
+   },
+   "retried_calls": [],
+   "mean_input_tokens_fresh": 1394.5,
+   "mean_output_tokens_fresh": 167.5,
+   "answers_for_faithfulness": 24,
+   "flagged_by_detector": 12,
+   "faithfulness": "pending review"
+  },
+  "gpt-oss-120b | zero-shot": {
+   "calls": 24,
+   "ok": 24,
+   "cached_hits": 20,
+   "provider_failures_first_pass": 0,
+   "provider_failures_after_retry_pass": 0,
+   "model_failures": {},
+   "correct": "16/17",
+   "mean_score": 0.941,
+   "latency_ms_fresh_all": {
+    "n": 4,
+    "mean": 1138.6,
+    "median": 1156.8,
+    "max": 1263.1
+   },
+   "latency_ms_fresh_without_retried": {
+    "n": 4,
+    "mean": 1138.6,
+    "median": 1156.8,
+    "max": 1263.1
+   },
+   "retried_calls": [],
+   "mean_input_tokens_fresh": 695.5,
+   "mean_output_tokens_fresh": 201.8,
+   "answers_for_faithfulness": 24,
+   "flagged_by_detector": 4,
+   "faithfulness": "pending review"
+  },
+  "gpt-oss-120b | few-shot": {
+   "calls": 24,
+   "ok": 24,
+   "cached_hits": 20,
+   "provider_failures_first_pass": 0,
+   "provider_failures_after_retry_pass": 0,
+   "model_failures": {},
+   "correct": "16/17",
+   "mean_score": 0.941,
+   "latency_ms_fresh_all": {
+    "n": 4,
+    "mean": 1208.0,
+    "median": 1235.2,
+    "max": 1309.7
+   },
+   "latency_ms_fresh_without_retried": {
+    "n": 4,
+    "mean": 1208.0,
+    "median": 1235.2,
+    "max": 1309.7
+   },
+   "retried_calls": [],
+   "mean_input_tokens_fresh": 1394.5,
+   "mean_output_tokens_fresh": 219.2,
+   "answers_for_faithfulness": 24,
+   "flagged_by_detector": 1,
+   "faithfulness": "pending review"
+  },
+  "qwen3.8-27b | zero-shot": {
+   "calls": 24,
+   "ok": 24,
+   "cached_hits": 20,
+   "provider_failures_first_pass": 0,
+   "provider_failures_after_retry_pass": 0,
+   "model_failures": {},
+   "correct": "16/17",
+   "mean_score": 0.941,
+   "latency_ms_fresh_all": {
+    "n": 4,
+    "mean": 955.5,
+    "median": 785.5,
+    "max": 1575.8
+   },
+   "latency_ms_fresh_without_retried": {
+    "n": 4,
+    "mean": 955.5,
+    "median": 785.5,
+    "max": 1575.8
+   },
+   "retried_calls": [],
+   "mean_input_tokens_fresh": 691.5,
+   "mean_output_tokens_fresh": 42.2,
+   "answers_for_faithfulness": 24,
+   "flagged_by_detector": 0,
+   "faithfulness": "pending review"
+  },
+  "qwen3.8-27b | few-shot": {
+   "calls": 24,
+   "ok": 24,
+   "cached_hits": 20,
+   "provider_failures_first_pass": 0,
+   "provider_failures_after_retry_pass": 0,
+   "model_failures": {},
+   "correct": "16/17",
+   "mean_score": 0.941,
+   "latency_ms_fresh_all": {
+    "n": 4,
+    "mean": 977.8,
+    "median": 833.6,
+    "max": 1485.9
+   },
+   "latency_ms_fresh_without_retried": {
+    "n": 4,
+    "mean": 977.8,
+    "median": 833.6,
+    "max": 1485.9
+   },
+   "retried_calls": [],
+   "mean_input_tokens_fresh": 1468.5,
+   "mean_output_tokens_fresh": 43.8,
+   "answers_for_faithfulness": 24,
+   "flagged_by_detector": 1,
+   "faithfulness": "pending review"
+  },
+  "allam-2-7b | zero-shot": {
+   "calls": 24,
+   "ok": 24,
+   "cached_hits": 20,
+   "provider_failures_first_pass": 0,
+   "provider_failures_after_retry_pass": 0,
+   "model_failures": {},
+   "correct": "11/17",
+   "mean_score": 0.796,
+   "latency_ms_fresh_all": {
+    "n": 4,
+    "mean": 609.5,
+    "median": 600.7,
+    "max": 678.3
+   },
+   "latency_ms_fresh_without_retried": {
+    "n": 4,
+    "mean": 609.5,
+    "median": 600.7,
+    "max": 678.3
+   },
+   "retried_calls": [],
+   "mean_input_tokens_fresh": 758.2,
+   "mean_output_tokens_fresh": 59.8,
+   "answers_for_faithfulness": 24,
+   "flagged_by_detector": 6,
+   "faithfulness": "pending review"
+  },
+  "allam-2-7b | few-shot": {
+   "calls": 24,
+   "ok": 24,
+   "cached_hits": 20,
+   "provider_failures_first_pass": 0,
+   "provider_failures_after_retry_pass": 0,
+   "model_failures": {},
+   "correct": "8/17",
+   "mean_score": 0.523,
+   "latency_ms_fresh_all": {
+    "n": 4,
+    "mean": 4997.8,
+    "median": 618.6,
+    "max": 18154.8
+   },
+   "latency_ms_fresh_without_retried": {
+    "n": 3,
+    "mean": 612.1,
+    "median": 608.0,
+    "max": 629.3
+   },
+   "retried_calls": [
+    {
+     "id": "q28",
+     "retries": 1,
+     "retry_wait_ms": 17000,
+     "retry_pass": false
+    }
+   ],
+   "mean_input_tokens_fresh": 1601.2,
+   "mean_output_tokens_fresh": 69.5,
+   "answers_for_faithfulness": 24,
+   "flagged_by_detector": 5,
+   "faithfulness": "pending review"
+  }
+ }
+}

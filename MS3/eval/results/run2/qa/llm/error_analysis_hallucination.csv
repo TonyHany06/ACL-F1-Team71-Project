@@ -1,0 +1,15 @@
+model,prompt,id,stage,detail
+gpt-oss-20b,few-shot,q02,hallucination,"numbers ; names I’m, Haas"
+allam-2-7b,zero-shot,q13,hallucination,"numbers 16.829, 204, 20, 16.83, 203.999, 16.831, 203.998; names "
+allam-2-7b,few-shot,q13,hallucination,"numbers ; names Charles, Leclerc"
+allam-2-7b,few-shot,q14,hallucination,"numbers 2, 3, 4; names Rubens, Barrichello, Mika, Hakkinen, Jacques, Villeneuve"
+allam-2-7b,zero-shot,q15,hallucination,numbers 78; names 
+gpt-oss-20b,few-shot,q17,hallucination,"numbers ; names Autodromo, Nazionale"
+allam-2-7b,zero-shot,q19,hallucination,"numbers ; names Sergio, Perez, Jr"
+allam-2-7b,zero-shot,q21,hallucination,numbers 18; names 
+allam-2-7b,zero-shot,q22,hallucination,numbers 25; names 
+allam-2-7b,zero-shot,q24,hallucination,numbers 104; names 
+gpt-oss-20b,few-shot,q25,hallucination,"numbers 1950, 2024; names I’m, Haas"
+gpt-oss-120b,few-shot,q25,hallucination,"numbers 1950, 2024; names Haas"
+allam-2-7b,few-shot,q26,hallucination,"numbers 100, 90, 80, 60, 50, 40, 30, 20; names "
+allam-2-7b,few-shot,q28,hallucination,numbers 2022; names 

@@ -22,10 +22,19 @@ LLM layer (step 4)
 9. The LLM response cache is git-ignored: a fresh run by a grader makes new calls and may word answers differently.
 
 Chat interface (step 6a)
-10. The intent classifier abstains on "How many races did Hamilton win at Silverstone?" (rule: no match, embedding: below the
-    threshold), while "How many wins did Hamilton have at Silverstone?" and "How many races did Hamilton win in Singapore?" work.
-    The first example button therefore uses the working wording. This is a real NLU gap found while building the example
-    questions; it is not fixed (nlu/ is frozen) and is a candidate for the error analysis.
+10. FIXED in step 7d (type T2): "How many races did Hamilton win at Silverstone?" used to abstain (rule tie, embedding below the
+    threshold). It now goes to driver_performance by the rules, like the "wins" and "Singapore" wordings. Remaining NLU limitations
+    after step 7d (run2 intent 38/40 on the QA test set, 95%):
+    - T1, polite requests ("Can you list the top three qualifiers ...?") can be read as a prediction question: the modal-plus-"top
+      three" pattern ties with qualifying and the embedding then decides. Seen on a test item (q19), not reproduced on any dev row,
+      and not fixed.
+    - A question about a driver who is not in the data (q40, a fictional name) finds no entity, so the "one driver" rules cannot
+      apply and it is read as a season question.
+    - A name that is both a team and several drivers' surname (for example "Brabham") is reported as an ambiguous driver; the chat
+      asks which one, so "When did Brabham leave Formula 1?" is not answered directly (dev row v23).
+    - The step 7d rules were written while looking at the dev rows (qa_dev_set), so the dev result (56/57) is a fit to them. The
+      QA test set was inspected during error analysis, so its before/after is not an independent estimate either.
+    - The generic "<number> hours" / "24h" out-of-scope pattern also refuses any F1 question that contains such a phrase.
 11. AppTest checks that elements and texts exist; it cannot judge layout, colours, fonts or whether the subgraph drawing is readable.
     The Titillium Web font is loaded from Google Fonts and needs internet (falls back to a sans-serif font offline).
 12. "Understanding + other" time in the trace is derived (total minus query minus models), not measured separately.

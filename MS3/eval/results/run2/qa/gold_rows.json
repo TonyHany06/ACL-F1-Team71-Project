@@ -1,0 +1,2073 @@
+{
+ "q01": {
+  "template": "driver_stats",
+  "fallback": "",
+  "effective_template": "driver_stats",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "driver_id": 1,
+   "year_from": 2019,
+   "year_to": 2019
+  },
+  "key_facts": [
+   [
+    "points",
+    413.0
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "driver_stats"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "races": 21,
+    "points": 413.0,
+    "wins": 11,
+    "podiums": 17,
+    "starts_from_pole": 5,
+    "avg_finish_position": 2.38,
+    "best_finish": 1,
+    "first_season": 2019,
+    "last_season": 2019,
+    "circuit": "all circuits"
+   }
+  ]
+ },
+ "q02": {
+  "template": "driver_stats",
+  "fallback": "",
+  "effective_template": "driver_stats",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "driver_id": 1,
+   "year_from": 2018,
+   "year_to": 2018
+  },
+  "key_facts": [
+   [
+    "points",
+    408.0
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "driver_stats"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "races": 21,
+    "points": 408.0,
+    "wins": 11,
+    "podiums": 17,
+    "starts_from_pole": 11,
+    "avg_finish_position": 2.62,
+    "best_finish": 1,
+    "first_season": 2018,
+    "last_season": 2018,
+    "circuit": "all circuits"
+   }
+  ]
+ },
+ "q05": {
+  "template": "season_constructors",
+  "fallback": "",
+  "effective_template": "season_constructors",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "year_from": 2023
+  },
+  "key_facts": [
+   [
+    "constructor",
+    "Red Bull"
+   ],
+   [
+    "points",
+    790.0
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "season_constructors",
+    "season_summary"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "constructor": "Red Bull",
+    "points": 790.0,
+    "wins": 21,
+    "entries": 44
+   },
+   {
+    "constructor": "Mercedes",
+    "points": 374.0,
+    "wins": 0,
+    "entries": 44
+   },
+   {
+    "constructor": "Ferrari",
+    "points": 363.0,
+    "wins": 1,
+    "entries": 44
+   },
+   {
+    "constructor": "Aston Martin",
+    "points": 266.0,
+    "wins": 0,
+    "entries": 44
+   },
+   {
+    "constructor": "McLaren",
+    "points": 266.0,
+    "wins": 0,
+    "entries": 44
+   },
+   {
+    "constructor": "Alpine F1 Team",
+    "points": 110.0,
+    "wins": 0,
+    "entries": 44
+   },
+   {
+    "constructor": "Williams",
+    "points": 26.0,
+    "wins": 0,
+    "entries": 44
+   },
+   {
+    "constructor": "AlphaTauri",
+    "points": 22.0,
+    "wins": 0,
+    "entries": 44
+   },
+   {
+    "constructor": "Alfa Romeo",
+    "points": 16.0,
+    "wins": 0,
+    "entries": 44
+   },
+   {
+    "constructor": "Haas F1 Team",
+    "points": 9.0,
+    "wins": 0,
+    "entries": 44
+   }
+  ]
+ },
+ "q06": {
+  "template": "constructor_stats",
+  "fallback": "",
+  "effective_template": "constructor_stats",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "constructor_id": 1,
+   "year_from": 2024,
+   "year_to": 2024
+  },
+  "key_facts": [
+   [
+    "wins",
+    6
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "constructor_stats"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "constructor": "McLaren",
+    "races": 24,
+    "entries": 48,
+    "points": 609.0,
+    "wins": 6,
+    "podiums": 21,
+    "classified": 48,
+    "reliability": 1.0,
+    "first_season": 2024,
+    "last_season": 2024
+   }
+  ]
+ },
+ "q07": {
+  "template": "constructor_stats",
+  "fallback": "",
+  "effective_template": "constructor_stats",
+  "note": "",
+  "gold_gap": true,
+  "slots": {
+   "constructor_id": 3
+  },
+  "key_facts": null,
+  "a1": {
+   "plan_templates": [
+    "constructor_stats"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "constructor": "Williams",
+    "races": 843,
+    "entries": 1676,
+    "points": 3641.0,
+    "wins": 114,
+    "podiums": 313,
+    "classified": 1165,
+    "reliability": 0.695,
+    "first_season": 1975,
+    "last_season": 2024
+   }
+  ]
+ },
+ "q08": {
+  "template": "h2h_teammates",
+  "fallback": "h2h_any",
+  "effective_template": "h2h_any",
+  "note": "h2h_teammates returned no rows; fallback h2h_any used",
+  "gold_gap": false,
+  "slots": {
+   "driver_id": 830,
+   "driver2_id": 1,
+   "year_from": 2021,
+   "year_to": 2021
+  },
+  "key_facts": [
+   [
+    "driver_a",
+    "Max Verstappen"
+   ],
+   [
+    "driver_b",
+    "Lewis Hamilton"
+   ],
+   [
+    "driver_a_points",
+    388.5
+   ],
+   [
+    "driver_b_points",
+    385.5
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "h2h_teammates"
+   ],
+   "plan_fallback": "h2h_any",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "driver_a": "Max Verstappen",
+    "driver_b": "Lewis Hamilton",
+    "team": "different or any teams",
+    "shared_races": 22,
+    "driver_a_finished_ahead": 11,
+    "driver_b_finished_ahead": 11,
+    "driver_a_points": 388.5,
+    "driver_b_points": 385.5,
+    "first_season": 2021,
+    "last_season": 2021
+   }
+  ]
+ },
+ "q09": {
+  "template": "h2h_teammates",
+  "fallback": "h2h_any",
+  "effective_template": "h2h_any",
+  "note": "h2h_teammates returned no rows; fallback h2h_any used",
+  "gold_gap": true,
+  "slots": {
+   "driver_id": 830,
+   "driver2_id": 1,
+   "year_from": 2021,
+   "year_to": 2021
+  },
+  "key_facts": null,
+  "a1": {
+   "plan_templates": [
+    "h2h_teammates"
+   ],
+   "plan_fallback": "h2h_any",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "driver_a": "Max Verstappen",
+    "driver_b": "Lewis Hamilton",
+    "team": "different or any teams",
+    "shared_races": 22,
+    "driver_a_finished_ahead": 11,
+    "driver_b_finished_ahead": 11,
+    "driver_a_points": 388.5,
+    "driver_b_points": 385.5,
+    "first_season": 2021,
+    "last_season": 2021
+   }
+  ]
+ },
+ "q10": {
+  "template": "h2h_teammates",
+  "fallback": "h2h_any",
+  "effective_template": "h2h_teammates",
+  "note": "",
+  "gold_gap": true,
+  "slots": {
+   "driver_id": 4,
+   "driver2_id": 8
+  },
+  "key_facts": null,
+  "a1": {
+   "plan_templates": [
+    "h2h_teammates"
+   ],
+   "plan_fallback": "h2h_any",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "driver_a": "Fernando Alonso",
+    "driver_b": "Kimi Räikkönen",
+    "team": "Ferrari",
+    "shared_races": 19,
+    "driver_a_finished_ahead": 16,
+    "driver_b_finished_ahead": 3,
+    "driver_a_points": 161.0,
+    "driver_b_points": 55.0,
+    "first_season": 2014,
+    "last_season": 2014
+   }
+  ]
+ },
+ "q11": {
+  "template": "race_result",
+  "fallback": "",
+  "effective_template": "race_result",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "race_id": 1073
+  },
+  "key_facts": [
+   [
+    "driver",
+    "Max Verstappen"
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "race_result"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "season": 2021,
+    "race": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuit": "Yas Marina Circuit",
+    "finish_order": 1,
+    "position": "1",
+    "driver": "Max Verstappen",
+    "constructor": "Red Bull",
+    "grid": 1,
+    "points": 26.0,
+    "status": "Finished",
+    "fastest_lap_lap": 39,
+    "fastest_lap_rank": 1,
+    "fastest_lap_time": "1:26.103",
+    "fastest_lap_speed": 220.8
+   },
+   {
+    "season": 2021,
+    "race": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuit": "Yas Marina Circuit",
+    "finish_order": 2,
+    "position": "2",
+    "driver": "Lewis Hamilton",
+    "constructor": "Mercedes",
+    "grid": 2,
+    "points": 18.0,
+    "status": "Finished",
+    "fastest_lap_lap": 43,
+    "fastest_lap_rank": 3,
+    "fastest_lap_time": "1:26.615",
+    "fastest_lap_speed": 219.495
+   },
+   {
+    "season": 2021,
+    "race": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuit": "Yas Marina Circuit",
+    "finish_order": 3,
+    "position": "3",
+    "driver": "Carlos Sainz",
+    "constructor": "Ferrari",
+    "grid": 5,
+    "points": 15.0,
+    "status": "Finished",
+    "fastest_lap_lap": 51,
+    "fastest_lap_rank": 9,
+    "fastest_lap_time": "1:27.618",
+    "fastest_lap_speed": 216.982
+   },
+   {
+    "season": 2021,
+    "race": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuit": "Yas Marina Circuit",
+    "finish_order": 4,
+    "position": "4",
+    "driver": "Yuki Tsunoda",
+    "constructor": "AlphaTauri",
+    "grid": 8,
+    "points": 12.0,
+    "status": "Finished",
+    "fastest_lap_lap": 50,
+    "fastest_lap_rank": 7,
+    "fastest_lap_time": "1:27.496",
+    "fastest_lap_speed": 217.285
+   },
+   {
+    "season": 2021,
+    "race": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuit": "Yas Marina Circuit",
+    "finish_order": 5,
+    "position": "5",
+    "driver": "Pierre Gasly",
+    "constructor": "AlphaTauri",
+    "grid": 12,
+    "points": 10.0,
+    "status": "Finished",
+    "fastest_lap_lap": 49,
+    "fastest_lap_rank": 6,
+    "fastest_lap_time": "1:27.342",
+    "fastest_lap_speed": 217.668
+   },
+   {
+    "season": 2021,
+    "race": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuit": "Yas Marina Circuit",
+    "finish_order": 6,
+    "position": "6",
+    "driver": "Valtteri Bottas",
+    "constructor": "Mercedes",
+    "grid": 6,
+    "points": 8.0,
+    "status": "Finished",
+    "fastest_lap_lap": 51,
+    "fastest_lap_rank": 5,
+    "fastest_lap_time": "1:26.862",
+    "fastest_lap_speed": 218.871
+   },
+   {
+    "season": 2021,
+    "race": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuit": "Yas Marina Circuit",
+    "finish_order": 7,
+    "position": "7",
+    "driver": "Lando Norris",
+    "constructor": "McLaren",
+    "grid": 3,
+    "points": 6.0,
+    "status": "Finished",
+    "fastest_lap_lap": 58,
+    "fastest_lap_rank": 4,
+    "fastest_lap_time": "1:26.762",
+    "fastest_lap_speed": 219.123
+   },
+   {
+    "season": 2021,
+    "race": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuit": "Yas Marina Circuit",
+    "finish_order": 8,
+    "position": "8",
+    "driver": "Fernando Alonso",
+    "constructor": "Alpine F1 Team",
+    "grid": 11,
+    "points": 4.0,
+    "status": "Finished",
+    "fastest_lap_lap": 58,
+    "fastest_lap_rank": 8,
+    "fastest_lap_time": "1:27.607",
+    "fastest_lap_speed": 217.01
+   },
+   {
+    "season": 2021,
+    "race": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuit": "Yas Marina Circuit",
+    "finish_order": 9,
+    "position": "9",
+    "driver": "Esteban Ocon",
+    "constructor": "Alpine F1 Team",
+    "grid": 9,
+    "points": 2.0,
+    "status": "Finished",
+    "fastest_lap_lap": 58,
+    "fastest_lap_rank": 10,
+    "fastest_lap_time": "1:28.249",
+    "fastest_lap_speed": 215.431
+   },
+   {
+    "season": 2021,
+    "race": "Abu Dhabi Grand Prix",
+    "date": "2021-12-12",
+    "circuit": "Yas Marina Circuit",
+    "finish_order": 10,
+    "position": "10",
+    "driver": "Charles Leclerc",
+    "constructor": "Ferrari",
+    "grid": 7,
+    "points": 1.0,
+    "status": "Finished",
+    "fastest_lap_lap": 40,
+    "fastest_lap_rank": 12,
+    "fastest_lap_time": "1:28.433",
+    "fastest_lap_speed": 214.983
+   }
+  ]
+ },
+ "q13": {
+  "template": "race_result",
+  "fallback": "",
+  "effective_template": "race_result",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "race_id": 344
+  },
+  "key_facts": [
+   [
+    "driver",
+    "Lewis Hamilton"
+   ],
+   [
+    "driver",
+    "Jenson Button"
+   ],
+   [
+    "driver",
+    "Fernando Alonso"
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "race_result"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "season": 2010,
+    "race": "Canadian Grand Prix",
+    "date": "2010-06-13",
+    "circuit": "Circuit Gilles Villeneuve",
+    "finish_order": 1,
+    "position": "1",
+    "driver": "Lewis Hamilton",
+    "constructor": "McLaren",
+    "grid": 1,
+    "points": 25.0,
+    "status": "Finished",
+    "fastest_lap_lap": 62,
+    "fastest_lap_rank": 2,
+    "fastest_lap_time": "1:17.806",
+    "fastest_lap_speed": 201.778
+   },
+   {
+    "season": 2010,
+    "race": "Canadian Grand Prix",
+    "date": "2010-06-13",
+    "circuit": "Circuit Gilles Villeneuve",
+    "finish_order": 2,
+    "position": "2",
+    "driver": "Jenson Button",
+    "constructor": "McLaren",
+    "grid": 4,
+    "points": 18.0,
+    "status": "Finished",
+    "fastest_lap_lap": 66,
+    "fastest_lap_rank": 4,
+    "fastest_lap_time": "1:18.144",
+    "fastest_lap_speed": 200.906
+   },
+   {
+    "season": 2010,
+    "race": "Canadian Grand Prix",
+    "date": "2010-06-13",
+    "circuit": "Circuit Gilles Villeneuve",
+    "finish_order": 3,
+    "position": "3",
+    "driver": "Fernando Alonso",
+    "constructor": "Ferrari",
+    "grid": 3,
+    "points": 15.0,
+    "status": "Finished",
+    "fastest_lap_lap": 44,
+    "fastest_lap_rank": 6,
+    "fastest_lap_time": "1:18.207",
+    "fastest_lap_speed": 200.744
+   },
+   {
+    "season": 2010,
+    "race": "Canadian Grand Prix",
+    "date": "2010-06-13",
+    "circuit": "Circuit Gilles Villeneuve",
+    "finish_order": 4,
+    "position": "4",
+    "driver": "Sebastian Vettel",
+    "constructor": "Red Bull",
+    "grid": 2,
+    "points": 12.0,
+    "status": "Finished",
+    "fastest_lap_lap": 62,
+    "fastest_lap_rank": 8,
+    "fastest_lap_time": "1:18.417",
+    "fastest_lap_speed": 200.206
+   },
+   {
+    "season": 2010,
+    "race": "Canadian Grand Prix",
+    "date": "2010-06-13",
+    "circuit": "Circuit Gilles Villeneuve",
+    "finish_order": 5,
+    "position": "5",
+    "driver": "Mark Webber",
+    "constructor": "Red Bull",
+    "grid": 7,
+    "points": 10.0,
+    "status": "Finished",
+    "fastest_lap_lap": 62,
+    "fastest_lap_rank": 5,
+    "fastest_lap_time": "1:18.148",
+    "fastest_lap_speed": 200.895
+   },
+   {
+    "season": 2010,
+    "race": "Canadian Grand Prix",
+    "date": "2010-06-13",
+    "circuit": "Circuit Gilles Villeneuve",
+    "finish_order": 6,
+    "position": "6",
+    "driver": "Nico Rosberg",
+    "constructor": "Mercedes",
+    "grid": 10,
+    "points": 8.0,
+    "status": "Finished",
+    "fastest_lap_lap": 68,
+    "fastest_lap_rank": 3,
+    "fastest_lap_time": "1:17.832",
+    "fastest_lap_speed": 201.711
+   },
+   {
+    "season": 2010,
+    "race": "Canadian Grand Prix",
+    "date": "2010-06-13",
+    "circuit": "Circuit Gilles Villeneuve",
+    "finish_order": 7,
+    "position": "7",
+    "driver": "Robert Kubica",
+    "constructor": "Renault",
+    "grid": 8,
+    "points": 6.0,
+    "status": "Finished",
+    "fastest_lap_lap": 67,
+    "fastest_lap_rank": 1,
+    "fastest_lap_time": "1:16.972",
+    "fastest_lap_speed": 203.965
+   },
+   {
+    "season": 2010,
+    "race": "Canadian Grand Prix",
+    "date": "2010-06-13",
+    "circuit": "Circuit Gilles Villeneuve",
+    "finish_order": 8,
+    "position": "8",
+    "driver": "Sébastien Buemi",
+    "constructor": "Toro Rosso",
+    "grid": 15,
+    "points": 4.0,
+    "status": "+1 Lap",
+    "fastest_lap_lap": 39,
+    "fastest_lap_rank": 15,
+    "fastest_lap_time": "1:19.784",
+    "fastest_lap_speed": 196.776
+   },
+   {
+    "season": 2010,
+    "race": "Canadian Grand Prix",
+    "date": "2010-06-13",
+    "circuit": "Circuit Gilles Villeneuve",
+    "finish_order": 9,
+    "position": "9",
+    "driver": "Vitantonio Liuzzi",
+    "constructor": "Force India",
+    "grid": 5,
+    "points": 2.0,
+    "status": "+1 Lap",
+    "fastest_lap_lap": 66,
+    "fastest_lap_rank": 11,
+    "fastest_lap_time": "1:19.349",
+    "fastest_lap_speed": 197.855
+   },
+   {
+    "season": 2010,
+    "race": "Canadian Grand Prix",
+    "date": "2010-06-13",
+    "circuit": "Circuit Gilles Villeneuve",
+    "finish_order": 10,
+    "position": "10",
+    "driver": "Adrian Sutil",
+    "constructor": "Force India",
+    "grid": 9,
+    "points": 1.0,
+    "status": "+1 Lap",
+    "fastest_lap_lap": 68,
+    "fastest_lap_rank": 13,
+    "fastest_lap_time": "1:19.530",
+    "fastest_lap_speed": 197.404
+   }
+  ]
+ },
+ "q14": {
+  "template": "circuit_info",
+  "fallback": "",
+  "effective_template": "circuit_info",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "circuit_id": 21
+  },
+  "key_facts": [
+   [
+    "circuit",
+    "Autodromo Enzo e Dino Ferrari"
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "circuit_info",
+    "circuit_winners"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "circuit": "Autodromo Enzo e Dino Ferrari",
+    "location": "Imola",
+    "country": "Italy",
+    "races_held": 31,
+    "first_season": 1980,
+    "last_season": 2024,
+    "grand_prix_names": [
+     "San Marino Grand Prix",
+     "Italian Grand Prix",
+     "Emilia Romagna Grand Prix"
+    ]
+   }
+  ]
+ },
+ "q15": {
+  "template": "circuit_info",
+  "fallback": "",
+  "effective_template": "circuit_info",
+  "note": "",
+  "gold_gap": true,
+  "slots": {
+   "circuit_id": 6
+  },
+  "key_facts": null,
+  "a1": {
+   "plan_templates": [
+    "circuit_info",
+    "circuit_winners"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "circuit": "Circuit de Monaco",
+    "location": "Monte-Carlo",
+    "country": "Monaco",
+    "races_held": 70,
+    "first_season": 1950,
+    "last_season": 2024,
+    "grand_prix_names": [
+     "Monaco Grand Prix"
+    ]
+   }
+  ]
+ },
+ "q16": {
+  "template": "circuit_info",
+  "fallback": "",
+  "effective_template": "circuit_info",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "circuit_id": 9
+  },
+  "key_facts": [
+   [
+    "circuit",
+    "Silverstone Circuit"
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "circuit_info",
+    "circuit_winners"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "circuit": "Silverstone Circuit",
+    "location": "Silverstone",
+    "country": "UK",
+    "races_held": 59,
+    "first_season": 1950,
+    "last_season": 2024,
+    "grand_prix_names": [
+     "British Grand Prix",
+     "70th Anniversary Grand Prix"
+    ]
+   }
+  ]
+ },
+ "q17": {
+  "template": "quali_race",
+  "fallback": "",
+  "effective_template": "quali_race",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "race_id": 1089
+  },
+  "key_facts": [
+   [
+    "driver",
+    "Charles Leclerc"
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "quali_race",
+    "grid_gains"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "season": 2022,
+    "race": "Italian Grand Prix",
+    "qualifying_position": 1,
+    "driver": "Charles Leclerc",
+    "constructor": "Ferrari",
+    "q1": "1:21.280",
+    "q2": "1:21.208",
+    "q3": "1:20.161"
+   },
+   {
+    "season": 2022,
+    "race": "Italian Grand Prix",
+    "qualifying_position": 2,
+    "driver": "Max Verstappen",
+    "constructor": "Red Bull",
+    "q1": "1:20.922",
+    "q2": "1:21.265",
+    "q3": "1:20.306"
+   },
+   {
+    "season": 2022,
+    "race": "Italian Grand Prix",
+    "qualifying_position": 3,
+    "driver": "Carlos Sainz",
+    "constructor": "Ferrari",
+    "q1": "1:21.348",
+    "q2": "1:20.878",
+    "q3": "1:20.429"
+   },
+   {
+    "season": 2022,
+    "race": "Italian Grand Prix",
+    "qualifying_position": 4,
+    "driver": "Sergio Pérez",
+    "constructor": "Red Bull",
+    "q1": "1:21.495",
+    "q2": "1:21.358",
+    "q3": "1:21.206"
+   },
+   {
+    "season": 2022,
+    "race": "Italian Grand Prix",
+    "qualifying_position": 5,
+    "driver": "Lewis Hamilton",
+    "constructor": "Mercedes",
+    "q1": "1:22.048",
+    "q2": "1:21.708",
+    "q3": "1:21.524"
+   },
+   {
+    "season": 2022,
+    "race": "Italian Grand Prix",
+    "qualifying_position": 6,
+    "driver": "George Russell",
+    "constructor": "Mercedes",
+    "q1": "1:21.785",
+    "q2": "1:21.747",
+    "q3": "1:21.542"
+   },
+   {
+    "season": 2022,
+    "race": "Italian Grand Prix",
+    "qualifying_position": 7,
+    "driver": "Lando Norris",
+    "constructor": "McLaren",
+    "q1": "1:22.130",
+    "q2": "1:21.831",
+    "q3": "1:21.584"
+   },
+   {
+    "season": 2022,
+    "race": "Italian Grand Prix",
+    "qualifying_position": 8,
+    "driver": "Daniel Ricciardo",
+    "constructor": "McLaren",
+    "q1": "1:22.139",
+    "q2": "1:21.855",
+    "q3": "1:21.925"
+   },
+   {
+    "season": 2022,
+    "race": "Italian Grand Prix",
+    "qualifying_position": 9,
+    "driver": "Pierre Gasly",
+    "constructor": "AlphaTauri",
+    "q1": "1:22.010",
+    "q2": "1:22.062",
+    "q3": "1:22.648"
+   },
+   {
+    "season": 2022,
+    "race": "Italian Grand Prix",
+    "qualifying_position": 10,
+    "driver": "Fernando Alonso",
+    "constructor": "Alpine F1 Team",
+    "q1": "1:22.089",
+    "q2": "1:21.861",
+    "q3": null
+   }
+  ]
+ },
+ "q18": {
+  "template": "quali_race",
+  "fallback": "",
+  "effective_template": "quali_race",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "driver_id": 846,
+   "race_id": 1113
+  },
+  "key_facts": [
+   [
+    "qualifying_position",
+    4
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "quali_race",
+    "grid_gains"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "season": 2023,
+    "race": "Singapore Grand Prix",
+    "qualifying_position": 4,
+    "driver": "Lando Norris",
+    "constructor": "McLaren",
+    "q1": "1:32.483",
+    "q2": "1:31.951",
+    "q3": "1:31.270"
+   }
+  ]
+ },
+ "q19": {
+  "template": "quali_race",
+  "fallback": "",
+  "effective_template": "quali_race",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "race_id": 1128
+  },
+  "key_facts": [
+   [
+    "driver",
+    "Charles Leclerc"
+   ],
+   [
+    "driver",
+    "Oscar Piastri"
+   ],
+   [
+    "driver",
+    "Carlos Sainz"
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "quali_race",
+    "grid_gains"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "season": 2024,
+    "race": "Monaco Grand Prix",
+    "qualifying_position": 1,
+    "driver": "Charles Leclerc",
+    "constructor": "Ferrari",
+    "q1": "1:11.584",
+    "q2": "1:10.825",
+    "q3": "1:10.270"
+   },
+   {
+    "season": 2024,
+    "race": "Monaco Grand Prix",
+    "qualifying_position": 2,
+    "driver": "Oscar Piastri",
+    "constructor": "McLaren",
+    "q1": "1:11.500",
+    "q2": "1:10.756",
+    "q3": "1:10.424"
+   },
+   {
+    "season": 2024,
+    "race": "Monaco Grand Prix",
+    "qualifying_position": 3,
+    "driver": "Carlos Sainz",
+    "constructor": "Ferrari",
+    "q1": "1:11.543",
+    "q2": "1:11.075",
+    "q3": "1:10.518"
+   },
+   {
+    "season": 2024,
+    "race": "Monaco Grand Prix",
+    "qualifying_position": 4,
+    "driver": "Lando Norris",
+    "constructor": "McLaren",
+    "q1": "1:11.760",
+    "q2": "1:10.732",
+    "q3": "1:10.542"
+   },
+   {
+    "season": 2024,
+    "race": "Monaco Grand Prix",
+    "qualifying_position": 5,
+    "driver": "George Russell",
+    "constructor": "Mercedes",
+    "q1": "1:11.492",
+    "q2": "1:10.929",
+    "q3": "1:10.543"
+   },
+   {
+    "season": 2024,
+    "race": "Monaco Grand Prix",
+    "qualifying_position": 6,
+    "driver": "Max Verstappen",
+    "constructor": "Red Bull",
+    "q1": "1:11.711",
+    "q2": "1:10.745",
+    "q3": "1:10.567"
+   },
+   {
+    "season": 2024,
+    "race": "Monaco Grand Prix",
+    "qualifying_position": 7,
+    "driver": "Lewis Hamilton",
+    "constructor": "Mercedes",
+    "q1": "1:11.528",
+    "q2": "1:11.056",
+    "q3": "1:10.621"
+   },
+   {
+    "season": 2024,
+    "race": "Monaco Grand Prix",
+    "qualifying_position": 8,
+    "driver": "Yuki Tsunoda",
+    "constructor": "RB F1 Team",
+    "q1": "1:11.852",
+    "q2": "1:11.106",
+    "q3": "1:10.858"
+   },
+   {
+    "season": 2024,
+    "race": "Monaco Grand Prix",
+    "qualifying_position": 9,
+    "driver": "Alexander Albon",
+    "constructor": "Williams",
+    "q1": "1:11.623",
+    "q2": "1:11.216",
+    "q3": "1:10.948"
+   },
+   {
+    "season": 2024,
+    "race": "Monaco Grand Prix",
+    "qualifying_position": 10,
+    "driver": "Pierre Gasly",
+    "constructor": "Alpine F1 Team",
+    "q1": "1:11.714",
+    "q2": "1:10.896",
+    "q3": "1:11.311"
+   }
+  ]
+ },
+ "q21": {
+  "template": "pit_race",
+  "fallback": "",
+  "effective_template": "pit_race",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "race_id": 1111
+  },
+  "key_facts": [
+   [
+    "driver",
+    "Max Verstappen"
+   ],
+   [
+    "fastest_stop_seconds",
+    18.706
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "pit_race"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "season": 2023,
+    "race": "Dutch Grand Prix",
+    "driver": "Max Verstappen",
+    "stops": 6,
+    "fastest_stop_seconds": 18.706,
+    "average_stop_seconds": 430.265
+   },
+   {
+    "season": 2023,
+    "race": "Dutch Grand Prix",
+    "driver": "Sergio Pérez",
+    "stops": 6,
+    "fastest_stop_seconds": 18.789,
+    "average_stop_seconds": 430.953
+   },
+   {
+    "season": 2023,
+    "race": "Dutch Grand Prix",
+    "driver": "Lando Norris",
+    "stops": 6,
+    "fastest_stop_seconds": 18.878,
+    "average_stop_seconds": 427.8
+   },
+   {
+    "season": 2023,
+    "race": "Dutch Grand Prix",
+    "driver": "Yuki Tsunoda",
+    "stops": 5,
+    "fastest_stop_seconds": 18.904,
+    "average_stop_seconds": 504.325
+   },
+   {
+    "season": 2023,
+    "race": "Dutch Grand Prix",
+    "driver": "Oscar Piastri",
+    "stops": 5,
+    "fastest_stop_seconds": 18.979,
+    "average_stop_seconds": 506.716
+   },
+   {
+    "season": 2023,
+    "race": "Dutch Grand Prix",
+    "driver": "Esteban Ocon",
+    "stops": 6,
+    "fastest_stop_seconds": 19.024,
+    "average_stop_seconds": 425.448
+   },
+   {
+    "season": 2023,
+    "race": "Dutch Grand Prix",
+    "driver": "Liam Lawson",
+    "stops": 7,
+    "fastest_stop_seconds": 19.192,
+    "average_stop_seconds": 365.603
+   },
+   {
+    "season": 2023,
+    "race": "Dutch Grand Prix",
+    "driver": "Lewis Hamilton",
+    "stops": 5,
+    "fastest_stop_seconds": 19.327,
+    "average_stop_seconds": 502.29
+   },
+   {
+    "season": 2023,
+    "race": "Dutch Grand Prix",
+    "driver": "Carlos Sainz",
+    "stops": 5,
+    "fastest_stop_seconds": 19.398,
+    "average_stop_seconds": 504.573
+   },
+   {
+    "season": 2023,
+    "race": "Dutch Grand Prix",
+    "driver": "Pierre Gasly",
+    "stops": 5,
+    "fastest_stop_seconds": 19.518,
+    "average_stop_seconds": 507.395
+   }
+  ]
+ },
+ "q22": {
+  "template": "pit_driver",
+  "fallback": "",
+  "effective_template": "pit_driver",
+  "note": "",
+  "gold_gap": true,
+  "slots": {
+   "driver_id": 830,
+   "year_from": 2022,
+   "year_to": 2022
+  },
+  "key_facts": null,
+  "a1": {
+   "plan_templates": [
+    "pit_driver"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "driver": "Max Verstappen",
+    "races_with_stops": 22,
+    "total_stops": 47,
+    "average_stops_per_race": 2.14,
+    "fastest_stop_seconds": 14.113,
+    "first_season": 2022,
+    "last_season": 2022
+   }
+  ]
+ },
+ "q23": {
+  "template": "pit_race",
+  "fallback": "",
+  "effective_template": "pit_race",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "race_id": 1124
+  },
+  "key_facts": [
+   [
+    "driver",
+    "Oscar Piastri"
+   ],
+   [
+    "stops",
+    3
+   ],
+   [
+    "driver",
+    "Lance Stroll"
+   ],
+   [
+    "stops",
+    4
+   ],
+   [
+    "driver",
+    "Sergio Pérez"
+   ],
+   [
+    "stops",
+    3
+   ],
+   [
+    "driver",
+    "George Russell"
+   ],
+   [
+    "stops",
+    3
+   ],
+   [
+    "driver",
+    "Fernando Alonso"
+   ],
+   [
+    "stops",
+    3
+   ],
+   [
+    "driver",
+    "Lando Norris"
+   ],
+   [
+    "stops",
+    3
+   ],
+   [
+    "driver",
+    "Pierre Gasly"
+   ],
+   [
+    "stops",
+    3
+   ],
+   [
+    "driver",
+    "Carlos Sainz"
+   ],
+   [
+    "stops",
+    3
+   ],
+   [
+    "driver",
+    "Max Verstappen"
+   ],
+   [
+    "stops",
+    3
+   ],
+   [
+    "driver",
+    "Charles Leclerc"
+   ],
+   [
+    "stops",
+    2
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "pit_race"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "season": 2024,
+    "race": "Japanese Grand Prix",
+    "driver": "Oscar Piastri",
+    "stops": 3,
+    "fastest_stop_seconds": 22.848,
+    "average_stop_seconds": 542.157
+   },
+   {
+    "season": 2024,
+    "race": "Japanese Grand Prix",
+    "driver": "Lance Stroll",
+    "stops": 4,
+    "fastest_stop_seconds": 22.911,
+    "average_stop_seconds": 413.855
+   },
+   {
+    "season": 2024,
+    "race": "Japanese Grand Prix",
+    "driver": "Sergio Pérez",
+    "stops": 3,
+    "fastest_stop_seconds": 22.956,
+    "average_stop_seconds": 541.202
+   },
+   {
+    "season": 2024,
+    "race": "Japanese Grand Prix",
+    "driver": "George Russell",
+    "stops": 3,
+    "fastest_stop_seconds": 22.991,
+    "average_stop_seconds": 542.602
+   },
+   {
+    "season": 2024,
+    "race": "Japanese Grand Prix",
+    "driver": "Fernando Alonso",
+    "stops": 3,
+    "fastest_stop_seconds": 22.998,
+    "average_stop_seconds": 542.36
+   },
+   {
+    "season": 2024,
+    "race": "Japanese Grand Prix",
+    "driver": "Lando Norris",
+    "stops": 3,
+    "fastest_stop_seconds": 23.049,
+    "average_stop_seconds": 542.132
+   },
+   {
+    "season": 2024,
+    "race": "Japanese Grand Prix",
+    "driver": "Pierre Gasly",
+    "stops": 3,
+    "fastest_stop_seconds": 23.102,
+    "average_stop_seconds": 544.58
+   },
+   {
+    "season": 2024,
+    "race": "Japanese Grand Prix",
+    "driver": "Carlos Sainz",
+    "stops": 3,
+    "fastest_stop_seconds": 23.136,
+    "average_stop_seconds": 542.275
+   },
+   {
+    "season": 2024,
+    "race": "Japanese Grand Prix",
+    "driver": "Max Verstappen",
+    "stops": 3,
+    "fastest_stop_seconds": 23.177,
+    "average_stop_seconds": 540.671
+   },
+   {
+    "season": 2024,
+    "race": "Japanese Grand Prix",
+    "driver": "Charles Leclerc",
+    "stops": 2,
+    "fastest_stop_seconds": 23.285,
+    "average_stop_seconds": 803.309
+   }
+  ]
+ },
+ "q24": {
+  "template": "season_drivers",
+  "fallback": "",
+  "effective_template": "season_drivers",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "year_from": 2020
+  },
+  "key_facts": [
+   [
+    "driver",
+    "Max Verstappen"
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "season_drivers",
+    "season_summary"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "points": 347.0,
+    "wins": 11,
+    "podiums": 14,
+    "races": 16
+   },
+   {
+    "driver": "Valtteri Bottas",
+    "points": 223.0,
+    "wins": 2,
+    "podiums": 11,
+    "races": 17
+   },
+   {
+    "driver": "Max Verstappen",
+    "points": 214.0,
+    "wins": 2,
+    "podiums": 11,
+    "races": 17
+   },
+   {
+    "driver": "Sergio Pérez",
+    "points": 125.0,
+    "wins": 1,
+    "podiums": 2,
+    "races": 15
+   },
+   {
+    "driver": "Daniel Ricciardo",
+    "points": 119.0,
+    "wins": 0,
+    "podiums": 2,
+    "races": 17
+   },
+   {
+    "driver": "Alexander Albon",
+    "points": 105.0,
+    "wins": 0,
+    "podiums": 2,
+    "races": 17
+   },
+   {
+    "driver": "Carlos Sainz",
+    "points": 105.0,
+    "wins": 0,
+    "podiums": 1,
+    "races": 17
+   },
+   {
+    "driver": "Charles Leclerc",
+    "points": 98.0,
+    "wins": 0,
+    "podiums": 2,
+    "races": 17
+   },
+   {
+    "driver": "Lando Norris",
+    "points": 97.0,
+    "wins": 0,
+    "podiums": 1,
+    "races": 17
+   },
+   {
+    "driver": "Pierre Gasly",
+    "points": 75.0,
+    "wins": 1,
+    "podiums": 1,
+    "races": 17
+   }
+  ]
+ },
+ "q25": {
+  "template": "season_drivers",
+  "fallback": "",
+  "effective_template": "season_drivers",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "year_from": 2019
+  },
+  "key_facts": [
+   [
+    "driver",
+    "Max Verstappen"
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "season_drivers",
+    "season_summary"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "driver": "Lewis Hamilton",
+    "points": 413.0,
+    "wins": 11,
+    "podiums": 17,
+    "races": 21
+   },
+   {
+    "driver": "Valtteri Bottas",
+    "points": 326.0,
+    "wins": 4,
+    "podiums": 15,
+    "races": 21
+   },
+   {
+    "driver": "Max Verstappen",
+    "points": 278.0,
+    "wins": 3,
+    "podiums": 9,
+    "races": 21
+   },
+   {
+    "driver": "Charles Leclerc",
+    "points": 264.0,
+    "wins": 2,
+    "podiums": 10,
+    "races": 21
+   },
+   {
+    "driver": "Sebastian Vettel",
+    "points": 240.0,
+    "wins": 1,
+    "podiums": 9,
+    "races": 21
+   },
+   {
+    "driver": "Carlos Sainz",
+    "points": 96.0,
+    "wins": 0,
+    "podiums": 1,
+    "races": 21
+   },
+   {
+    "driver": "Pierre Gasly",
+    "points": 95.0,
+    "wins": 0,
+    "podiums": 1,
+    "races": 21
+   },
+   {
+    "driver": "Alexander Albon",
+    "points": 92.0,
+    "wins": 0,
+    "podiums": 0,
+    "races": 21
+   },
+   {
+    "driver": "Daniel Ricciardo",
+    "points": 54.0,
+    "wins": 0,
+    "podiums": 0,
+    "races": 21
+   },
+   {
+    "driver": "Sergio Pérez",
+    "points": 52.0,
+    "wins": 0,
+    "podiums": 0,
+    "races": 21
+   }
+  ]
+ },
+ "q26": {
+  "template": "season_constructors",
+  "fallback": "",
+  "effective_template": "season_constructors",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "year_from": 2009
+  },
+  "key_facts": [
+   [
+    "constructor",
+    "Brawn"
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "season_constructors",
+    "season_summary"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "constructor": "Brawn",
+    "points": 172.0,
+    "wins": 8,
+    "entries": 34
+   },
+   {
+    "constructor": "Red Bull",
+    "points": 153.5,
+    "wins": 6,
+    "entries": 34
+   },
+   {
+    "constructor": "McLaren",
+    "points": 71.0,
+    "wins": 2,
+    "entries": 34
+   },
+   {
+    "constructor": "Ferrari",
+    "points": 70.0,
+    "wins": 1,
+    "entries": 34
+   },
+   {
+    "constructor": "Toyota",
+    "points": 59.5,
+    "wins": 0,
+    "entries": 34
+   },
+   {
+    "constructor": "BMW Sauber",
+    "points": 36.0,
+    "wins": 0,
+    "entries": 34
+   },
+   {
+    "constructor": "Williams",
+    "points": 34.5,
+    "wins": 0,
+    "entries": 34
+   },
+   {
+    "constructor": "Renault",
+    "points": 26.0,
+    "wins": 0,
+    "entries": 34
+   },
+   {
+    "constructor": "Force India",
+    "points": 13.0,
+    "wins": 0,
+    "entries": 34
+   },
+   {
+    "constructor": "Toro Rosso",
+    "points": 8.0,
+    "wins": 0,
+    "entries": 34
+   }
+  ]
+ },
+ "q27": {
+  "template": "team_lineup",
+  "fallback": "",
+  "effective_template": "team_lineup",
+  "note": "",
+  "gold_gap": true,
+  "slots": {
+   "constructor_id": 131
+  },
+  "key_facts": null,
+  "a1": {
+   "plan_templates": [
+    "team_lineup"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "constructor": "Mercedes",
+    "driver": "Lewis Hamilton",
+    "entries": 246,
+    "first_season": 2013,
+    "last_season": 2024
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "Nico Rosberg",
+    "entries": 136,
+    "first_season": 2010,
+    "last_season": 2016
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "Valtteri Bottas",
+    "entries": 101,
+    "first_season": 2017,
+    "last_season": 2021
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "George Russell",
+    "entries": 69,
+    "first_season": 2020,
+    "last_season": 2024
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "Michael Schumacher",
+    "entries": 58,
+    "first_season": 2010,
+    "last_season": 2012
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "Juan Fangio",
+    "entries": 12,
+    "first_season": 1954,
+    "last_season": 1955
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "Karl Kling",
+    "entries": 12,
+    "first_season": 1954,
+    "last_season": 1955
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "Hans Herrmann",
+    "entries": 7,
+    "first_season": 1954,
+    "last_season": 1955
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "Stirling Moss",
+    "entries": 7,
+    "first_season": 1955,
+    "last_season": 1955
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "Piero Taruffi",
+    "entries": 2,
+    "first_season": 1955,
+    "last_season": 1955
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "André Simon",
+    "entries": 1,
+    "first_season": 1955,
+    "last_season": 1955
+   },
+   {
+    "constructor": "Mercedes",
+    "driver": "Hermann Lang",
+    "entries": 1,
+    "first_season": 1954,
+    "last_season": 1954
+   }
+  ]
+ },
+ "q28": {
+  "template": "team_lineup",
+  "fallback": "",
+  "effective_template": "team_lineup",
+  "note": "",
+  "gold_gap": true,
+  "slots": {
+   "constructor_id": 4
+  },
+  "key_facts": null,
+  "a1": {
+   "plan_templates": [
+    "team_lineup"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "constructor": "Renault",
+    "driver": "Fernando Alonso",
+    "entries": 106,
+    "first_season": 2003,
+    "last_season": 2009
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Nico Hülkenberg",
+    "entries": 62,
+    "first_season": 2017,
+    "last_season": 2019
+   },
+   {
+    "constructor": "Renault",
+    "driver": "René Arnoux",
+    "entries": 60,
+    "first_season": 1979,
+    "last_season": 1982
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Giancarlo Fisichella",
+    "entries": 54,
+    "first_season": 2005,
+    "last_season": 2007
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Jarno Trulli",
+    "entries": 48,
+    "first_season": 2002,
+    "last_season": 2004
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Jean-Pierre Jabouille",
+    "entries": 47,
+    "first_season": 1977,
+    "last_season": 1980
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Alain Prost",
+    "entries": 46,
+    "first_season": 1981,
+    "last_season": 1983
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Daniel Ricciardo",
+    "entries": 38,
+    "first_season": 2019,
+    "last_season": 2020
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Vitaly Petrov",
+    "entries": 38,
+    "first_season": 2010,
+    "last_season": 2011
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Jolyon Palmer",
+    "entries": 37,
+    "first_season": 2016,
+    "last_season": 2017
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Derek Warwick",
+    "entries": 31,
+    "first_season": 1984,
+    "last_season": 1985
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Patrick Tambay",
+    "entries": 30,
+    "first_season": 1984,
+    "last_season": 1985
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Nelson Piquet Jr.",
+    "entries": 28,
+    "first_season": 2008,
+    "last_season": 2009
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Carlos Sainz",
+    "entries": 25,
+    "first_season": 2017,
+    "last_season": 2018
+   },
+   {
+    "constructor": "Renault",
+    "driver": "Kevin Magnussen",
+    "entries": 21,
+    "first_season": 2016,
+    "last_season": 2016
+   }
+  ]
+ },
+ "q29": {
+  "template": "driver_teams",
+  "fallback": "",
+  "effective_template": "driver_teams",
+  "note": "",
+  "gold_gap": false,
+  "slots": {
+   "driver_id": 30
+  },
+  "key_facts": [
+   [
+    "last_season",
+    2006
+   ]
+  ],
+  "a1": {
+   "plan_templates": [
+    "driver_teams"
+   ],
+   "plan_fallback": "",
+   "missing": null,
+   "ok": true
+  },
+  "rows": [
+   {
+    "driver": "Michael Schumacher",
+    "constructor": "Jordan",
+    "first_season": 1991,
+    "last_season": 1991,
+    "entries": 1
+   },
+   {
+    "driver": "Michael Schumacher",
+    "constructor": "Benetton",
+    "first_season": 1991,
+    "last_season": 1995,
+    "entries": 68
+   },
+   {
+    "driver": "Michael Schumacher",
+    "constructor": "Ferrari",
+    "first_season": 1996,
+    "last_season": 2006,
+    "entries": 181
+   },
+   {
+    "driver": "Michael Schumacher",
+    "constructor": "Mercedes",
+    "first_season": 2010,
+    "last_season": 2012,
+    "entries": 58
+   }
+  ]
+ }
+}

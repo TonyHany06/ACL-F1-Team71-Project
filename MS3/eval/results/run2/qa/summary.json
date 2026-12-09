@@ -1,0 +1,135 @@
+{
+ "commit": "99e7131f1def5218ff9744cc54887c357d4c0715",
+ "working_tree_dirty_at_start": false,
+ "started": "2026-12-09 16:29:53",
+ "mode": "no-llm (direct reading)",
+ "intent": {
+  "correct_all": "38/40",
+  "correct_non_oos": "33/35",
+  "by_source": {
+   "embedding": "2/3",
+   "follow_up": "3/3",
+   "oos_gate": "5/5",
+   "rule": "28/29"
+  }
+ },
+ "entity": {
+  "scored_items": 29,
+  "exact": "28/29",
+  "exact_or_partial": "29/29",
+  "counts": {
+   "exact": 28,
+   "n/a": 11,
+   "partial": 1
+  },
+  "not_scored": [
+   "q03",
+   "q04",
+   "q09",
+   "q12",
+   "q29",
+   "q33",
+   "q34",
+   "q35",
+   "q36",
+   "q37",
+   "q40"
+  ]
+ },
+ "behaviour": {
+  "overall": "39/40",
+  "by_expected_behavior": {
+   "answer": "21/21",
+   "answer_using_previous_turn": "3/3",
+   "ask_which_driver": "3/3",
+   "ask_which_driver_or_answer_for_michael": "1/1",
+   "ask_which_race": "3/3",
+   "empty_message": "2/3",
+   "empty_message_or_not_found": "1/1",
+   "refuse": "5/5"
+  }
+ },
+ "answer_correctness_direct_reading": {
+  "denominator": 17,
+  "correct": 17,
+  "mean_score": 1.0,
+  "items": [
+   "q01",
+   "q02",
+   "q05",
+   "q06",
+   "q08",
+   "q11",
+   "q13",
+   "q14",
+   "q16",
+   "q17",
+   "q18",
+   "q19",
+   "q21",
+   "q23",
+   "q24",
+   "q25",
+   "q26"
+  ],
+  "note": "reference for the rows, not a model; the reading lists up to 10 rows, so list questions are lenient"
+ },
+ "template_coverage": {
+  "answerable_items": 24,
+  "gold_gap_items": 7,
+  "gold_gap_ids": [
+   "q07",
+   "q09",
+   "q10",
+   "q15",
+   "q22",
+   "q27",
+   "q28"
+  ]
+ },
+ "oos": {
+  "refusal_rate": "5/5",
+  "false_refusal_rate": "0/35"
+ },
+ "latency_ms": {
+  "total": {
+   "mean": 25.2,
+   "median": 12.4,
+   "max": 384.9,
+   "n": 40
+  },
+  "graph_templates": {
+   "mean": 8.9,
+   "median": 4.5,
+   "max": 50.8,
+   "n": 21
+  },
+  "understanding_and_other": {
+   "mean": 20.6,
+   "median": 8.5,
+   "max": 334.1,
+   "n": 40
+  }
+ },
+ "turn_kinds": {
+  "answer": 24,
+  "clarify": 9,
+  "empty": 2,
+  "refusal": 5
+ },
+ "graph_errors": 0,
+ "stages": {
+  "gold_gap": 7,
+  "intent": 2,
+  "entity": 1,
+  "behaviour/guard": 1
+ },
+ "stage_rules": "first failing stage wins: intent > entity > retrieval/plan > answer_text > behaviour/guard > gold_gap",
+ "not_run_in_this_step": [
+  "faithfulness",
+  "model latency",
+  "tokens",
+  "explanation fidelity",
+  "qualitative sheet"
+ ]
+}

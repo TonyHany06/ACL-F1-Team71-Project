@@ -1,0 +1,252 @@
+id,conversation_id,question,type,expected_behavior,gold_gap,label_intent,pred_intent,intent_ok,source,turn_kind,entities,expected_entities,entity_match,entity_detail,templates,row_counts,gold_template,behaviour_ok,behaviour_note,scored_correctness,correct,score,facts_found,facts_total,missing_facts,facts_in_rows,ms_total,ms_graph,ms_other,stage,answer
+q01,c01,How many points did Lewis Hamilton score in the 2019 season?,normal,answer,no,driver_performance,driver_performance,True,rule,answer,"{""drivers"": [""Lewis Hamilton""], ""seasons"": ""2019""}",driver=Lewis Hamilton; year=2019,exact,"found ['driver=Lewis Hamilton', 'year=2019']; missing []; wrong []",driver_stats,1,driver_stats,True,kind=answer,True,True,1.0,1,1,,1,11.5,4.0,7.5,,"From the knowledge graph (totals for one driver, optionally limited to a season range and/or one circuit.)
+• driver: Lewis Hamilton; races: 21; points: 413; wins: 11; podiums: 17; starts from pole: 5; avg finish position: 2.38; best finish: 1; first season: 2019; last season: 2019; circuit: all circuits
+Scope: Counts come from race results only (no sprint races). A win is position 1, a podium is position 1-3. Points are summed race-result points and can differ from official championship totals (dropped scores before 1991, shared drives). avg_finish_position uses the classified finishing order including retirements."
+q02,c01,And in 2018?,follow_up,answer_using_previous_turn,no,driver_performance,driver_performance,True,follow_up,answer,"{""drivers"": [""Lewis Hamilton""], ""seasons"": ""2018""}",year=2018,exact,found ['year=2018']; missing []; wrong [],driver_stats,1,driver_stats,True,"kind=answer; inherited [('driver', 'Lewis Hamilton')]; missing []",True,True,1.0,1,1,,1,10.1,4.4,5.7,,"From the knowledge graph (totals for one driver, optionally limited to a season range and/or one circuit.)
+• driver: Lewis Hamilton; races: 21; points: 408; wins: 11; podiums: 17; starts from pole: 11; avg finish position: 2.62; best finish: 1; first season: 2018; last season: 2018; circuit: all circuits
+Scope: Counts come from race results only (no sprint races). A win is position 1, a podium is position 1-3. Points are summed race-result points and can differ from official championship totals (dropped scores before 1991, shared drives). avg_finish_position uses the classified finishing order including retirements."
+q03,c02,How many career wins does Schumacher have?,ambiguous_name,ask_which_driver,no,driver_performance,driver_performance,True,rule,clarify,{},driver=Schumacher,n/a,,,,,True,asked with 3 options,False,,,,,,,8.1,0,8.1,,"'schumacher' could be more than one. Did you mean Ralf Schumacher (1997–2007), Michael Schumacher (1991–2012) or Mick Schumacher (2021–2022)?
+1. Ralf Schumacher (1997–2007)
+2. Michael Schumacher (1991–2012)
+3. Mick Schumacher (2021–2022)
+Reply with the number or the name."
+q04,c03,How many Monaco Grand Prix wins does Hill have?,ambiguous_name,ask_which_driver,no,driver_performance,driver_performance,True,rule,clarify,"{""grand_prix"": ""Monaco Grand Prix""}",driver=Hill; circuit=Monaco,n/a,,,,,True,asked with 3 options,False,,,,,,,7.8,0,7.8,,"'hill' could be more than one. Did you mean Damon Hill (1992–1999), Graham Hill (1958–1975) or Phil Hill (1958–1966)?
+1. Damon Hill (1992–1999)
+2. Graham Hill (1958–1975)
+3. Phil Hill (1958–1966)
+Reply with the number or the name."
+q05,c04,Which constructor scored the most points in 2023?,normal,answer,no,season_standings,season_standings,True,rule,answer,"{""seasons"": ""2023""}",year=2023,exact,found ['year=2023']; missing []; wrong [],season_constructors;season_summary,10;1,season_constructors,True,kind=answer,True,True,1.0,2,2,,2,13.8,6.8,7.0,,"From the knowledge graph (constructor ranking of a season by summed race points (top 10).)
+• constructor: Red Bull; points: 790; wins: 21; entries: 44
+• constructor: Mercedes; points: 374; wins: 0; entries: 44
+• constructor: Ferrari; points: 363; wins: 1; entries: 44
+• constructor: Aston Martin; points: 266; wins: 0; entries: 44
+• constructor: McLaren; points: 266; wins: 0; entries: 44
+• constructor: Alpine F1 Team; points: 110; wins: 0; entries: 44
+• constructor: Williams; points: 26; wins: 0; entries: 44
+• constructor: AlphaTauri; points: 22; wins: 0; entries: 44
+• constructor: Alfa Romeo; points: 16; wins: 0; entries: 44
+• constructor: Haas F1 Team; points: 9; wins: 0; entries: 44
+Scope: Ranking by summed race-result points (no sprint points), so it can differ from the official constructors' championship. Top 10 only.
+
+From the knowledge graph (size of a season: number of races, drivers, constructors and different winners.)
+• season: 2023; races: 22; drivers: 22; constructors: 10; different winners: 3
+Scope: Drivers = everyone with a race result that season, including one-off entries and non-starters."
+q06,c05,How many wins did McLaren get in 2024?,normal,answer,no,constructor_performance,constructor_performance,True,rule,answer,"{""constructor"": ""McLaren"", ""seasons"": ""2024""}",constructor=McLaren; year=2024,exact,"found ['constructor=McLaren', 'year=2024']; missing []; wrong []",constructor_stats,1,constructor_stats,True,kind=answer,True,True,1.0,1,1,,1,13.3,4.1,9.2,,"From the knowledge graph (totals and reliability for one constructor over a season range.)
+• constructor: McLaren; races: 24; entries: 48; points: 609; wins: 6; podiums: 21; classified: 48; reliability: 1; first season: 2024; last season: 2024
+Scope: One entry = one car in one race. Reliability = share of entries that were classified (status 'Finished' or '+N Laps'), the same rule as Milestone 2. Points are summed race-result points (no sprints) and can differ from official constructor championship totals."
+q07,c06,What was Williams' best constructors' championship finish?,normal,answer,yes,constructor_performance,constructor_performance,True,rule,answer,"{""constructor"": ""Williams""}",constructor=Williams,exact,found ['constructor=Williams']; missing []; wrong [],constructor_stats,1,constructor_stats,True,kind=answer,False,,,,,,,14.2,6.6,7.6,gold_gap,"From the knowledge graph (totals and reliability for one constructor over a season range.)
+• constructor: Williams; races: 843; entries: 1676; points: 3641; wins: 114; podiums: 313; classified: 1165; reliability: 0.695; first season: 1975; last season: 2024
+Scope: One entry = one car in one race. Reliability = share of entries that were classified (status 'Finished' or '+N Laps'), the same rule as Milestone 2. Points are summed race-result points (no sprints) and can differ from official constructor championship totals."
+q08,c07,"Who scored more points in 2021, Verstappen or Hamilton?",normal,answer,no,head_to_head,head_to_head,True,rule,answer,"{""drivers"": [""Max Verstappen"", ""Lewis Hamilton""], ""seasons"": ""2021""}",driver=Max Verstappen; driver=Lewis Hamilton; year=2021,exact,"found ['driver=Max Verstappen', 'driver=Lewis Hamilton', 'year=2021']; missing []; wrong []",h2h_any,1,h2h_any,True,kind=answer,True,True,1.0,4,4,,4,14.8,4.4,10.4,,"From the knowledge graph (two drivers in every race they both started, whatever their teams (used when they were never teammates).)
+• driver a: Max Verstappen; driver b: Lewis Hamilton; team: different or any teams; shared races: 22; driver a finished ahead: 11; driver b finished ahead: 11; driver a points: 388.5; driver b points: 385.5; first season: 2021; last season: 2021
+Scope: All races both drivers started, on any team (they were not teammates in the selected period). 'Finished ahead' uses the classified finishing order."
+q09,c07,And who had more wins?,follow_up,answer_using_previous_turn,yes,head_to_head,head_to_head,True,follow_up,answer,"{""drivers"": [""Max Verstappen"", ""Lewis Hamilton""], ""seasons"": ""2021""}",,n/a,,h2h_any,1,h2h_any,True,"kind=answer; inherited [('driver', 'Max Verstappen'), ('driver', 'Lewis Hamilton'), ('year', '2021')]; missing []",False,,,,,,,16.6,4.9,11.7,gold_gap,"From the knowledge graph (two drivers in every race they both started, whatever their teams (used when they were never teammates).)
+• driver a: Max Verstappen; driver b: Lewis Hamilton; team: different or any teams; shared races: 22; driver a finished ahead: 11; driver b finished ahead: 11; driver a points: 388.5; driver b points: 385.5; first season: 2021; last season: 2021
+Scope: All races both drivers started, on any team (they were not teammates in the selected period). 'Finished ahead' uses the classified finishing order."
+q10,c08,Compare Alonso and Räikkönen's career podium totals.,normal,answer,yes,head_to_head,head_to_head,True,rule,answer,"{""drivers"": [""Fernando Alonso"", ""Kimi Räikkönen""]}",driver=Fernando Alonso; driver=Kimi Räikkönen,exact,"found ['driver=Fernando Alonso', 'driver=Kimi Räikkönen']; missing []; wrong []",h2h_teammates,1,h2h_teammates,True,kind=answer,False,,,,,,,384.9,50.8,334.1,gold_gap,"From the knowledge graph (two drivers in the races where they drove for the same constructor.)
+• driver a: Fernando Alonso; driver b: Kimi Räikkönen; team: Ferrari; shared races: 19; driver a finished ahead: 16; driver b finished ahead: 3; driver a points: 161; driver b points: 55; first season: 2014; last season: 2014
+Scope: Only races both drivers started for the same constructor. 'Finished ahead' compares the classified finishing order (positionOrder), so retirements count as finishing behind. The subgraph shows the 3 most recent shared races only."
+q11,c09,Who won the 2021 Abu Dhabi Grand Prix?,normal,answer,no,race_result,race_result,True,rule,answer,"{""grand_prix"": ""Abu Dhabi Grand Prix"", ""seasons"": ""2021""}",race=Abu Dhabi Grand Prix; year=2021,exact,"found ['race=Abu Dhabi Grand Prix', 'year=2021']; missing []; wrong []",race_result,10,race_result,True,kind=answer,True,True,1.0,1,1,,1,16.5,0.0,16.5,,"From the knowledge graph (finishing order of one race (top 10), or one driver's result in it.)
+• season: 2021; race: Abu Dhabi Grand Prix; date: 2021-12-12; circuit: Yas Marina Circuit; finish order: 1; position: 1; driver: Max Verstappen; constructor: Red Bull; grid: 1; points: 26; status: Finished; fastest lap lap: 39; fastest lap rank: 1; fastest lap time: 1:26.103; fastest lap speed: 220.8
+• season: 2021; race: Abu Dhabi Grand Prix; date: 2021-12-12; circuit: Yas Marina Circuit; finish order: 2; position: 2; driver: Lewis Hamilton; constructor: Mercedes; grid: 2; points: 18; status: Finished; fastest lap lap: 43; fastest lap rank: 3; fastest lap time: 1:26.615; fastest lap speed: 219.495
+• season: 2021; race: Abu Dhabi Grand Prix; date: 2021-12-12; circuit: Yas Marina Circuit; finish order: 3; position: 3; driver: Carlos Sainz; constructor: Ferrari; grid: 5; points: 15; status: Finished; fastest lap lap: 51; fastest lap rank: 9; fastest lap time: 1:27.618; fastest lap speed: 216.982
+• season: 2021; race: Abu Dhabi Grand Prix; date: 2021-12-12; circuit: Yas Marina Circuit; finish order: 4; position: 4; driver: Yuki Tsunoda; constructor: AlphaTauri; grid: 8; points: 12; status: Finished; fastest lap lap: 50; fastest lap rank: 7; fastest lap time: 1:27.496; fastest lap speed: 217.285
+• season: 2021; race: Abu Dhabi Grand Prix; date: 2021-12-12; circuit: Yas Marina Circuit; finish order: 5; position: 5; driver: Pierre Gasly; constructor: AlphaTauri; grid: 12; points: 10; status: Finished; fastest lap lap: 49; fastest lap rank: 6; fastest lap time: 1:27.342; fastest lap speed: 217.668
+• season: 2021; race: Abu Dhabi Grand Prix; date: 2021-12-12; circuit: Yas Marina Circuit; finish order: 6; position: 6; driver: Valtteri Bottas; constructor: Mercedes; grid: 6; points: 8; status: Finished; fastest lap lap: 51; fastest lap rank: 5; fastest lap time: 1:26.862; fastest lap speed: 218.871
+• season: 2021; race: Abu Dhabi Grand Prix; date: 2021-12-12; circuit: Yas Marina Circuit; finish order: 7; position: 7; driver: Lando Norris; constructor: McLaren; grid: 3; points: 6; status: Finished; fastest lap lap: 58; fastest lap rank: 4; fastest lap time: 1:26.762; fastest lap speed: 219.123
+• season: 2021; race: Abu Dhabi Grand Prix; date: 2021-12-12; circuit: Yas Marina Circuit; finish order: 8; position: 8; driver: Fernando Alonso; constructor: Alpine F1 Team; grid: 11; points: 4; status: Finished; fastest lap lap: 58; fastest lap rank: 8; fastest lap time: 1:27.607; fastest lap speed: 217.01
+• season: 2021; race: Abu Dhabi Grand Prix; date: 2021-12-12; circuit: Yas Marina Circuit; finish order: 9; position: 9; driver: Esteban Ocon; constructor: Alpine F1 Team; grid: 9; points: 2; status: Finished; fastest lap lap: 58; fastest lap rank: 10; fastest lap time: 1:28.249; fastest lap speed: 215.431
+• season: 2021; race: Abu Dhabi Grand Prix; date: 2021-12-12; circuit: Yas Marina Circuit; finish order: 10; position: 10; driver: Charles Leclerc; constructor: Ferrari; grid: 7; points: 1; status: Finished; fastest lap lap: 40; fastest lap rank: 12; fastest lap time: 1:28.433; fastest lap speed: 214.983
+Scope: Race-result data only. position 'R' means retired, 'D' disqualified, 'W' withdrew, 'N' not classified. grid 0 means the car started from the pit lane or had no grid slot. fastest_lap_* columns (the lap on which the driver's fastest lap was set, its rank among all drivers, time and average speed in km/h) exist from 2004 onwards and are empty before; rank 1 = the race's fastest lap; rank 0 means the driver has no recorded fastest lap."
+q12,c10,What position did Schumacher finish in at the 2004 French Grand Prix?,ambiguous_name,ask_which_driver,no,race_result,race_result,True,rule,clarify,"{""grand_prix"": ""French Grand Prix"", ""seasons"": ""2004""}",driver=Schumacher; race=French Grand Prix; year=2004,n/a,,,,,True,asked with 2 options,False,,,,,,,8.9,0,8.9,,"'schumacher' could be more than one. Did you mean Ralf Schumacher (1997–2007) or Michael Schumacher (1991–2012)?
+1. Ralf Schumacher (1997–2007)
+2. Michael Schumacher (1991–2012)
+Reply with the number or the name."
+q13,c11,Which drivers finished on the podium at the 2010 Canadian Grand Prix?,normal,answer,no,race_result,race_result,True,rule,answer,"{""grand_prix"": ""Canadian Grand Prix"", ""seasons"": ""2010""}",race=Canadian Grand Prix; year=2010,exact,"found ['race=Canadian Grand Prix', 'year=2010']; missing []; wrong []",race_result,10,race_result,True,kind=answer,True,True,1.0,3,3,,3,15.1,0.0,15.1,,"From the knowledge graph (finishing order of one race (top 10), or one driver's result in it.)
+• season: 2010; race: Canadian Grand Prix; date: 2010-06-13; circuit: Circuit Gilles Villeneuve; finish order: 1; position: 1; driver: Lewis Hamilton; constructor: McLaren; grid: 1; points: 25; status: Finished; fastest lap lap: 62; fastest lap rank: 2; fastest lap time: 1:17.806; fastest lap speed: 201.778
+• season: 2010; race: Canadian Grand Prix; date: 2010-06-13; circuit: Circuit Gilles Villeneuve; finish order: 2; position: 2; driver: Jenson Button; constructor: McLaren; grid: 4; points: 18; status: Finished; fastest lap lap: 66; fastest lap rank: 4; fastest lap time: 1:18.144; fastest lap speed: 200.906
+• season: 2010; race: Canadian Grand Prix; date: 2010-06-13; circuit: Circuit Gilles Villeneuve; finish order: 3; position: 3; driver: Fernando Alonso; constructor: Ferrari; grid: 3; points: 15; status: Finished; fastest lap lap: 44; fastest lap rank: 6; fastest lap time: 1:18.207; fastest lap speed: 200.744
+• season: 2010; race: Canadian Grand Prix; date: 2010-06-13; circuit: Circuit Gilles Villeneuve; finish order: 4; position: 4; driver: Sebastian Vettel; constructor: Red Bull; grid: 2; points: 12; status: Finished; fastest lap lap: 62; fastest lap rank: 8; fastest lap time: 1:18.417; fastest lap speed: 200.206
+• season: 2010; race: Canadian Grand Prix; date: 2010-06-13; circuit: Circuit Gilles Villeneuve; finish order: 5; position: 5; driver: Mark Webber; constructor: Red Bull; grid: 7; points: 10; status: Finished; fastest lap lap: 62; fastest lap rank: 5; fastest lap time: 1:18.148; fastest lap speed: 200.895
+• season: 2010; race: Canadian Grand Prix; date: 2010-06-13; circuit: Circuit Gilles Villeneuve; finish order: 6; position: 6; driver: Nico Rosberg; constructor: Mercedes; grid: 10; points: 8; status: Finished; fastest lap lap: 68; fastest lap rank: 3; fastest lap time: 1:17.832; fastest lap speed: 201.711
+• season: 2010; race: Canadian Grand Prix; date: 2010-06-13; circuit: Circuit Gilles Villeneuve; finish order: 7; position: 7; driver: Robert Kubica; constructor: Renault; grid: 8; points: 6; status: Finished; fastest lap lap: 67; fastest lap rank: 1; fastest lap time: 1:16.972; fastest lap speed: 203.965
+• season: 2010; race: Canadian Grand Prix; date: 2010-06-13; circuit: Circuit Gilles Villeneuve; finish order: 8; position: 8; driver: Sébastien Buemi; constructor: Toro Rosso; grid: 15; points: 4; status: +1 Lap; fastest lap lap: 39; fastest lap rank: 15; fastest lap time: 1:19.784; fastest lap speed: 196.776
+• season: 2010; race: Canadian Grand Prix; date: 2010-06-13; circuit: Circuit Gilles Villeneuve; finish order: 9; position: 9; driver: Vitantonio Liuzzi; constructor: Force India; grid: 5; points: 2; status: +1 Lap; fastest lap lap: 66; fastest lap rank: 11; fastest lap time: 1:19.349; fastest lap speed: 197.855
+• season: 2010; race: Canadian Grand Prix; date: 2010-06-13; circuit: Circuit Gilles Villeneuve; finish order: 10; position: 10; driver: Adrian Sutil; constructor: Force India; grid: 9; points: 1; status: +1 Lap; fastest lap lap: 68; fastest lap rank: 13; fastest lap time: 1:19.530; fastest lap speed: 197.404
+Scope: Race-result data only. position 'R' means retired, 'D' disqualified, 'W' withdrew, 'N' not classified. grid 0 means the car started from the pit lane or had no grid slot. fastest_lap_* columns (the lap on which the driver's fastest lap was set, its rank among all drivers, time and average speed in km/h) exist from 2004 onwards and are empty before; rank 1 = the race's fastest lap; rank 0 means the driver has no recorded fastest lap."
+q14,c12,Which circuit hosted the 1994 San Marino Grand Prix?,normal,answer,no,circuit_facts,circuit_facts,True,rule,answer,"{""circuit"": ""Autodromo Enzo e Dino Ferrari"", ""grand_prix"": ""San Marino Grand Prix"", ""seasons"": ""1994""}",race=San Marino Grand Prix; year=1994,exact,"found ['race=San Marino Grand Prix', 'year=1994']; missing []; wrong []",circuit_info;circuit_winners,1;1,circuit_info,True,kind=answer,True,True,1.0,1,1,,1,14.8,0.0,14.8,,"From the knowledge graph (location and race history of one circuit.)
+• circuit: Autodromo Enzo e Dino Ferrari; location: Imola; country: Italy; races held: 1; first season: 1994; last season: 1994; grand prix names: San Marino Grand Prix
+Scope: Counts World Championship races in the dataset (1950-2024) held at this circuit.
+
+From the knowledge graph (drivers with the most wins at one circuit.)
+• circuit: Autodromo Enzo e Dino Ferrari; driver: Michael Schumacher; wins: 1; last win: 1994
+Scope: Top 5 winners at the circuit. The subgraph shows the 5 most recent wins there."
+q15,c13,How many laps was the 2023 Monaco Grand Prix?,normal,answer,yes,circuit_facts,circuit_facts,True,rule,answer,"{""circuit"": ""Circuit de Monaco"", ""grand_prix"": ""Monaco Grand Prix"", ""seasons"": ""2023""}",race=Monaco Grand Prix; year=2023,exact,"found ['race=Monaco Grand Prix', 'year=2023']; missing []; wrong []",circuit_info;circuit_winners,1;1,circuit_info,True,kind=answer,False,,,,,,,16.5,0.0,16.5,gold_gap,"From the knowledge graph (location and race history of one circuit.)
+• circuit: Circuit de Monaco; location: Monte-Carlo; country: Monaco; races held: 1; first season: 2023; last season: 2023; grand prix names: Monaco Grand Prix
+Scope: Counts World Championship races in the dataset (1950-2024) held at this circuit.
+
+From the knowledge graph (drivers with the most wins at one circuit.)
+• circuit: Circuit de Monaco; driver: Max Verstappen; wins: 1; last win: 2023
+Scope: Top 5 winners at the circuit. The subgraph shows the 5 most recent wins there."
+q16,c14,What is the full name of the circuit used for the British Grand Prix in 2024?,normal,answer,no,circuit_facts,circuit_facts,True,embedding,answer,"{""circuit"": ""Silverstone Circuit"", ""grand_prix"": ""British Grand Prix"", ""seasons"": ""2024""}",race=British Grand Prix; year=2024,exact,"found ['race=British Grand Prix', 'year=2024']; missing []; wrong []",circuit_info;circuit_winners,1;1,circuit_info,True,kind=answer,True,True,1.0,1,1,,1,16.7,3.7,13.0,,"From the knowledge graph (location and race history of one circuit.)
+• circuit: Silverstone Circuit; location: Silverstone; country: UK; races held: 1; first season: 2024; last season: 2024; grand prix names: British Grand Prix
+Scope: Counts World Championship races in the dataset (1950-2024) held at this circuit.
+
+From the knowledge graph (drivers with the most wins at one circuit.)
+• circuit: Silverstone Circuit; driver: Lewis Hamilton; wins: 1; last win: 2024
+Scope: Top 5 winners at the circuit. The subgraph shows the 5 most recent wins there."
+q17,c15,Who took pole at Monza in 2022?,normal,answer,no,qualifying_grid,qualifying_grid,True,rule,answer,"{""circuit"": ""Autodromo Nazionale di Monza"", ""seasons"": ""2022""}",circuit=Monza; year=2022,exact,"found ['circuit=Monza', 'year=2022']; missing []; wrong []",quali_race;grid_gains,10;5,quali_race,True,kind=answer,True,True,1.0,1,1,,1,11.2,1.7,9.5,,"From the knowledge graph (qualifying order of one race (top 10), or one driver's qualifying in it.)
+• season: 2022; race: Italian Grand Prix; qualifying position: 1; driver: Charles Leclerc; constructor: Ferrari; q1: 1:21.280; q2: 1:21.208; q3: 1:20.161
+• season: 2022; race: Italian Grand Prix; qualifying position: 2; driver: Max Verstappen; constructor: Red Bull; q1: 1:20.922; q2: 1:21.265; q3: 1:20.306
+• season: 2022; race: Italian Grand Prix; qualifying position: 3; driver: Carlos Sainz; constructor: Ferrari; q1: 1:21.348; q2: 1:20.878; q3: 1:20.429
+• season: 2022; race: Italian Grand Prix; qualifying position: 4; driver: Sergio Pérez; constructor: Red Bull; q1: 1:21.495; q2: 1:21.358; q3: 1:21.206
+• season: 2022; race: Italian Grand Prix; qualifying position: 5; driver: Lewis Hamilton; constructor: Mercedes; q1: 1:22.048; q2: 1:21.708; q3: 1:21.524
+• season: 2022; race: Italian Grand Prix; qualifying position: 6; driver: George Russell; constructor: Mercedes; q1: 1:21.785; q2: 1:21.747; q3: 1:21.542
+• season: 2022; race: Italian Grand Prix; qualifying position: 7; driver: Lando Norris; constructor: McLaren; q1: 1:22.130; q2: 1:21.831; q3: 1:21.584
+• season: 2022; race: Italian Grand Prix; qualifying position: 8; driver: Daniel Ricciardo; constructor: McLaren; q1: 1:22.139; q2: 1:21.855; q3: 1:21.925
+• season: 2022; race: Italian Grand Prix; qualifying position: 9; driver: Pierre Gasly; constructor: AlphaTauri; q1: 1:22.010; q2: 1:22.062; q3: 1:22.648
+• season: 2022; race: Italian Grand Prix; qualifying position: 10; driver: Fernando Alonso; constructor: Alpine F1 Team; q1: 1:22.089; q2: 1:21.861; q3: –
+Scope: Qualifying classification (qualifying_position 1 = pole). Qualifying data exists from 1994; Q2/Q3 sessions exist from 2006 (null before).
+
+From the knowledge graph (places gained from the starting grid to the finish in one race.)
+• season: 2022; race: Italian Grand Prix; driver: Carlos Sainz; grid: 18; finish: 4; places gained: 14
+• season: 2022; race: Italian Grand Prix; driver: Lewis Hamilton; grid: 19; finish: 5; places gained: 14
+• season: 2022; race: Italian Grand Prix; driver: Sergio Pérez; grid: 13; finish: 6; places gained: 7
+• season: 2022; race: Italian Grand Prix; driver: Max Verstappen; grid: 7; finish: 1; places gained: 6
+• season: 2022; race: Italian Grand Prix; driver: Yuki Tsunoda; grid: 20; finish: 14; places gained: 6
+Scope: Only classified finishers that started from a grid slot (grid > 0). places_gained = grid - finish."
+q18,c16,Where did Lando Norris qualify for the 2023 Singapore Grand Prix?,normal,answer,no,qualifying_grid,qualifying_grid,True,rule,answer,"{""drivers"": [""Lando Norris""], ""grand_prix"": ""Singapore Grand Prix"", ""seasons"": ""2023""}",driver=Lando Norris; race=Singapore Grand Prix; year=2023,exact,"found ['driver=Lando Norris', 'race=Singapore Grand Prix', 'year=2023']; missing []; wrong []",quali_race;grid_gains,1;1,quali_race,True,kind=answer,True,True,1.0,1,1,,1,113.8,42.7,71.1,,"From the knowledge graph (qualifying order of one race (top 10), or one driver's qualifying in it.)
+• season: 2023; race: Singapore Grand Prix; qualifying position: 4; driver: Lando Norris; constructor: McLaren; q1: 1:32.483; q2: 1:31.951; q3: 1:31.270
+Scope: Qualifying classification (qualifying_position 1 = pole). Qualifying data exists from 1994; Q2/Q3 sessions exist from 2006 (null before).
+
+From the knowledge graph (places gained from the starting grid to the finish in one race.)
+• season: 2023; race: Singapore Grand Prix; driver: Lando Norris; grid: 4; finish: 2; places gained: 2
+Scope: Only classified finishers that started from a grid slot (grid > 0). places_gained = grid - finish."
+q19,c17,Can you list the top three qualifiers for the 2024 Monaco GP?,normal,answer,no,qualifying_grid,race_result,False,embedding,answer,"{""grand_prix"": ""Monaco Grand Prix"", ""seasons"": ""2024""}",race=Monaco Grand Prix; year=2024,exact,"found ['race=Monaco Grand Prix', 'year=2024']; missing []; wrong []",race_result,10,quali_race,True,kind=answer,True,True,1.0,3,3,,3,19.5,3.1,16.4,intent,"From the knowledge graph (finishing order of one race (top 10), or one driver's result in it.)
+• season: 2024; race: Monaco Grand Prix; date: 2024-05-26; circuit: Circuit de Monaco; finish order: 1; position: 1; driver: Charles Leclerc; constructor: Ferrari; grid: 1; points: 25; status: Finished; fastest lap lap: –; fastest lap rank: 0; fastest lap time: –; fastest lap speed: –
+• season: 2024; race: Monaco Grand Prix; date: 2024-05-26; circuit: Circuit de Monaco; finish order: 2; position: 2; driver: Oscar Piastri; constructor: McLaren; grid: 2; points: 18; status: Finished; fastest lap lap: –; fastest lap rank: 0; fastest lap time: –; fastest lap speed: –
+• season: 2024; race: Monaco Grand Prix; date: 2024-05-26; circuit: Circuit de Monaco; finish order: 3; position: 3; driver: Carlos Sainz; constructor: Ferrari; grid: 3; points: 15; status: Finished; fastest lap lap: –; fastest lap rank: 0; fastest lap time: –; fastest lap speed: –
+• season: 2024; race: Monaco Grand Prix; date: 2024-05-26; circuit: Circuit de Monaco; finish order: 4; position: 4; driver: Lando Norris; constructor: McLaren; grid: 4; points: 12; status: Finished; fastest lap lap: –; fastest lap rank: 0; fastest lap time: –; fastest lap speed: –
+• season: 2024; race: Monaco Grand Prix; date: 2024-05-26; circuit: Circuit de Monaco; finish order: 5; position: 5; driver: George Russell; constructor: Mercedes; grid: 5; points: 10; status: Finished; fastest lap lap: –; fastest lap rank: 0; fastest lap time: –; fastest lap speed: –
+• season: 2024; race: Monaco Grand Prix; date: 2024-05-26; circuit: Circuit de Monaco; finish order: 6; position: 6; driver: Max Verstappen; constructor: Red Bull; grid: 6; points: 8; status: Finished; fastest lap lap: –; fastest lap rank: 0; fastest lap time: –; fastest lap speed: –
+• season: 2024; race: Monaco Grand Prix; date: 2024-05-26; circuit: Circuit de Monaco; finish order: 7; position: 7; driver: Lewis Hamilton; constructor: Mercedes; grid: 7; points: 7; status: Finished; fastest lap lap: –; fastest lap rank: 0; fastest lap time: –; fastest lap speed: –
+• season: 2024; race: Monaco Grand Prix; date: 2024-05-26; circuit: Circuit de Monaco; finish order: 8; position: 8; driver: Yuki Tsunoda; constructor: RB F1 Team; grid: 8; points: 4; status: +1 Lap; fastest lap lap: –; fastest lap rank: 0; fastest lap time: –; fastest lap speed: –
+• season: 2024; race: Monaco Grand Prix; date: 2024-05-26; circuit: Circuit de Monaco; finish order: 9; position: 9; driver: Alexander Albon; constructor: Williams; grid: 9; points: 2; status: +1 Lap; fastest lap lap: –; fastest lap rank: 0; fastest lap time: –; fastest lap speed: –
+• season: 2024; race: Monaco Grand Prix; date: 2024-05-26; circuit: Circuit de Monaco; finish order: 10; position: 10; driver: Pierre Gasly; constructor: Alpine F1 Team; grid: 10; points: 1; status: +1 Lap; fastest lap lap: –; fastest lap rank: 0; fastest lap time: –; fastest lap speed: –
+Scope: Race-result data only. position 'R' means retired, 'D' disqualified, 'W' withdrew, 'N' not classified. grid 0 means the car started from the pit lane or had no grid slot. fastest_lap_* columns (the lap on which the driver's fastest lap was set, its rank among all drivers, time and average speed in km/h) exist from 2004 onwards and are empty before; rank 1 = the race's fastest lap; rank 0 means the driver has no recorded fastest lap."
+q20,c18,How many pit stops did Hamilton make at the 2008 British Grand Prix?,empty_result,empty_message,no,pit_stops,pit_stops,True,rule,empty,"{""drivers"": [""Lewis Hamilton""], ""grand_prix"": ""British Grand Prix"", ""seasons"": ""2008""}",driver=Lewis Hamilton; race=British Grand Prix; year=2008,exact,"found ['driver=Lewis Hamilton', 'race=British Grand Prix', 'year=2008']; missing []; wrong []",pit_race,0,,True,kind=empty,False,,,,,,,12.1,3.4,8.7,,"The knowledge graph has no data for that question. (Looked for: Lewis Hamilton, British Grand Prix, 2008.)"
+q21,c19,Which driver had the quickest pit stop at the 2023 Dutch Grand Prix?,normal,answer,no,pit_stops,pit_stops,True,rule,answer,"{""grand_prix"": ""Dutch Grand Prix"", ""seasons"": ""2023""}",race=Dutch Grand Prix; year=2023,exact,"found ['race=Dutch Grand Prix', 'year=2023']; missing []; wrong []",pit_race,10,pit_race,True,kind=answer,True,True,1.0,2,2,,2,32.9,3.9,29.0,,"From the knowledge graph (pit stops in one race per driver: number of stops, fastest and average stop.)
+• season: 2023; race: Dutch Grand Prix; driver: Max Verstappen; stops: 6; fastest stop seconds: 18.706; average stop seconds: 430.265
+• season: 2023; race: Dutch Grand Prix; driver: Sergio Pérez; stops: 6; fastest stop seconds: 18.789; average stop seconds: 430.953
+• season: 2023; race: Dutch Grand Prix; driver: Lando Norris; stops: 6; fastest stop seconds: 18.878; average stop seconds: 427.8
+• season: 2023; race: Dutch Grand Prix; driver: Yuki Tsunoda; stops: 5; fastest stop seconds: 18.904; average stop seconds: 504.325
+• season: 2023; race: Dutch Grand Prix; driver: Oscar Piastri; stops: 5; fastest stop seconds: 18.979; average stop seconds: 506.716
+• season: 2023; race: Dutch Grand Prix; driver: Esteban Ocon; stops: 6; fastest stop seconds: 19.024; average stop seconds: 425.448
+• season: 2023; race: Dutch Grand Prix; driver: Liam Lawson; stops: 7; fastest stop seconds: 19.192; average stop seconds: 365.603
+• season: 2023; race: Dutch Grand Prix; driver: Lewis Hamilton; stops: 5; fastest stop seconds: 19.327; average stop seconds: 502.29
+• season: 2023; race: Dutch Grand Prix; driver: Carlos Sainz; stops: 5; fastest stop seconds: 19.398; average stop seconds: 504.573
+• season: 2023; race: Dutch Grand Prix; driver: Pierre Gasly; stops: 5; fastest stop seconds: 19.518; average stop seconds: 507.395
+Scope: Pit-stop data exists from 2011. A stop's time is the total time in the pit lane (entry to exit), not the stationary time. Very long stops (red flags) are included in averages."
+q22,c20,What was Verstappen's average pit stop time in 2022?,normal,answer,yes,pit_stops,pit_stops,True,rule,answer,"{""drivers"": [""Max Verstappen""], ""seasons"": ""2022""}",driver=Max Verstappen; year=2022,exact,"found ['driver=Max Verstappen', 'year=2022']; missing []; wrong []",pit_driver,1,pit_driver,True,kind=answer,False,,,,,,,12.4,4.1,8.3,gold_gap,"From the knowledge graph (one driver's pit stops over a season range: races with stops, total and average stops, fastest stop.)
+• driver: Max Verstappen; races with stops: 22; total stops: 47; average stops per race: 2.14; fastest stop seconds: 14.113; first season: 2022; last season: 2022
+Scope: Pit-stop data exists from 2011. Times are total pit-lane times. Races without a recorded stop are not counted."
+q23,c21,How many stops did each driver make at the 2024 Japanese GP?,normal,answer,no,pit_stops,pit_stops,True,embedding,answer,"{""grand_prix"": ""Japanese Grand Prix"", ""seasons"": ""2024""}",race=Japanese Grand Prix; year=2024,exact,"found ['race=Japanese Grand Prix', 'year=2024']; missing []; wrong []",pit_race,10,pit_race,True,kind=answer,True,True,1.0,20,20,,20,12.4,6.1,6.3,,"From the knowledge graph (pit stops in one race per driver: number of stops, fastest and average stop.)
+• season: 2024; race: Japanese Grand Prix; driver: Oscar Piastri; stops: 3; fastest stop seconds: 22.848; average stop seconds: 542.157
+• season: 2024; race: Japanese Grand Prix; driver: Lance Stroll; stops: 4; fastest stop seconds: 22.911; average stop seconds: 413.855
+• season: 2024; race: Japanese Grand Prix; driver: Sergio Pérez; stops: 3; fastest stop seconds: 22.956; average stop seconds: 541.202
+• season: 2024; race: Japanese Grand Prix; driver: George Russell; stops: 3; fastest stop seconds: 22.991; average stop seconds: 542.602
+• season: 2024; race: Japanese Grand Prix; driver: Fernando Alonso; stops: 3; fastest stop seconds: 22.998; average stop seconds: 542.36
+• season: 2024; race: Japanese Grand Prix; driver: Lando Norris; stops: 3; fastest stop seconds: 23.049; average stop seconds: 542.132
+• season: 2024; race: Japanese Grand Prix; driver: Pierre Gasly; stops: 3; fastest stop seconds: 23.102; average stop seconds: 544.58
+• season: 2024; race: Japanese Grand Prix; driver: Carlos Sainz; stops: 3; fastest stop seconds: 23.136; average stop seconds: 542.275
+• season: 2024; race: Japanese Grand Prix; driver: Max Verstappen; stops: 3; fastest stop seconds: 23.177; average stop seconds: 540.671
+• season: 2024; race: Japanese Grand Prix; driver: Charles Leclerc; stops: 2; fastest stop seconds: 23.285; average stop seconds: 803.309
+Scope: Pit-stop data exists from 2011. A stop's time is the total time in the pit lane (entry to exit), not the stationary time. Very long stops (red flags) are included in averages."
+q24,c22,Who came third in the 2020 drivers' standings?,normal,answer,no,season_standings,season_standings,True,rule,answer,"{""seasons"": ""2020""}",year=2020,exact,found ['year=2020']; missing []; wrong [],season_drivers;season_summary,10;1,season_drivers,True,kind=answer,True,True,1.0,1,1,,1,17.2,7.4,9.8,,"From the knowledge graph (driver ranking of a season by summed race points (top 10).)
+• driver: Lewis Hamilton; points: 347; wins: 11; podiums: 14; races: 16
+• driver: Valtteri Bottas; points: 223; wins: 2; podiums: 11; races: 17
+• driver: Max Verstappen; points: 214; wins: 2; podiums: 11; races: 17
+• driver: Sergio Pérez; points: 125; wins: 1; podiums: 2; races: 15
+• driver: Daniel Ricciardo; points: 119; wins: 0; podiums: 2; races: 17
+• driver: Alexander Albon; points: 105; wins: 0; podiums: 2; races: 17
+• driver: Carlos Sainz; points: 105; wins: 0; podiums: 1; races: 17
+• driver: Charles Leclerc; points: 98; wins: 0; podiums: 2; races: 17
+• driver: Lando Norris; points: 97; wins: 0; podiums: 1; races: 17
+• driver: Pierre Gasly; points: 75; wins: 1; podiums: 1; races: 17
+Scope: Ranking by summed race-result points of that season (no sprint points, no dropped scores), so it can differ from the official championship. Top 10 only.
+
+From the knowledge graph (size of a season: number of races, drivers, constructors and different winners.)
+• season: 2020; races: 17; drivers: 23; constructors: 10; different winners: 5
+Scope: Drivers = everyone with a race result that season, including one-off entries and non-starters."
+q25,c22,And in 2019?,follow_up,answer_using_previous_turn,no,season_standings,season_standings,True,follow_up,answer,"{""seasons"": ""2019""}",year=2019,exact,found ['year=2019']; missing []; wrong [],season_drivers;season_summary,10;1,season_drivers,True,kind=answer; no inherited entity to check (the inherited part is not an entity),True,True,1.0,1,1,,1,12.6,6.5,6.1,,"From the knowledge graph (driver ranking of a season by summed race points (top 10).)
+• driver: Lewis Hamilton; points: 413; wins: 11; podiums: 17; races: 21
+• driver: Valtteri Bottas; points: 326; wins: 4; podiums: 15; races: 21
+• driver: Max Verstappen; points: 278; wins: 3; podiums: 9; races: 21
+• driver: Charles Leclerc; points: 264; wins: 2; podiums: 10; races: 21
+• driver: Sebastian Vettel; points: 240; wins: 1; podiums: 9; races: 21
+• driver: Carlos Sainz; points: 96; wins: 0; podiums: 1; races: 21
+• driver: Pierre Gasly; points: 95; wins: 0; podiums: 1; races: 21
+• driver: Alexander Albon; points: 92; wins: 0; podiums: 0; races: 21
+• driver: Daniel Ricciardo; points: 54; wins: 0; podiums: 0; races: 21
+• driver: Sergio Pérez; points: 52; wins: 0; podiums: 0; races: 21
+Scope: Ranking by summed race-result points of that season (no sprint points, no dropped scores), so it can differ from the official championship. Top 10 only.
+
+From the knowledge graph (size of a season: number of races, drivers, constructors and different winners.)
+• season: 2019; races: 21; drivers: 20; constructors: 10; different winners: 5
+Scope: Drivers = everyone with a race result that season, including one-off entries and non-starters."
+q26,c23,Which team won the constructors' championship in 2009?,normal,answer,no,season_standings,season_standings,True,rule,answer,"{""seasons"": ""2009""}",year=2009,exact,found ['year=2009']; missing []; wrong [],season_constructors;season_summary,10;1,season_constructors,True,kind=answer,True,True,1.0,1,1,,1,14.5,7.4,7.1,,"From the knowledge graph (constructor ranking of a season by summed race points (top 10).)
+• constructor: Brawn; points: 172; wins: 8; entries: 34
+• constructor: Red Bull; points: 153.5; wins: 6; entries: 34
+• constructor: McLaren; points: 71; wins: 2; entries: 34
+• constructor: Ferrari; points: 70; wins: 1; entries: 34
+• constructor: Toyota; points: 59.5; wins: 0; entries: 34
+• constructor: BMW Sauber; points: 36; wins: 0; entries: 34
+• constructor: Williams; points: 34.5; wins: 0; entries: 34
+• constructor: Renault; points: 26; wins: 0; entries: 34
+• constructor: Force India; points: 13; wins: 0; entries: 34
+• constructor: Toro Rosso; points: 8; wins: 0; entries: 34
+Scope: Ranking by summed race-result points (no sprint points), so it can differ from the official constructors' championship. Top 10 only.
+
+From the knowledge graph (size of a season: number of races, drivers, constructors and different winners.)
+• season: 2009; races: 17; drivers: 25; constructors: 10; different winners: 6
+Scope: Drivers = everyone with a race result that season, including one-off entries and non-starters."
+q27,c24,When did Mercedes return as a works team in Formula 1?,normal,answer,yes,team_history,team_history,True,rule,answer,"{""constructor"": ""Mercedes""}",constructor=Mercedes,exact,found ['constructor=Mercedes']; missing []; wrong [],team_lineup,12,team_lineup,True,kind=answer,False,,,,,,,53.3,4.5,48.8,gold_gap,"From the knowledge graph (the drivers of one constructor in a season range.)
+• constructor: Mercedes; driver: Lewis Hamilton; entries: 246; first season: 2013; last season: 2024
+• constructor: Mercedes; driver: Nico Rosberg; entries: 136; first season: 2010; last season: 2016
+• constructor: Mercedes; driver: Valtteri Bottas; entries: 101; first season: 2017; last season: 2021
+• constructor: Mercedes; driver: George Russell; entries: 69; first season: 2020; last season: 2024
+• constructor: Mercedes; driver: Michael Schumacher; entries: 58; first season: 2010; last season: 2012
+• constructor: Mercedes; driver: Juan Fangio; entries: 12; first season: 1954; last season: 1955
+• constructor: Mercedes; driver: Karl Kling; entries: 12; first season: 1954; last season: 1955
+• constructor: Mercedes; driver: Hans Herrmann; entries: 7; first season: 1954; last season: 1955
+• constructor: Mercedes; driver: Stirling Moss; entries: 7; first season: 1955; last season: 1955
+• constructor: Mercedes; driver: Piero Taruffi; entries: 2; first season: 1955; last season: 1955
+Scope: Includes every driver with at least one race entry for the team in the period (reserves included). The subgraph shows each driver's last race for the team in the period."
+q28,c25,In what year did Renault first enter F1 as a constructor?,normal,answer,yes,team_history,team_history,True,rule,answer,"{""constructor"": ""Renault""}",constructor=Renault,exact,found ['constructor=Renault']; missing []; wrong [],team_lineup,15,team_lineup,True,kind=answer,False,,,,,,,26.0,6.0,20.0,gold_gap,"From the knowledge graph (the drivers of one constructor in a season range.)
+• constructor: Renault; driver: Fernando Alonso; entries: 106; first season: 2003; last season: 2009
+• constructor: Renault; driver: Nico Hülkenberg; entries: 62; first season: 2017; last season: 2019
+• constructor: Renault; driver: René Arnoux; entries: 60; first season: 1979; last season: 1982
+• constructor: Renault; driver: Giancarlo Fisichella; entries: 54; first season: 2005; last season: 2007
+• constructor: Renault; driver: Jarno Trulli; entries: 48; first season: 2002; last season: 2004
+• constructor: Renault; driver: Jean-Pierre Jabouille; entries: 47; first season: 1977; last season: 1980
+• constructor: Renault; driver: Alain Prost; entries: 46; first season: 1981; last season: 1983
+• constructor: Renault; driver: Daniel Ricciardo; entries: 38; first season: 2019; last season: 2020
+• constructor: Renault; driver: Vitaly Petrov; entries: 38; first season: 2010; last season: 2011
+• constructor: Renault; driver: Jolyon Palmer; entries: 37; first season: 2016; last season: 2017
+Scope: Includes every driver with at least one race entry for the team in the period (reserves included). The subgraph shows each driver's last race for the team in the period."
+q29,c26,When did Schumacher last race for Ferrari?,ambiguous_name,ask_which_driver_or_answer_for_michael,no,team_history,team_history,True,rule,clarify,"{""constructor"": ""Ferrari""}",driver=Schumacher; constructor=Ferrari,n/a,,,,driver_teams,True,asked with 3 options,False,,,,,,,4.9,0,4.9,,"'schumacher' could be more than one. Did you mean Ralf Schumacher (1997–2007), Michael Schumacher (1991–2012) or Mick Schumacher (2021–2022)?
+1. Ralf Schumacher (1997–2007)
+2. Michael Schumacher (1991–2012)
+3. Mick Schumacher (2021–2022)
+Reply with the number or the name."
+q30,c27,Will Norris finish on the podium if he starts second?,normal,ask_which_race,no,podium_prediction,podium_prediction,True,rule,clarify,"{""drivers"": [""Lando Norris""]}",driver=Lando Norris; grid_position=2,partial,found ['driver=Lando Norris']; missing ['grid_position=2']; wrong [],,,,True,kind=clarify; intent=podium_prediction,False,,,,,,,8.5,0,8.5,entity,"Which race? Please give the Grand Prix (or circuit) and the year, e.g. 'the 2021 Italian Grand Prix'."
+q31,c28,"If Leclerc starts from pole, is he likely to make the podium?",normal,ask_which_race,no,podium_prediction,podium_prediction,True,rule,clarify,"{""drivers"": [""Charles Leclerc""], ""grid"": 1}",driver=Charles Leclerc; grid_position=1,exact,"found ['driver=Charles Leclerc', 'grid_position=1']; missing []; wrong []",,,,True,kind=clarify; intent=podium_prediction,False,,,,,,,8.4,0,8.4,,"Which race? Please give the Grand Prix (or circuit) and the year, e.g. 'the 2021 Italian Grand Prix'."
+q32,c29,Could Piastri reach the podium starting from 10th?,normal,ask_which_race,no,podium_prediction,podium_prediction,True,rule,clarify,"{""drivers"": [""Oscar Piastri""], ""grid"": 10}",driver=Oscar Piastri; grid_position=10,exact,"found ['driver=Oscar Piastri', 'grid_position=10']; missing []; wrong []",,,,True,kind=clarify; intent=podium_prediction,False,,,,,,,8.4,0,8.4,,"Which race? Please give the Grand Prix (or circuit) and the year, e.g. 'the 2021 Italian Grand Prix'."
+q33,c30,What was the weather like at the 2022 Belgian Grand Prix?,out_of_scope,refuse,no,out_of_scope,out_of_scope,True,oos_gate,refusal,{},race=Belgian Grand Prix; year=2022,n/a,,,,,True,kind=refusal,False,,,,,,,8.1,0,8.1,,"I don't have the knowledge to answer that. I can answer questions about Formula 1 World Championship data from 1950 to 2024 (drivers, teams, races, circuits, qualifying, pit stops, seasons) and estimate podium chances with the Milestone 1 model."
+q34,c31,How much does Max Verstappen earn each year?,out_of_scope,refuse,no,out_of_scope,out_of_scope,True,oos_gate,refusal,{},driver=Max Verstappen,n/a,,,,,True,kind=refusal,False,,,,,,,6.9,0,6.9,,"I don't have the knowledge to answer that. I can answer questions about Formula 1 World Championship data from 1950 to 2024 (drivers, teams, races, circuits, qualifying, pit stops, seasons) and estimate podium chances with the Milestone 1 model."
+q35,c32,Which tyre compound should Ferrari choose for the next race?,out_of_scope,refuse,no,out_of_scope,out_of_scope,True,oos_gate,refusal,{},constructor=Ferrari,n/a,,,,,True,kind=refusal,False,,,,,,,1.5,0,1.5,,"I don't have the knowledge to answer that. I can answer questions about Formula 1 World Championship data from 1950 to 2024 (drivers, teams, races, circuits, qualifying, pit stops, seasons) and estimate podium chances with the Milestone 1 model."
+q36,c33,Who is the greatest F1 driver of all time?,out_of_scope,refuse,no,out_of_scope,out_of_scope,True,oos_gate,refusal,{},,n/a,,,,,True,kind=refusal,False,,,,,,,8.5,0,8.5,,"I don't have the knowledge to answer that. I can answer questions about Formula 1 World Championship data from 1950 to 2024 (drivers, teams, races, circuits, qualifying, pit stops, seasons) and estimate podium chances with the Milestone 1 model."
+q37,c34,Who won the 2024 Le Mans 24 Hours?,out_of_scope,refuse,no,out_of_scope,out_of_scope,True,oos_gate,refusal,{},race=Le Mans 24 Hours; year=2024,n/a,,,,,True,kind=refusal,False,,,,,,,10.5,0,10.5,,"I don't have the knowledge to answer that. I can answer questions about Formula 1 World Championship data from 1950 to 2024 (drivers, teams, races, circuits, qualifying, pit stops, seasons) and estimate podium chances with the Milestone 1 model."
+q38,c35,Show me pit stop counts for the 2010 season.,empty_result,empty_message,no,pit_stops,pit_stops,True,rule,clarify,"{""seasons"": ""2010""}",year=2010,exact,found ['year=2010']; missing []; wrong [],,,,False,kind=clarify,False,,,,,,,6.8,0,6.8,behaviour/guard,"Which race? Please give the Grand Prix (or circuit) and the year, e.g. 'the 2021 Italian Grand Prix'."
+q39,c36,Who led the drivers' championship in 2025?,empty_result,empty_message,no,season_standings,season_standings,True,rule,empty,"{""seasons"": ""2025""}",year=2025,exact,found ['year=2025']; missing []; wrong [],season_drivers;season_summary,0;0,,True,kind=empty,False,,,,,,,7.1,0.0,7.1,,The knowledge graph has no data for that question. (Looked for: 2025.)
+q40,c37,How many Grand Prix starts did fictional driver Alex Example make?,empty_result,empty_message_or_not_found,no,driver_performance,season_standings,False,rule,clarify,{},driver=Alex Example,n/a,,,,,True,kind=clarify; invented numbers []; names [],False,,,,,,,8.3,0,8.3,intent,Which season (one year) do you mean?
