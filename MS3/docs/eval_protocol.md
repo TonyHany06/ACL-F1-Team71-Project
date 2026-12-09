@@ -338,3 +338,19 @@ be missed. Found in an offline test of the detector with made-up answers, before
 unchanged: a number that coincides with a numeric token in any returned row (including date parts such as the 12 of
 2019-12-01) is not flagged, because section 2.6 allows every numeric token of the rows; the human review only sees flagged
 answers, so it cannot catch it.
+
+**A4, 9 Dec 2026, before any change in `nlu/` (step 7d).** (1) Section 5.3: a dev question that is too close to a test question
+(ratio >= 0.8, or a same-structure paraphrase found on reading) is REWRITTEN, not removed, so the dev set keeps its coverage;
+`eval/qa_dev_set.csv` (57 rows: 40 targeted at failure types T1-T7, 17 regression rows) was rewritten this way and committed
+before the first fix. The overlap check is `eval/check_question_overlap.py`. (2) New output folders for run2:
+`eval/results/run2/dev_before/`, `dev_after/` (dev scores of `eval/qa_dev_eval.py` and of `eval.intent_eval`),
+`nlu_test_before/`, `nlu_test_after/` (the frozen `intent_test_set` scored with `eval.intent_eval --test-out DIR`, a new option
+that refuses a non-empty folder and changes nothing else; `--final` is unchanged) and `qa/`. `nlu/intent_params.json` is not
+re-tuned. (3) Rule for the T7 type: the gate that refuses a year after the last season in the data refuses only when the
+wording is about the future; a past-tense or neutral question about such a season goes to its intent and ends in the pipeline's
+"no data" message. (4) The generic endurance-event pattern ("<number> hours", "24h") added for other motorsport also matches the
+wording of test item q37; this is reported in the run2 results. (5) Faithfulness review for run2: the run1 verdict is reused for
+a flagged answer that is byte-identical (same model, prompt, id and answer text) to a run1 answer; only new or changed answers
+are reviewed by hand. This needs a scorer change in `eval/qa_eval.py`, made in its own commit before the run2 `--llm` run. (6) The
+dev-only fix loop is limited to 90 minutes; types not fixed by then are reported as not fixed. Run1 files, the test set, the gold
+spec and sections 0-8 are not edited.

@@ -235,6 +235,8 @@ def main():
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--test-out", metavar="DIR", help="step 7d: evaluate the frozen intent_test_set with the CURRENT code and "
+                    "params, write the --final files into DIR (a reference run, not a tuning step); refuses a non-empty DIR")
     ap.add_argument("--errors", choices=MODES, default="hybrid", help="dev errors to list (default hybrid)")
     a = ap.parse_args()
 
@@ -248,7 +250,7 @@ def main():
     dev_preds = {m: ev.run(dev_prep, m, params[m]) for m in MODES}
     dev_metrics = {m: metrics(dev_prep, dev_preds[m]) for m in MODES}
 
-    if not a.final:
+    if not a.final and not a.test_out:
         print_errors(dev_prep, dev_preds, a.errors)
         for m in MODES:
             d = dev_metrics[m]
@@ -260,20 +262,24 @@ def main():
         return 0
 
     # ---------- final: once, on the fresh test set ----------
-    out_json = os.path.join(RUN2, "test_results.json")
+    outdir = os.path.abspath(a.test_out) if a.test_out else RUN2
+    out_json = os.path.join(outdir, "test_results.json")
+    if a.test_out and os.path.isdir(outdir) and os.listdir(outdir):
+        print(f"{a.test_out} is not empty: refusing to overwrite a reference run.")
+        return 1
     if os.path.exists(out_json) and not a.force:
         print(f"{os.path.relpath(out_json)} already exists: the test set has been evaluated. Refusing to rerun "
               "(use --force only with a new, unseen test set).")
         return 1
-    os.makedirs(RUN2, exist_ok=True)
+    os.makedirs(outdir, exist_ok=True)
     test_prep = ev.prepare(load("intent_test_set.csv"))
     test_preds = {m: ev.run(test_prep, m, params[m]) for m in MODES}
     res = {"run_at": time.strftime("%Y-%m-%d %H:%M"), "params": {m: params[m].to_dict() for m in MODES},
            "dev": dev_metrics, "test": {m: metrics(test_prep, test_preds[m]) for m in MODES}}
     for m in MODES:
-        save_confusion(test_prep, test_preds[m], os.path.join(RUN2, f"confusion_test_{m}"),
+        save_confusion(test_prep, test_preds[m], os.path.join(outdir, f"confusion_test_{m}"),
                        f"{m}: fresh test set (n={len(test_prep)})")
-    with open(os.path.join(RUN2, "test_predictions.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(os.path.join(outdir, "test_predictions.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["id", "kind", "question", "prev_intent", "gold"] + [f"{m}" for m in MODES]
                    + [f"{m}_source" for m in MODES] + ["masked"])
@@ -284,7 +290,7 @@ def main():
                        + [p["ents"].masked])
     ents, errs = entity_report(ev, test_prep)
     res["test_entities"] = ents
-    with open(os.path.join(RUN2, "test_entity_errors.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(os.path.join(outdir, "test_entity_errors.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["id", "question", "expected", "failed", "masked"])
         w.writerows(errs)

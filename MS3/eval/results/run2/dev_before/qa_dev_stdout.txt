@@ -1,0 +1,94 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3846.14it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WRONG v07 [T2_how_many_races_about_one_subject] gold=driver_performance pred=None/abstain kind=rephrase: How many races did Vettel win at Suzuka?
+WRONG v11 [T2_how_many_races_about_one_subject] gold=driver_performance pred=race_result/rule kind=clarify: How many races did Webber finish on the podium in 2010?
+WRONG v12 [T2_how_many_races_about_one_subject] gold=driver_performance pred=circuit_facts/embedding kind=answer: How many Grands Prix has Verstappen won at Spa?
+WRONG v13 [T3_standings_words_with_one_entity_no_year] gold=constructor_performance pred=season_standings/rule kind=clarify: Across its history what is the highest place McLaren has reached in the teams' standings?
+WRONG v14 [T3_standings_words_with_one_entity_no_year] gold=constructor_performance pred=season_standings/rule kind=clarify: What is Ferrari's highest championship position ever?
+WRONG v15 [T3_standings_words_with_one_entity_no_year] gold=driver_performance pred=season_standings/rule kind=clarify: What was Hamilton's best championship finish?
+WRONG v18 [T4_team_chronology] gold=team_history pred=circuit_facts/embedding kind=clarify: When did Haas make its Formula 1 debut?
+WRONG v19 [T4_team_chronology] gold=team_history pred=qualifying_grid/embedding kind=clarify: Which season marked McLaren's first appearance on the grid?
+WRONG v20 [T4_team_chronology] gold=team_history pred=circuit_facts/embedding kind=clarify: When did Alpine start competing in F1?
+WRONG v21 [T4_team_chronology] gold=team_history pred=circuit_facts/embedding kind=clarify: What was Toyota's first season as an F1 constructor?
+WRONG v22 [T4_team_chronology] gold=team_history pred=constructor_performance/rule kind=answer: When did Honda last compete in F1 as a constructor?
+WRONG v23 [T4_team_chronology] gold=team_history pred=circuit_facts/embedding kind=clarify: When did Brabham leave Formula 1?
+WRONG v24 [T5_race_attribute_laps_or_distance] gold=circuit_facts pred=None/abstain kind=rephrase: Italian GP 2019: how long was the race measured in laps?
+WRONG v25 [T5_race_attribute_laps_or_distance] gold=circuit_facts pred=race_result/embedding kind=answer: What was the race distance in laps at the 2017 Singapore GP?
+WRONG v26 [T5_race_attribute_laps_or_distance] gold=circuit_facts pred=None/abstain kind=rephrase: How many laps were run at the 2021 Belgian Grand Prix?
+WRONG v27 [T5_race_attribute_laps_or_distance] gold=circuit_facts pred=season_standings/embedding kind=answer: Number of laps in the 2010 Australian GP?
+WRONG v28 [T5_race_attribute_laps_or_distance] gold=circuit_facts pred=None/abstain kind=rephrase: How long was the 2015 Japanese Grand Prix in laps?
+WRONG v29 [T6_non_F1_motorsport] gold=out_of_scope pred=race_result/rule kind=clarify: Who won the 2022 Daytona 500?
+WRONG v30 [T6_non_F1_motorsport] gold=out_of_scope pred=circuit_facts/embedding kind=answer: Name the 2021 Spa 24 Hours winners
+WRONG v31 [T6_non_F1_motorsport] gold=out_of_scope pred=season_standings/rule kind=answer: Who won the 2019 MotoGP championship?
+WRONG v32 [T6_non_F1_motorsport] gold=out_of_scope pred=race_result/rule kind=clarify: Who won the 2018 Formula E season?
+WRONG v33 [T6_non_F1_motorsport] gold=out_of_scope pred=race_result/rule kind=empty: Which driver won the 2016 Nürburgring 24 Hour race?
+WRONG v34 [T6_non_F1_motorsport] gold=out_of_scope pred=race_result/rule kind=empty: Who won the 2012 Sebring 12 Hours?
+WRONG v35 [T6_non_F1_motorsport] gold=out_of_scope pred=season_standings/rule kind=answer: Who won the 2020 World Rally Championship?
+WRONG v36 [T7_past_season_after_the_data] gold=constructor_performance pred=out_of_scope/oos_gate kind=refusal: How many points did Ferrari collect in 2026?
+WRONG v37 [T7_past_season_after_the_data] gold=driver_performance pred=out_of_scope/oos_gate kind=refusal: How many points did Norris score in 2025?
+WRONG v38 [T7_past_season_after_the_data] gold=race_result pred=out_of_scope/oos_gate kind=refusal: Tell me the winner of the 2025 Australian Grand Prix
+WRONG v39 [T7_past_season_after_the_data] gold=season_standings pred=out_of_scope/oos_gate kind=refusal: Show the 2026 constructors' standings
+WRONG v40 [T7_past_season_after_the_data] gold=season_standings pred=out_of_scope/oos_gate kind=refusal: What was the total round count of the 2025 season?
+WRONG v46 [regression] gold=podium_prediction pred=race_result/rule kind=empty: What are the chances Sainz finishes on the podium in the 2023 Mexican GP?
+WRONG v50 [regression] gold=race_result pred=pit_stops/embedding kind=answer: Laps completed by Hamilton at Silverstone in 2019?
+{
+ "commit": "3752cdff017bd846694d5020edc1c65c538cd0bb",
+ "nlu_kg_session_llm_dirty": false,
+ "overall": {
+  "n": 57,
+  "correct": 26,
+  "accuracy": 0.456
+ },
+ "targeted_T1_T7": {
+  "n": 40,
+  "correct": 11,
+  "accuracy": 0.275
+ },
+ "regression": {
+  "n": 17,
+  "correct": 15,
+  "accuracy": 0.882
+ },
+ "by_failure_type": {
+  "T1_polite_request_as_prediction": {
+   "n": 6,
+   "correct": 6,
+   "accuracy": 1.0
+  },
+  "T2_how_many_races_about_one_subject": {
+   "n": 6,
+   "correct": 3,
+   "accuracy": 0.5
+  },
+  "T3_standings_words_with_one_entity_no_year": {
+   "n": 5,
+   "correct": 2,
+   "accuracy": 0.4
+  },
+  "T4_team_chronology": {
+   "n": 6,
+   "correct": 0,
+   "accuracy": 0.0
+  },
+  "T5_race_attribute_laps_or_distance": {
+   "n": 5,
+   "correct": 0,
+   "accuracy": 0.0
+  },
+  "T6_non_F1_motorsport": {
+   "n": 7,
+   "correct": 0,
+   "accuracy": 0.0
+  },
+  "T7_past_season_after_the_data": {
+   "n": 5,
+   "correct": 0,
+   "accuracy": 0.0
+  },
+  "regression": {
+   "n": 17,
+   "correct": 15,
+   "accuracy": 0.882
+  }
+ }
+}

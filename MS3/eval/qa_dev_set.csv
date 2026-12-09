@@ -1,0 +1,58 @@
+id,question,intent,failure_type
+v01,Could you list the front row for the 2019 Italian Grand Prix?,qualifying_grid,T1_polite_request_as_prediction
+v02,Can you show me the pole sitters of the 2012 season?,qualifying_grid,T1_polite_request_as_prediction
+v03,Would you tell me who won the 2008 Brazilian GP?,race_result,T1_polite_request_as_prediction
+v04,Can you give me Alonso's career win total?,driver_performance,T1_polite_request_as_prediction
+v05,Can you list the fastest pit stops at the 2021 Hungarian Grand Prix?,pit_stops,T1_polite_request_as_prediction
+v06,Could you name the top five finishers of the 2016 Spanish GP?,race_result,T1_polite_request_as_prediction
+v07,How many races did Vettel win at Suzuka?,driver_performance,T2_how_many_races_about_one_subject
+v08,How many races did Ferrari win in 2004?,constructor_performance,T2_how_many_races_about_one_subject
+v09,Over his career how many races did Kimi Räikkönen line up for?,driver_performance,T2_how_many_races_about_one_subject
+v10,In how many races did Rosberg take the win during his career?,driver_performance,T2_how_many_races_about_one_subject
+v11,How many races did Webber finish on the podium in 2010?,driver_performance,T2_how_many_races_about_one_subject
+v12,How many Grands Prix has Verstappen won at Spa?,driver_performance,T2_how_many_races_about_one_subject
+v13,Across its history what is the highest place McLaren has reached in the teams' standings?,constructor_performance,T3_standings_words_with_one_entity_no_year
+v14,What is Ferrari's highest championship position ever?,constructor_performance,T3_standings_words_with_one_entity_no_year
+v15,What was Hamilton's best championship finish?,driver_performance,T3_standings_words_with_one_entity_no_year
+v16,How many championship points has Alonso scored in total?,driver_performance,T3_standings_words_with_one_entity_no_year
+v17,How many constructors' titles has Red Bull won?,constructor_performance,T3_standings_words_with_one_entity_no_year
+v18,When did Haas make its Formula 1 debut?,team_history,T4_team_chronology
+v19,Which season marked McLaren's first appearance on the grid?,team_history,T4_team_chronology
+v20,When did Alpine start competing in F1?,team_history,T4_team_chronology
+v21,What was Toyota's first season as an F1 constructor?,team_history,T4_team_chronology
+v22,When did Honda last compete in F1 as a constructor?,team_history,T4_team_chronology
+v23,When did Brabham leave Formula 1?,team_history,T4_team_chronology
+v24,Italian GP 2019: how long was the race measured in laps?,circuit_facts,T5_race_attribute_laps_or_distance
+v25,What was the race distance in laps at the 2017 Singapore GP?,circuit_facts,T5_race_attribute_laps_or_distance
+v26,How many laps were run at the 2021 Belgian Grand Prix?,circuit_facts,T5_race_attribute_laps_or_distance
+v27,Number of laps in the 2010 Australian GP?,circuit_facts,T5_race_attribute_laps_or_distance
+v28,How long was the 2015 Japanese Grand Prix in laps?,circuit_facts,T5_race_attribute_laps_or_distance
+v29,Who won the 2022 Daytona 500?,out_of_scope,T6_non_F1_motorsport
+v30,Name the 2021 Spa 24 Hours winners,out_of_scope,T6_non_F1_motorsport
+v31,Who won the 2019 MotoGP championship?,out_of_scope,T6_non_F1_motorsport
+v32,Who won the 2018 Formula E season?,out_of_scope,T6_non_F1_motorsport
+v33,Which driver won the 2016 Nürburgring 24 Hour race?,out_of_scope,T6_non_F1_motorsport
+v34,Who won the 2012 Sebring 12 Hours?,out_of_scope,T6_non_F1_motorsport
+v35,Who won the 2020 World Rally Championship?,out_of_scope,T6_non_F1_motorsport
+v36,How many points did Ferrari collect in 2026?,constructor_performance,T7_past_season_after_the_data
+v37,How many points did Norris score in 2025?,driver_performance,T7_past_season_after_the_data
+v38,Tell me the winner of the 2025 Australian Grand Prix,race_result,T7_past_season_after_the_data
+v39,Show the 2026 constructors' standings,season_standings,T7_past_season_after_the_data
+v40,What was the total round count of the 2025 season?,season_standings,T7_past_season_after_the_data
+v41,Which driver took the chequered flag at the 2011 Canadian Grand Prix?,race_result,regression
+v42,Name the 2015 constructors' champions,season_standings,regression
+v43,How many Grands Prix has Interlagos been host to?,circuit_facts,regression
+v44,Number of rounds in the 1999 championship?,season_standings,regression
+v45,What was Mercedes' win count in 2016?,constructor_performance,regression
+v46,What are the chances Sainz finishes on the podium in the 2023 Mexican GP?,podium_prediction,regression
+v47,Could you predict whether Russell gets a podium at the 2022 Dutch Grand Prix?,podium_prediction,regression
+v48,Who is going to be champion in 2035?,out_of_scope,regression
+v49,Will Verstappen win the 2025 title?,out_of_scope,regression
+v50,Laps completed by Hamilton at Silverstone in 2019?,race_result,regression
+v51,Which team did Alonso drive for in 2006?,team_history,regression
+v52,Compare Senna and Prost in 1989,head_to_head,regression
+v53,Who started from pole in the 2017 Spanish GP?,qualifying_grid,regression
+v54,What was the fastest pit stop at the 2019 German GP?,pit_stops,regression
+v55,Who finished second at the 2014 Hungarian GP?,race_result,regression
+v56,What is Ferrari's reliability record between 2010 and 2015?,constructor_performance,regression
+v57,Who are Ferrari's drivers in 2018?,team_history,regression
