@@ -22,7 +22,7 @@ One Neo4j knowledge graph (the Milestone 2 graph, schema unchanged, read only) s
    The intent is chosen by the hybrid classifier (`nlu/hybrid.py`): the rule-based classifier decides when its evidence is clear, the
    embedding classifier decides otherwise, and "out of scope" is only ever decided by a rule gate. The session (`session/pipeline.py`) keeps the
    entity cache, handles follow-ups, asks clarifying questions and writes the turn log.
-2. *Retrieval.* `plan(intent, slots)` picks one or more of 24 parameterised Cypher templates (`kg/templates.py`). Templates get IDs, never names;
+2. *Retrieval.* `plan(intent, slots)` picks one or more of 27 parameterised Cypher templates (`kg/templates.py`). Templates get IDs, never names;
    user text is never concatenated into Cypher; each ends with LIMIT or an aggregation and returns named columns. No rows means the message
    "The knowledge graph has no data for that question." and the model is not called.
 3. *LLM layer.* The prompt has a persona (Gridlytics analyst), a context (question, intent, entities, rows with scope notes) and a task
@@ -52,11 +52,11 @@ questions per intent. "Result" is the first row the matching template returned w
 | constructor_performance | constructor (optional years) | `constructor_stats` | How reliable was Williams between 2014 and 2021? | 320 entries, 266 classified, reliability 0.831, 16 podiums |
 | head_to_head | two drivers (optional team) | `h2h_teammates`, fallback `h2h_any` | Who finished ahead more often, Norris or Ricciardo at McLaren? | 44 shared races, Norris ahead 32, Ricciardo 12 |
 | race_result | race (Grand Prix or circuit + year), optional driver | `race_result`, `race_fastest_lap` | Who won the 2019 German Grand Prix? | winner Max Verstappen (Red Bull, grid 2), top 10 listed |
-| circuit_facts | circuit | `circuit_info`, `circuit_winners` | Tell me about the Monza circuit. | Autodromo Nazionale di Monza, Monza, Italy, 74 races held 1950-2024; top winners listed |
+| circuit_facts | circuit; or race (Grand Prix or circuit + year) for laps | `circuit_info`, `circuit_winners`, `race_laps` | Tell me about the Monza circuit. | Autodromo Nazionale di Monza, Monza, Italy, 74 races held 1950-2024; top winners listed |
 | qualifying_grid | race, or driver, or season | `quali_race`, `grid_gains`, `quali_driver`, `quali_season_poles` | Which driver gained the most places from the grid at Monza in 2021? | Valtteri Bottas, grid 19, finish 3, 16 places gained |
-| pit_stops | race, or driver (+ years) | `pit_race`, `pit_driver` | What was the fastest pit stop at the 2023 Qatar Grand Prix? | Oscar Piastri, 27.489 s (3 stops) |
+| pit_stops | race, or driver or team (+ years) | `pit_race`, `pit_driver`, `pit_average` | What was the fastest pit stop at the 2023 Qatar Grand Prix? | Oscar Piastri, 27.489 s (3 stops) |
 | season_standings | one season | `season_drivers` or `season_constructors`, `season_summary` | Who led the 2021 championship? | Max Verstappen 388.5 points, 10 wins; Lewis Hamilton 385.5, 8 wins |
-| team_history | driver, team, or two seasons | `driver_teams`, `team_lineup`, `team_changes` | Which drivers changed teams between 2020 and 2021? | 6 drivers, for example Esteban Ocon (Renault to Alpine), Sergio Perez (Racing Point to Red Bull) |
+| team_history | driver, team, or two seasons | `driver_teams`, `team_lineup`, `team_seasons`, `team_changes` | Which drivers changed teams between 2020 and 2021? | 6 drivers, for example Esteban Ocon (Renault to Alpine), Sergio Perez (Racing Point to Red Bull) |
 | podium_prediction | driver + race (grid, qualifying position optional) | no retrieval; hand-off to the prediction path | Predict Norris at the 2024 Miami Grand Prix | prediction view opens for Lando Norris, 2024 Miami Grand Prix, grid and qualifying filled with defaults |
 | out_of_scope | none | none | What is Max Verstappen's salary? | "I don't have the knowledge to answer that." no trace |
 
@@ -356,6 +356,9 @@ Per question: `eval/results/spec_examples/summary.md`.
 Dev spec examples (`eval/spec_examples.csv`, 36 rows), same checker for both runs: **29/36 before, 34/36 after** (34 new phrasings: 29/34 to 33/34). Failing after: s21 and w12. The pass rule for out-of-scope rows was added to the checker for the holdout; the dev set has no out-of-scope row, so rescoring the "before" run under the new rule gives the same 29/36. Holdout (`eval/spec_examples_holdout.csv`, 25 new phrasings, committed before the fix and run once afterwards): **25/25 pass**, and **21/21 excluding h22 to h25** (Super Bowl, La Liga, NBA Finals, Wimbledon), because the sports fix was written for the same kind of question; results in `eval/results/spec_examples_run3/` (dev) and `eval/results/spec_examples_holdout_run3/`.
 The 87-row intent set (rule 94.3 %, embedding 79.3 %, hybrid 96.6 %; `eval/results/sprint_nlu_test/`) and the dev QA set (56/57; `eval/results/sprint_qa_dev/`) are unchanged by the fix. The QA test set was not re-run: **run2 stays the official result** and no official number in this report changed. The dev and holdout gains are on question types the fix was written for; the 87-row set contains no country-name or other-sports question, so it cannot show them.
 
+**Post-evaluation templates (10 Dec).** Three templates were added in `kg/` (plus one condition in `session/pipeline.py`; `nlu/` and `llm/` are unchanged), so the library goes from 24 to 27: `race_laps` (circuit_facts: the laps completed by the winner of one race, with the winner and the race time), `pit_average` (pit_stops: the average pit-lane time in seconds of a driver or a team, optionally for years and a circuit; the 481 stops of 120 s or more in the data are left out of the average and counted, the median covers all stops, data from 2011) and `team_seasons` (team_history: the first and last season of a constructor name, with the number of seasons and races; early-engine variants such as McLaren-Ford are listed separately). Gold rows were recomputed with pandas from the raw CSVs and compared with the graph over every case of each kind: **1125/1125** races, **663/663** driver, team and circuit cases and **212/212** constructors, 0 mismatches (`eval/new_templates_check.py`, `eval/results/new_templates/`). The 12 phrasings of `eval/spec_examples_templates.csv` (4 per template) pass 12/12; we wrote them while planning, so this is a fit check, not an independent test. The regression is unchanged: 87-row intent set rule 94.3 %, embedding 79.3 %, hybrid 96.6 % with every prediction identical, qa_dev 56/57, spec examples 34/36, app_check 203/0, session_script 33/0 (three new cases), llm_script 57/0, prediction_check 29/0.
+The three templates cover the QA test set gold gaps q15 (laps), q22 (average stop time) and q28 (first season of a team), which were chosen knowing that set, so they are **not scored there**: the QA test set was not re-run and **run2 stays the official result**. Re-running `qa_eval` on this code can give different answers for those items; to reproduce run2 exactly, use the tag `ms3-working`. Limits: `docs/limitations.md` item 33; protocol amendment A9.
+
 ---
 
 ## 9. Improvements
@@ -384,7 +387,7 @@ Each entry is an issue found during the work and what was done about it.
 - A non-F1 question phrased like a result ("Who won the Premier League in 2019?") is read as a race question and answered with a question back, not refused. The generic pattern "<number> hours" also refuses any F1 question containing it.
 - Places named as a country ("Hungary 2021") are not read as a Grand Prix; "starts second" is not read as a grid position.
 
-**Retrieval.** Some natural questions have no template: a constructor's best championship finish, average pit-stop time over a season, team chronology (debut, return), race length in laps, a pole count compared across drivers.
+**Retrieval.** Some natural questions have no template: a constructor's best championship finish, a pole count compared across drivers, laps led, the length of a track. (Race length in laps, average pit-stop time and a team's first and last season were added on 10 Dec, after the evaluation: section 8.)
 The assistant then answers with the nearest template's rows or says so; the gold-gap items (7 of 40) measure this.
 
 **Language models.** Four free-tier models were compared, on 17 scored items and 24 answered turns: one item is 5.9 points, so small differences are not evidence. Hosted models can change behind the same id; the committed cache fixes the answers used here.

@@ -40,7 +40,7 @@
   <rect x="514" y="100" width="230" height="190" class="box"/>
   <text x="528" y="124" class="hd">2. Retrieval</text>
   <text x="528" y="146" class="tx">plan(intent, slots) → templates</text>
-  <text x="528" y="162" class="sm">24 parameterised Cypher templates,</text>
+  <text x="528" y="162" class="sm">27 parameterised Cypher templates,</text>
   <text x="528" y="176" class="sm">IDs as parameters, LIMIT or</text>
   <text x="528" y="190" class="sm">aggregation, named columns</text>
   <text x="528" y="214" class="tx">Empty result → "no data"</text>

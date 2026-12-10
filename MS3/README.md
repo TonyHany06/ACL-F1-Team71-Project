@@ -99,7 +99,7 @@ MS3/
   app.py                    Streamlit app (chat view and prediction view)
   nlu/                      entities.py, gazetteer.py (names -> graph IDs), intents.py (rules + examples), intent_embed.py,
                             hybrid.py (deployed intent pipeline), followup.py, intent_params.json
-  kg/                       db.py (Neo4j), templates.py (24 Cypher templates), retrieval.py (plan, run, subgraph)
+  kg/                       db.py (Neo4j), templates.py (27 Cypher templates), retrieval.py (plan, run, subgraph)
   session/                  pipeline.py (cache, follow-ups, clarification, hand-off), logger.py (JSONL turn log)
   llm/                      clients.py (OpenAI-compatible client), prompts.py (persona, context, task, few-shot), answer.py (cache, fallback)
   prediction/               model loading and checks, validation of the form, SHAP / LIME, explanation prompt
@@ -117,7 +117,9 @@ Run everything from the `MS3` folder as `python -m eval.<script>`. Neo4j must be
 
 | Command | What it does | Output |
 |---|---|---|
-| `python -m eval.check_templates` | runs all 24 templates once | `logs/template_check.json` |
+| `python -m eval.check_templates` | runs all 27 templates once | `logs/template_check.json` |
+| `python -m eval.new_templates_check [template]` | gold check of the three templates added on 10 Dec (`race_laps`, `pit_average`, `team_seasons`): recomputed with pandas from `data/*.csv`, mismatches per template | `eval/results/new_templates/<template>.json` |
+| `python -m eval.spec_examples_check --csv eval/spec_examples_templates.csv --out DIR` | the 12 development phrasings of the three new templates | `eval/results/new_templates/phrasings_after_c` |
 | `python -m eval.intent_eval` | intent accuracy of rule / embedding / hybrid on the dev set (`--final` refuses to overwrite a final result) | `eval/results/` |
 | `python -m eval.intent_eval --test-out DIR` | the frozen 87-row intent test set (before/after of step 7d) | `eval/results/run2/nlu_test_*` |
 | `python -m eval.qa_eval --no-llm --out DIR` | QA test set (40 items) without a model: intent, entity, behaviour, direct-reading correctness | `eval/results/run1_baseline/qa`, `run2/qa` |

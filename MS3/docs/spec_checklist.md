@@ -39,7 +39,7 @@ Update at the end of every step.
 ## 2 Graph retrieval layer
 | Spec sentence | Where | Status |
 |---|---|---|
-| "Support at least 10 question types (intents), with at least one in each row of the table" | 9 retrieval intents + prediction + OOS = 11; `kg/retrieval.py: plan` | done (24 templates in `kg/templates.py`: 21 question + 3 pre_*; all ran: `logs/template_check.json`) |
+| "Support at least 10 question types (intents), with at least one in each row of the table" | 9 retrieval intents + prediction + OOS = 11; `kg/retrieval.py: plan` | done (27 templates in `kg/templates.py`: 24 question + 3 pre_*; all ran: `logs/template_check.json`) |
 | "At least three types must cross two or more hops" | driver_stats, constructor_stats, h2h, circuit_winners ... | partial (claimed in handoff notes; not re-verified here) |
 | "At least two types must take more than one entity." | h2h, driver_stats (circuit + years), race_result with driver | partial (same) |
 | "At least six of the ten must be new relative to the five Milestone 2 verification queries." | only constructor_stats, h2h_teammates, season_drivers, team_changes resemble MS2 | partial (same) |
