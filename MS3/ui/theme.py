@@ -80,8 +80,27 @@ CSS = """
   margin-right: 0.5rem; vertical-align: middle; color: #FFFFFF; font-family: var(--gl-display); font-weight: 700; font-style: italic; font-size: 0.95rem; line-height: 1;}
 .gl-badge-A {background: #E10600;}
 .gl-badge-B {background: #15151E;}
+[data-testid="stSidebar"] {position: relative; background-color: #15151E;
+  background-image: repeating-linear-gradient(45deg, #1B1B25 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, #1B1B25 0 1px, transparent 1px 4px);}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"], [data-testid="stSidebar"] [data-testid="stSidebarHeader"] {background: transparent;}
+[data-testid="stSidebar"]::after {content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 8px; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, #E10600 0 14px, #FFFFFF 14px 28px);}
+[data-testid="stSidebar"] [data-testid="stHeading"] h1, [data-testid="stSidebar"] [data-testid="stHeading"] h2,
+[data-testid="stSidebar"] [data-testid="stHeading"] h3 {color: #FFFFFF;}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p, [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] strong,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p, [data-testid="stSidebar"] [data-testid="stRadio"] label,
+[data-testid="stSidebar"] [data-testid="stRadio"] label p, [data-testid="stSidebar"] [data-testid="stCheckbox"] label {color: #E6E6EC;}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"], [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {color: #9A9AA5;}
+[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {border-color: #9A9AA5;}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div {background-color: #FFFFFF; color: #15151E; border: 1px solid #9A9AA5;}
+[data-testid="stSidebar"] [data-testid="stButton"] button {background-color: #FFFFFF; color: #15151E; border: 1px solid #FFFFFF;}
+[data-testid="stSidebar"] [data-testid="stButton"] button p {color: #15151E;}
+[data-testid="stSidebar"] [data-testid="stButton"] button:hover {border-color: #E10600; color: #E10600;}
+[data-testid="stSidebar"] [data-testid="stButton"] button:hover p {color: #E10600;}
+[data-testid="stSidebarCollapseButton"] button, [data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"] {color: #E6E6EC;}
 </style>
 """
+
 
 
 
