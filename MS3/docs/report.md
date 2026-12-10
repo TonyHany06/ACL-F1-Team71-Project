@@ -352,6 +352,10 @@ Real examples.
 w12 "Compare Senna and Prost as teammates at McLaren" resolves "Senna" to Bruno Senna (the only Senna active since 2010) and returns "no data" instead of asking; s26 "Hungary 2021" is not read as a Grand Prix.
 Per question: `eval/results/spec_examples/summary.md`.
 
+**Post-evaluation fix (10 Dec).** Three general changes in `nlu/` only (nothing in `kg/`, `session/`, `llm/`, `prediction/` or `app.py`): (1) when the rule leads by only one point and the embedding's top score is at least 0.7 with a margin of at least 0.05 over the second intent, the hybrid follows the embedding (0.7 and 0.05 were chosen by a sweep on the dev sets; the override never goes to or from `out_of_scope`, so similarity alone still cannot refuse); (2) a country name is read as a Grand Prix when exactly one race of that country fits the single year given ("Hungary 2021" yes; "Italy 2020" and "USA 2022" no, because several races fit); (3) other sports and leagues (football leagues, NBA, NFL, tennis, cricket and similar) are refused as out of scope.
+Dev spec examples (`eval/spec_examples.csv`, 36 rows), same checker for both runs: **29/36 before, 34/36 after** (34 new phrasings: 29/34 to 33/34). Failing after: s21 and w12. The pass rule for out-of-scope rows was added to the checker for the holdout; the dev set has no out-of-scope row, so rescoring the "before" run under the new rule gives the same 29/36. Holdout (`eval/spec_examples_holdout.csv`, 25 new phrasings, committed before the fix and run once afterwards): **25/25 pass**, and **21/21 excluding h22 to h25** (Super Bowl, La Liga, NBA Finals, Wimbledon), because the sports fix was written for the same kind of question; results in `eval/results/spec_examples_run3/` (dev) and `eval/results/spec_examples_holdout_run3/`.
+The 87-row intent set (rule 94.3 %, embedding 79.3 %, hybrid 96.6 %; `eval/results/sprint_nlu_test/`) and the dev QA set (56/57; `eval/results/sprint_qa_dev/`) are unchanged by the fix. The QA test set was not re-run: **run2 stays the official result** and no official number in this report changed. The dev and holdout gains are on question types the fix was written for; the 87-row set contains no country-name or other-sports question, so it cannot show them.
+
 ---
 
 ## 9. Improvements
@@ -374,7 +378,7 @@ Each entry is an issue found during the work and what was done about it.
 
 **Intent and entities**
 
-- Seven of 36 spec-example questions fail (section 8). The hybrid trusts a one-point rule lead built from generic words over a confident embedding; a stricter threshold or evidence-weighted rules would need a new dev set.
+- Two of 36 spec-example questions still fail after the 10 Dec fix (s21, w12; section 8); before it, seven failed. Originally the hybrid trusted a one-point rule lead built from generic words over a confident embedding; the fix added an embedding override tuned on the dev sets only.
 - A surname that fits several drivers is resolved silently when only one was active since 2010 ("Senna" becomes Bruno Senna). The specification asks to ask; the other driver's era could be used.
 - Polite requests can be read as prediction questions (T1: seen once on the test set, q19; not reproduced on any dev row and not fixed). A fictional driver is read as a season question (q40). A team name that is also several drivers' surname ("Brabham") is asked about as a driver.
 - A non-F1 question phrased like a result ("Who won the Premier League in 2019?") is read as a race question and answered with a question back, not refused. The generic pattern "<number> hours" also refuses any F1 question containing it.

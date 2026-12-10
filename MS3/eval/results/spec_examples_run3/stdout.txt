@@ -1,0 +1,77 @@
+commit af5d3a8b01e5aef31e6dd41509db36bf3a09d4ae
+overlap s01: 0.62 (qa_dev_set.csv)
+overlap s02: 0.56 (spec_examples_holdout.csv)
+overlap s03: 0.57 (qa_dev_set.csv)
+overlap s04: 0.59 (qa_test_set.csv)
+overlap s05: 0.53 (intent_test_set.csv)
+overlap s06: 0.53 (qualitative_questions.csv)
+overlap s07: 0.51 (intent_test_set.csv)
+overlap s08: 0.66 (intent_dev_set.csv)
+overlap s09: 0.66 (qualitative_questions.csv)
+overlap s10: 0.58 (qualitative_questions.csv)
+overlap s11: 0.68 (qualitative_questions.csv)
+overlap s12: 0.60 (spec_examples_holdout.csv)
+overlap s13: 0.73 (qa_dev_set.csv)
+overlap s14: 0.71 (intent_test_set.csv)
+overlap s15: 0.59 (spec_examples_holdout.csv)
+overlap s16: 0.62 (spec_examples_holdout.csv)
+overlap s17: 0.72 (qualitative_questions.csv)
+overlap s18: 0.62 (intent_test_set.csv)
+overlap s19: 0.52 (qa_dev_set.csv)
+overlap s20: 0.74 (qa_test_set.csv)
+overlap s21: 0.61 (spec_examples_holdout.csv)
+overlap s22: 0.64 (qa_test_set.csv)
+overlap s23: 0.69 (qa_test_set.csv)
+overlap s24: 0.65 (intent_dev_set.csv)
+overlap s25: 0.51 (intent_dev_set.csv)
+overlap s26: 0.56 (intent_test_set.csv)
+overlap s27: 0.67 (qa_test_set.csv)
+overlap s28: 0.64 (qa_test_set.csv)
+overlap s29: 0.56 (intent_test_set.csv)
+overlap s30: 0.71 (intent_test_set.csv)
+overlap s31: 0.64 (qa_dev_set.csv)
+overlap s32: 0.67 (spec_examples_holdout.csv)
+overlap s33: 0.72 (qualitative_questions.csv)
+overlap s34: 0.66 (intent_dev_set.csv)
+overlap w12: 1.00 (qualitative_questions.csv)
+overlap w19: 1.00 (qualitative_questions.csv)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 3999.75it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+s01  PASS  answer   driver_performance       driver_stats                 rows=[1]  What were Max Verstappen's points and win count in 2022?
+s02  PASS  answer   driver_performance       driver_stats                 rows=[1]  Tell me Charles Leclerc's wins and total points for 2019.
+s03  PASS  answer   driver_performance       driver_stats                 rows=[1]  What is Lewis Hamilton's total number of podiums?
+s04  PASS  answer   driver_performance       driver_stats                 rows=[1]  Count Fernando Alonso's career podium finishes.
+s05  PASS  answer   driver_performance       driver_stats                 rows=[1]  Mean finishing place for Verstappen at the Japanese circuit, Suzuka?
+s06  PASS  answer   driver_performance       driver_stats                 rows=[1]  Typical result of Sebastian Vettel at Monza: what is his mean finish?
+s07  PASS  answer   constructor_performance  constructor_stats            rows=[1]  What did Ferrari end 2018 with in the constructors' table, points-wise?
+s08  PASS  answer   constructor_performance  constructor_stats            rows=[1]  What was McLaren's points total in 2012?
+s09  PASS  answer   constructor_performance  constructor_stats            rows=[1]  How often did Ferrari's cars reach the flag between 2005 and 2010?
+s10  PASS  answer   constructor_performance  constructor_stats            rows=[1]  Give me the reliability record of Mercedes from 2015 to 2020.
+s11  PASS  answer   head_to_head             h2h_teammates                rows=[1]  Which of Hamilton and Rosberg finished ahead more often as Mercedes teammates?
+s12  PASS  answer   head_to_head             h2h_teammates                rows=[1]  Between Vettel and Webber at Red Bull who beat the other more often in races?
+s13  PASS  answer   race_result              race_result                  rows=[10]  Name the podium of the 2012 Brazilian Grand Prix.
+s14  PASS  answer   race_result              race_result                  rows=[10]  Which driver crossed the line first in Singapore in 2017?
+s15  PASS  answer   circuit_facts            circuit_info;circuit_winners rows=[1, 5]  What is the number of championship races run at Spa?
+s16  PASS  answer   circuit_facts            circuit_info;circuit_winners rows=[1, 5]  How many races took place at the Hungaroring?
+s17  PASS  answer   circuit_facts            circuit_info;circuit_winners rows=[1, 5]  In which city and country is the Suzuka circuit?
+s18  PASS  answer   circuit_facts            circuit_info;circuit_winners rows=[1, 5]  Where exactly is the Albert Park track?
+s19  PASS  answer   qualifying_grid          quali_season_poles           rows=[3]  Top pole-sitter of 2015, who was it?
+s20  PASS  answer   qualifying_grid          quali_driver                 rows=[1]  How many pole positions did Lewis Hamilton have in 2018?
+s21  FAIL  clarify  None                                                  rows=[]  At the 2018 Austrian Grand Prix, whose finish was furthest ahead of his grid slot?
+s22  PASS  answer   qualifying_grid          grid_gains;quali_race        rows=[5, 10]  Who gained the most positions compared with their grid slot at the 2012 Belgian Grand Prix?
+s23  PASS  answer   qualifying_grid          quali_driver                 rows=[1]  How many times did Charles Leclerc get into Q3 in 2021?
+s24  PASS  answer   qualifying_grid          quali_driver                 rows=[1]  In how many qualifying sessions did Lando Norris make Q3 in 2022?
+s25  PASS  answer   pit_stops                pit_race                     rows=[10]  Fastest stop in the pits during Bahrain 2022, and who made it?
+s26  PASS  answer   pit_stops                pit_race                     rows=[10]  Hungary 2021: shortest time spent in the pit lane?
+s27  PASS  answer   pit_stops                pit_driver                   rows=[1]  On average how many pit stops did Lewis Hamilton make per race in 2019?
+s28  PASS  answer   pit_stops                pit_driver                   rows=[1]  How many stops per race did Max Verstappen average in 2021?
+s29  PASS  answer   season_standings         season_drivers;season_summary rows=[10, 1]  Which driver topped the 2017 points table at the end of the season?
+s30  PASS  answer   season_standings         season_drivers;season_summary rows=[10, 1]  Who was world champion in 2008 on points?
+s31  PASS  answer   season_standings         season_drivers;season_summary rows=[10, 1]  How many different drivers raced in 2010?
+s32  PASS  answer   season_standings         season_drivers;season_summary rows=[10, 1]  List the drivers who took part in the 2015 season.
+s33  PASS  answer   team_history             team_changes                 rows=[5]  Which drivers switched teams from 2016 to 2017?
+s34  PASS  answer   team_history             team_changes                 rows=[7]  Who moved to a different constructor between 2018 and 2019?
+w12  FAIL  empty    head_to_head             h2h_any                      rows=[0]  Compare Senna and Prost as teammates at McLaren.
+w19  PASS  answer   circuit_facts            circuit_info;circuit_winners rows=[1, 5]  Which driver has the most victories at Interlagos?
+
+spec types (s01-s34): 33/34 pass; w12/w19: 1/2 pass

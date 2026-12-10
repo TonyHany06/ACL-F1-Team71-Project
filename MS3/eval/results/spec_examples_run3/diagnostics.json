@@ -1,0 +1,2423 @@
+{
+ "s01": {
+  "question": "What were Max Verstappen's points and win count in 2022?",
+  "entities": {
+   "drivers": [
+    "Max Verstappen"
+   ],
+   "seasons": "2022"
+  },
+  "slots": {
+   "driver_id": 830,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2022,
+   "year_to": 2022,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "driver_performance",
+    3
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "driver_performance",
+    0.8511664867401123
+   ],
+   [
+    "season_standings",
+    0.8028903603553772
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Max Verstappen",
+     "races": 22,
+     "points": 433.0,
+     "wins": 15,
+     "podiums": 17,
+     "starts_from_pole": 7,
+     "avg_finish_position": 3.5,
+     "best_finish": 1,
+     "first_season": 2022,
+     "last_season": 2022,
+     "circuit": "all circuits"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (totals for one driver, optionally limited to a season range and/or one circuit.)\n• driver: Max Verstappen; races: 22; points: 433; wins: 15; podiums: 17; starts from pole: 7; avg finish position: 3.5; best finish: 1; first season: 2022; last season: 2022; circuit: all circuits\nScope: Counts come from race results only (no sprint races). A win is position 1, a podium is position 1-3. Points are summed race-result points and can differ from official championship totals (dropped scores before 1991, shared drives). avg_finish_position uses the classified finishing order including retirements."
+ },
+ "s02": {
+  "question": "Tell me Charles Leclerc's wins and total points for 2019.",
+  "entities": {
+   "drivers": [
+    "Charles Leclerc"
+   ],
+   "seasons": "2019"
+  },
+  "slots": {
+   "driver_id": 844,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2019,
+   "year_to": 2019,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "driver_performance",
+    4
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "driver_performance",
+    0.8186161518096924
+   ],
+   [
+    "season_standings",
+    0.7897353172302246
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Charles Leclerc",
+     "races": 21,
+     "points": 264.0,
+     "wins": 2,
+     "podiums": 10,
+     "starts_from_pole": 7,
+     "avg_finish_position": 5.57,
+     "best_finish": 1,
+     "first_season": 2019,
+     "last_season": 2019,
+     "circuit": "all circuits"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (totals for one driver, optionally limited to a season range and/or one circuit.)\n• driver: Charles Leclerc; races: 21; points: 264; wins: 2; podiums: 10; starts from pole: 7; avg finish position: 5.57; best finish: 1; first season: 2019; last season: 2019; circuit: all circuits\nScope: Counts come from race results only (no sprint races). A win is position 1, a podium is position 1-3. Points are summed race-result points and can differ from official championship totals (dropped scores before 1991, shared drives). avg_finish_position uses the classified finishing order including retirements."
+ },
+ "s03": {
+  "question": "What is Lewis Hamilton's total number of podiums?",
+  "entities": {
+   "drivers": [
+    "Lewis Hamilton"
+   ]
+  },
+  "slots": {
+   "driver_id": 1,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "driver_performance",
+    4
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "driver_performance",
+    0.8144726157188416
+   ],
+   [
+    "podium_prediction",
+    0.7550761699676514
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Lewis Hamilton",
+     "races": 356,
+     "points": 4820.5,
+     "wins": 105,
+     "podiums": 202,
+     "starts_from_pole": 104,
+     "avg_finish_position": 5.02,
+     "best_finish": 1,
+     "first_season": 2007,
+     "last_season": 2024,
+     "circuit": "all circuits"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (totals for one driver, optionally limited to a season range and/or one circuit.)\n• driver: Lewis Hamilton; races: 356; points: 4820.5; wins: 105; podiums: 202; starts from pole: 104; avg finish position: 5.02; best finish: 1; first season: 2007; last season: 2024; circuit: all circuits\nScope: Counts come from race results only (no sprint races). A win is position 1, a podium is position 1-3. Points are summed race-result points and can differ from official championship totals (dropped scores before 1991, shared drives). avg_finish_position uses the classified finishing order including retirements."
+ },
+ "s04": {
+  "question": "Count Fernando Alonso's career podium finishes.",
+  "entities": {
+   "drivers": [
+    "Fernando Alonso"
+   ]
+  },
+  "slots": {
+   "driver_id": 4,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "driver_performance",
+    4
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "driver_performance",
+    0.7362701892852783
+   ],
+   [
+    "podium_prediction",
+    0.7186762094497681
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Fernando Alonso",
+     "races": 404,
+     "points": 2329.0,
+     "wins": 32,
+     "podiums": 106,
+     "starts_from_pole": 22,
+     "avg_finish_position": 8.49,
+     "best_finish": 1,
+     "first_season": 2001,
+     "last_season": 2024,
+     "circuit": "all circuits"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (totals for one driver, optionally limited to a season range and/or one circuit.)\n• driver: Fernando Alonso; races: 404; points: 2329; wins: 32; podiums: 106; starts from pole: 22; avg finish position: 8.49; best finish: 1; first season: 2001; last season: 2024; circuit: all circuits\nScope: Counts come from race results only (no sprint races). A win is position 1, a podium is position 1-3. Points are summed race-result points and can differ from official championship totals (dropped scores before 1991, shared drives). avg_finish_position uses the classified finishing order including retirements."
+ },
+ "s05": {
+  "question": "Mean finishing place for Verstappen at the Japanese circuit, Suzuka?",
+  "entities": {
+   "drivers": [
+    "Max Verstappen"
+   ],
+   "circuit": "Suzuka Circuit"
+  },
+  "slots": {
+   "driver_id": 830,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": 22,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "driver_performance",
+    4
+   ],
+   [
+    "circuit_facts",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "driver_performance",
+    0.6950059533119202
+   ],
+   [
+    "race_result",
+    0.5206812024116516
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Max Verstappen",
+     "races": 8,
+     "points": 130.0,
+     "wins": 3,
+     "podiums": 6,
+     "starts_from_pole": 3,
+     "avg_finish_position": 4.63,
+     "best_finish": 1,
+     "first_season": 2015,
+     "last_season": 2024,
+     "circuit": "Suzuka Circuit"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (totals for one driver, optionally limited to a season range and/or one circuit.)\n• driver: Max Verstappen; races: 8; points: 130; wins: 3; podiums: 6; starts from pole: 3; avg finish position: 4.63; best finish: 1; first season: 2015; last season: 2024; circuit: Suzuka Circuit\nScope: Counts come from race results only (no sprint races). A win is position 1, a podium is position 1-3. Points are summed race-result points and can differ from official championship totals (dropped scores before 1991, shared drives). avg_finish_position uses the classified finishing order including retirements."
+ },
+ "s06": {
+  "question": "Typical result of Sebastian Vettel at Monza: what is his mean finish?",
+  "entities": {
+   "drivers": [
+    "Sebastian Vettel"
+   ],
+   "circuit": "Autodromo Nazionale di Monza"
+  },
+  "slots": {
+   "driver_id": 20,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": 14,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "driver_performance",
+    6
+   ],
+   [
+    "race_result",
+    3
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "driver_performance",
+    0.8082175254821777
+   ],
+   [
+    "head_to_head",
+    0.7029039859771729
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Sebastian Vettel",
+     "races": 16,
+     "points": 141.0,
+     "wins": 3,
+     "podiums": 6,
+     "starts_from_pole": 3,
+     "avg_finish_position": 8.63,
+     "best_finish": 1,
+     "first_season": 2007,
+     "last_season": 2022,
+     "circuit": "Autodromo Nazionale di Monza"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (totals for one driver, optionally limited to a season range and/or one circuit.)\n• driver: Sebastian Vettel; races: 16; points: 141; wins: 3; podiums: 6; starts from pole: 3; avg finish position: 8.63; best finish: 1; first season: 2007; last season: 2022; circuit: Autodromo Nazionale di Monza\nScope: Counts come from race results only (no sprint races). A win is position 1, a podium is position 1-3. Points are summed race-result points and can differ from official championship totals (dropped scores before 1991, shared drives). avg_finish_position uses the classified finishing order including retirements."
+ },
+ "s07": {
+  "question": "What did Ferrari end 2018 with in the constructors' table, points-wise?",
+  "entities": {
+   "constructor": "Ferrari",
+   "seasons": "2018"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": 6,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2018,
+   "year_to": 2018,
+   "team_scope": true,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "season_standings",
+    4
+   ],
+   [
+    "constructor_performance",
+    3
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "constructor_performance",
+    0.7291245460510254
+   ],
+   [
+    "season_standings",
+    0.6395092010498047
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "constructor": "Ferrari",
+     "races": 21,
+     "entries": 42,
+     "points": 571.0,
+     "wins": 6,
+     "podiums": 24,
+     "classified": 37,
+     "reliability": 0.881,
+     "first_season": 2018,
+     "last_season": 2018
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (totals and reliability for one constructor over a season range.)\n• constructor: Ferrari; races: 21; entries: 42; points: 571; wins: 6; podiums: 24; classified: 37; reliability: 0.881; first season: 2018; last season: 2018\nScope: One entry = one car in one race. Reliability = share of entries that were classified (status 'Finished' or '+N Laps'), the same rule as Milestone 2. Points are summed race-result points (no sprints) and can differ from official constructor championship totals."
+ },
+ "s08": {
+  "question": "What was McLaren's points total in 2012?",
+  "entities": {
+   "constructor": "McLaren",
+   "seasons": "2012"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": 1,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2012,
+   "year_to": 2012,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "constructor_performance",
+    3
+   ],
+   [
+    "driver_performance",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "constructor_performance",
+    0.8700603246688843
+   ],
+   [
+    "season_standings",
+    0.7295365929603577
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "constructor": "McLaren",
+     "races": 20,
+     "entries": 40,
+     "points": 378.0,
+     "wins": 7,
+     "podiums": 13,
+     "classified": 30,
+     "reliability": 0.75,
+     "first_season": 2012,
+     "last_season": 2012
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (totals and reliability for one constructor over a season range.)\n• constructor: McLaren; races: 20; entries: 40; points: 378; wins: 7; podiums: 13; classified: 30; reliability: 0.75; first season: 2012; last season: 2012\nScope: One entry = one car in one race. Reliability = share of entries that were classified (status 'Finished' or '+N Laps'), the same rule as Milestone 2. Points are summed race-result points (no sprints) and can differ from official constructor championship totals."
+ },
+ "s09": {
+  "question": "How often did Ferrari's cars reach the flag between 2005 and 2010?",
+  "entities": {
+   "constructor": "Ferrari",
+   "seasons": "2005–2010"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": 6,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2005,
+   "year_to": 2010,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "constructor_performance",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "constructor_performance",
+    0.704850435256958
+   ],
+   [
+    "team_history",
+    0.6453121900558472
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "constructor": "Ferrari",
+     "races": 108,
+     "entries": 216,
+     "points": 1143.0,
+     "wins": 33,
+     "podiums": 90,
+     "classified": 182,
+     "reliability": 0.843,
+     "first_season": 2005,
+     "last_season": 2010
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (totals and reliability for one constructor over a season range.)\n• constructor: Ferrari; races: 108; entries: 216; points: 1143; wins: 33; podiums: 90; classified: 182; reliability: 0.843; first season: 2005; last season: 2010\nScope: One entry = one car in one race. Reliability = share of entries that were classified (status 'Finished' or '+N Laps'), the same rule as Milestone 2. Points are summed race-result points (no sprints) and can differ from official constructor championship totals."
+ },
+ "s10": {
+  "question": "Give me the reliability record of Mercedes from 2015 to 2020.",
+  "entities": {
+   "constructor": "Mercedes",
+   "seasons": "2015–2020"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": 131,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2015,
+   "year_to": 2020,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "constructor_performance",
+    6
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "constructor_performance",
+    0.7466297149658203
+   ],
+   [
+    "season_standings",
+    0.5132510662078857
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "constructor": "Mercedes",
+     "races": 119,
+     "entries": 238,
+     "points": 4103.0,
+     "wins": 86,
+     "podiums": 173,
+     "classified": 226,
+     "reliability": 0.95,
+     "first_season": 2015,
+     "last_season": 2020
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (totals and reliability for one constructor over a season range.)\n• constructor: Mercedes; races: 119; entries: 238; points: 4103; wins: 86; podiums: 173; classified: 226; reliability: 0.95; first season: 2015; last season: 2020\nScope: One entry = one car in one race. Reliability = share of entries that were classified (status 'Finished' or '+N Laps'), the same rule as Milestone 2. Points are summed race-result points (no sprints) and can differ from official constructor championship totals."
+ },
+ "s11": {
+  "question": "Which of Hamilton and Rosberg finished ahead more often as Mercedes teammates?",
+  "entities": {
+   "drivers": [
+    "Lewis Hamilton",
+    "Nico Rosberg"
+   ],
+   "constructor": "Mercedes"
+  },
+  "slots": {
+   "driver_id": 1,
+   "driver2_id": 3,
+   "constructor_id": 131,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "head_to_head",
+    8
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "head_to_head",
+    0.9169988632202148
+   ],
+   [
+    "team_history",
+    0.664148211479187
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver_a": "Lewis Hamilton",
+     "driver_b": "Nico Rosberg",
+     "team": "Mercedes",
+     "shared_races": 78,
+     "driver_a_finished_ahead": 45,
+     "driver_b_finished_ahead": 33,
+     "driver_a_points": 1334.0,
+     "driver_b_points": 1195.0,
+     "first_season": 2013,
+     "last_season": 2016
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (two drivers in the races where they drove for the same constructor.)\n• driver a: Lewis Hamilton; driver b: Nico Rosberg; team: Mercedes; shared races: 78; driver a finished ahead: 45; driver b finished ahead: 33; driver a points: 1334; driver b points: 1195; first season: 2013; last season: 2016\nScope: Only races both drivers started for the same constructor. 'Finished ahead' compares the classified finishing order (positionOrder), so retirements count as finishing behind. The subgraph shows the 3 most recent shared races only."
+ },
+ "s12": {
+  "question": "Between Vettel and Webber at Red Bull who beat the other more often in races?",
+  "entities": {
+   "drivers": [
+    "Sebastian Vettel",
+    "Mark Webber"
+   ],
+   "constructor": "Red Bull"
+  },
+  "slots": {
+   "driver_id": 20,
+   "driver2_id": 17,
+   "constructor_id": 9,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "head_to_head",
+    5
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "head_to_head",
+    0.8184059262275696
+   ],
+   [
+    "circuit_facts",
+    0.6787853240966797
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver_a": "Sebastian Vettel",
+     "driver_b": "Mark Webber",
+     "team": "Red Bull",
+     "shared_races": 94,
+     "driver_a_finished_ahead": 67,
+     "driver_b_finished_ahead": 27,
+     "driver_a_points": 1410.0,
+     "driver_b_points": 947.5,
+     "first_season": 2009,
+     "last_season": 2013
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (two drivers in the races where they drove for the same constructor.)\n• driver a: Sebastian Vettel; driver b: Mark Webber; team: Red Bull; shared races: 94; driver a finished ahead: 67; driver b finished ahead: 27; driver a points: 1410; driver b points: 947.5; first season: 2009; last season: 2013\nScope: Only races both drivers started for the same constructor. 'Finished ahead' compares the classified finishing order (positionOrder), so retirements count as finishing behind. The subgraph shows the 3 most recent shared races only."
+ },
+ "s13": {
+  "question": "Name the podium of the 2012 Brazilian Grand Prix.",
+  "entities": {
+   "grand_prix": "Brazilian Grand Prix",
+   "seasons": "2012"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": 879,
+   "year_from": 2012,
+   "year_to": 2012,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "race_result",
+    5
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "race_result",
+    0.9105774164199829
+   ],
+   [
+    "podium_prediction",
+    0.786984920501709
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "season": 2012,
+     "race": "Brazilian Grand Prix",
+     "date": "2012-11-25",
+     "circuit": "Autódromo José Carlos Pace",
+     "finish_order": 1,
+     "position": "1",
+     "driver": "Jenson Button",
+     "constructor": "McLaren",
+     "grid": 2,
+     "points": 25.0,
+     "status": "Finished",
+     "fastest_lap_lap": 37,
+     "fastest_lap_rank": 2,
+     "fastest_lap_time": "1:18.108",
+     "fastest_lap_speed": 198.601
+    },
+    {
+     "season": 2012,
+     "race": "Brazilian Grand Prix",
+     "date": "2012-11-25",
+     "circuit": "Autódromo José Carlos Pace",
+     "finish_order": 2,
+     "position": "2",
+     "driver": "Fernando Alonso",
+     "constructor": "Ferrari",
+     "grid": 7,
+     "points": 18.0,
+     "status": "Finished",
+     "fastest_lap_lap": 36,
+     "fastest_lap_rank": 4,
+     "fastest_lap_time": "1:18.623",
+     "fastest_lap_speed": 197.301
+    },
+    {
+     "season": 2012,
+     "race": "Brazilian Grand Prix",
+     "date": "2012-11-25",
+     "circuit": "Autódromo José Carlos Pace",
+     "finish_order": 3,
+     "position": "3",
+     "driver": "Felipe Massa",
+     "constructor": "Ferrari",
+     "grid": 5,
+     "points": 15.0,
+     "status": "Finished",
+     "fastest_lap_lap": 37,
+     "fastest_lap_rank": 5,
+     "fastest_lap_time": "1:18.879",
+     "fastest_lap_speed": 196.66
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (finishing order of one race (top 10), or one driver's result in it.)\n• season: 2012; race: Brazilian Grand Prix; date: 2012-11-25; circuit: Autódromo José Carlos Pace; finish order: 1; position: 1; driver: Jenson Button; constructor: McLaren; grid: 2; points: 25; status: Finished; fastest lap lap: 37; fastest lap rank: 2; fastest lap time: 1:18.108; fastest lap speed: 198.601\n• season: 2012; race: Brazilian Grand Prix; date: 2012-11-25; circuit: Autódromo José Carlos Pace; finish order: 2; position: 2; driver: Fernando Alonso; constructor: Ferrari; grid: 7; points: 18; status: Finished; fastest lap lap: 36; fastest lap rank: 4; fastest lap time: 1:18.623; fastest lap speed: 197.301\n• season: 2012; race: Brazilian Grand Prix; date: 2012-11-25; circuit: Autódromo José Carlos Pace; finish order: 3; position: 3; driver: Felipe Massa; constructor: Ferrari; grid: 5; points: 15; status: Finished; fastest lap lap: 37; fastest lap rank: 5; fastest lap time: 1:18.879; fastest lap speed: 196.66\n• season: 2012; race: Brazilian Grand Prix; date: 2012-11-25; circuit: Autódromo José Carlos Pace; finish order: 4; position: 4; driver: Mark Webber; constructor: Red Bull; grid: 3; points: 12; status: Finished; fastest lap lap: 39; fastest lap rank: 6; fastest lap time: 1:18.903; fastest lap speed: 196.6\n• season: 2012; race: Brazilian Grand Prix; date: 2012-11-25; circuit: Autódromo José Carlos Pace; finish order: 5; position: 5; driver: Nico Hülkenberg; constructor: Force India; grid: 6; points: 10; status: Finished; fastest lap lap: 38; fastest lap rank: 3; fastest lap time: 1:18.210; fastest lap speed: 198.342\n• season: 2012; race: Brazilian Grand Prix; date: 2012-11-25; circuit: Autódromo José Carlos Pace; finish order: 6; position: 6; driver: Sebastian Vettel; constructor: Red Bull; grid: 4; points: 8; status: Finished; fastest lap lap: 36; fastest lap rank: 9; fastest lap time: 1:19.090; fastest lap speed: 196.136\n• season: 2012; race: Brazilian Grand Prix; date: 2012-11-25; circuit: Autódromo José Carlos Pace; finish order: 7; position: 7; driver: Michael Schumacher; constructor: Mercedes; grid: 13; points: 6; status: Finished; fastest lap lap: 37; fastest lap rank: 15; fastest lap time: 1:20.158; fastest lap speed: 193.522\n• season: 2012; race: Brazilian Grand Prix; date: 2012-11-25; circuit: Autódromo José Carlos Pace; finish order: 8; position: 8; driver: Jean-Éric Vergne; constructor: Toro Rosso; grid: 17; points: 4; status: Finished; fastest lap lap: 39; fastest lap rank: 8; fastest lap time: 1:18.983; fastest lap speed: 196.401\n• season: 2012; race: Brazilian Grand Prix; date: 2012-11-25; circuit: Autódromo José Carlos Pace; finish order: 9; position: 9; driver: Kamui Kobayashi; constructor: Sauber; grid: 14; points: 2; status: Finished; fastest lap lap: 35; fastest lap rank: 7; fastest lap time: 1:18.973; fastest lap speed: 196.426\n• season: 2012; race: Brazilian Grand Prix; date: 2012-11-25; circuit: Autódromo José Carlos Pace; finish order: 10; position: 10; driver: Kimi Räikkönen; constructor: Lotus F1; grid: 8; points: 1; status: +1 Lap; fastest lap lap: 34; fastest lap rank: 13; fastest lap time: 1:19.444; fastest lap speed: 195.262\nScope: Race-result data only. position 'R' means retired, 'D' disqualified, 'W' withdrew, 'N' not classified. grid 0 means the car started from the pit lane or had no grid slot. fastest_lap_* columns (the lap on which the driver's fastest lap was set, its rank among all drivers, time and average speed in km/h) exist from 2004 onwards and are empty before; rank 1 = the race's fastest lap; rank 0 means the driver has no recorded fastest lap."
+ },
+ "s14": {
+  "question": "Which driver crossed the line first in Singapore in 2017?",
+  "entities": {
+   "grand_prix": "Singapore Grand Prix",
+   "seasons": "2017"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": 982,
+   "year_from": 2017,
+   "year_to": 2017,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "race_result",
+    5
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "race_result",
+    0.7679401636123657
+   ],
+   [
+    "pit_stops",
+    0.7524574398994446
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "season": 2017,
+     "race": "Singapore Grand Prix",
+     "date": "2017-09-17",
+     "circuit": "Marina Bay Street Circuit",
+     "finish_order": 1,
+     "position": "1",
+     "driver": "Lewis Hamilton",
+     "constructor": "Mercedes",
+     "grid": 5,
+     "points": 25.0,
+     "status": "Finished",
+     "fastest_lap_lap": 55,
+     "fastest_lap_rank": 1,
+     "fastest_lap_time": "1:45.008",
+     "fastest_lap_speed": 173.643
+    },
+    {
+     "season": 2017,
+     "race": "Singapore Grand Prix",
+     "date": "2017-09-17",
+     "circuit": "Marina Bay Street Circuit",
+     "finish_order": 2,
+     "position": "2",
+     "driver": "Daniel Ricciardo",
+     "constructor": "Red Bull",
+     "grid": 3,
+     "points": 18.0,
+     "status": "Finished",
+     "fastest_lap_lap": 57,
+     "fastest_lap_rank": 2,
+     "fastest_lap_time": "1:45.301",
+     "fastest_lap_speed": 173.16
+    },
+    {
+     "season": 2017,
+     "race": "Singapore Grand Prix",
+     "date": "2017-09-17",
+     "circuit": "Marina Bay Street Circuit",
+     "finish_order": 3,
+     "position": "3",
+     "driver": "Valtteri Bottas",
+     "constructor": "Mercedes",
+     "grid": 6,
+     "points": 15.0,
+     "status": "Finished",
+     "fastest_lap_lap": 54,
+     "fastest_lap_rank": 3,
+     "fastest_lap_time": "1:45.405",
+     "fastest_lap_speed": 172.989
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (finishing order of one race (top 10), or one driver's result in it.)\n• season: 2017; race: Singapore Grand Prix; date: 2017-09-17; circuit: Marina Bay Street Circuit; finish order: 1; position: 1; driver: Lewis Hamilton; constructor: Mercedes; grid: 5; points: 25; status: Finished; fastest lap lap: 55; fastest lap rank: 1; fastest lap time: 1:45.008; fastest lap speed: 173.643\n• season: 2017; race: Singapore Grand Prix; date: 2017-09-17; circuit: Marina Bay Street Circuit; finish order: 2; position: 2; driver: Daniel Ricciardo; constructor: Red Bull; grid: 3; points: 18; status: Finished; fastest lap lap: 57; fastest lap rank: 2; fastest lap time: 1:45.301; fastest lap speed: 173.16\n• season: 2017; race: Singapore Grand Prix; date: 2017-09-17; circuit: Marina Bay Street Circuit; finish order: 3; position: 3; driver: Valtteri Bottas; constructor: Mercedes; grid: 6; points: 15; status: Finished; fastest lap lap: 54; fastest lap rank: 3; fastest lap time: 1:45.405; fastest lap speed: 172.989\n• season: 2017; race: Singapore Grand Prix; date: 2017-09-17; circuit: Marina Bay Street Circuit; finish order: 4; position: 4; driver: Carlos Sainz; constructor: Toro Rosso; grid: 10; points: 12; status: Finished; fastest lap lap: 52; fastest lap rank: 4; fastest lap time: 1:46.537; fastest lap speed: 171.151\n• season: 2017; race: Singapore Grand Prix; date: 2017-09-17; circuit: Marina Bay Street Circuit; finish order: 5; position: 5; driver: Sergio Pérez; constructor: Force India; grid: 12; points: 10; status: Finished; fastest lap lap: 52; fastest lap rank: 7; fastest lap time: 1:46.731; fastest lap speed: 170.84\n• season: 2017; race: Singapore Grand Prix; date: 2017-09-17; circuit: Marina Bay Street Circuit; finish order: 6; position: 6; driver: Jolyon Palmer; constructor: Renault; grid: 11; points: 8; status: Finished; fastest lap lap: 52; fastest lap rank: 5; fastest lap time: 1:46.722; fastest lap speed: 170.855\n• season: 2017; race: Singapore Grand Prix; date: 2017-09-17; circuit: Marina Bay Street Circuit; finish order: 7; position: 7; driver: Stoffel Vandoorne; constructor: McLaren; grid: 9; points: 6; status: Finished; fastest lap lap: 57; fastest lap rank: 6; fastest lap time: 1:46.722; fastest lap speed: 170.855\n• season: 2017; race: Singapore Grand Prix; date: 2017-09-17; circuit: Marina Bay Street Circuit; finish order: 8; position: 8; driver: Lance Stroll; constructor: Williams; grid: 18; points: 4; status: Finished; fastest lap lap: 55; fastest lap rank: 9; fastest lap time: 1:47.512; fastest lap speed: 169.599\n• season: 2017; race: Singapore Grand Prix; date: 2017-09-17; circuit: Marina Bay Street Circuit; finish order: 9; position: 9; driver: Romain Grosjean; constructor: Haas F1 Team; grid: 15; points: 2; status: Finished; fastest lap lap: 54; fastest lap rank: 11; fastest lap time: 1:47.637; fastest lap speed: 169.402\n• season: 2017; race: Singapore Grand Prix; date: 2017-09-17; circuit: Marina Bay Street Circuit; finish order: 10; position: 10; driver: Esteban Ocon; constructor: Force India; grid: 14; points: 1; status: Finished; fastest lap lap: 52; fastest lap rank: 12; fastest lap time: 1:47.677; fastest lap speed: 169.339\nScope: Race-result data only. position 'R' means retired, 'D' disqualified, 'W' withdrew, 'N' not classified. grid 0 means the car started from the pit lane or had no grid slot. fastest_lap_* columns (the lap on which the driver's fastest lap was set, its rank among all drivers, time and average speed in km/h) exist from 2004 onwards and are empty before; rank 1 = the race's fastest lap; rank 0 means the driver has no recorded fastest lap."
+ },
+ "s15": {
+  "question": "What is the number of championship races run at Spa?",
+  "entities": {
+   "circuit": "Circuit de Spa-Francorchamps"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": 13,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "season_standings",
+    3
+   ],
+   [
+    "circuit_facts",
+    2
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "circuit_facts",
+    0.8146891593933105
+   ],
+   [
+    "pit_stops",
+    0.5607346892356873
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "circuit": "Circuit de Spa-Francorchamps",
+     "location": "Spa",
+     "country": "Belgium",
+     "races_held": 57,
+     "first_season": 1950,
+     "last_season": 2024,
+     "grand_prix_names": [
+      "Belgian Grand Prix"
+     ]
+    }
+   ],
+   [
+    {
+     "circuit": "Circuit de Spa-Francorchamps",
+     "driver": "Michael Schumacher",
+     "wins": 6,
+     "last_win": 2002
+    },
+    {
+     "circuit": "Circuit de Spa-Francorchamps",
+     "driver": "Lewis Hamilton",
+     "wins": 5,
+     "last_win": 2024
+    },
+    {
+     "circuit": "Circuit de Spa-Francorchamps",
+     "driver": "Ayrton Senna",
+     "wins": 5,
+     "last_win": 1991
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (location and race history of one circuit.)\n• circuit: Circuit de Spa-Francorchamps; location: Spa; country: Belgium; races held: 57; first season: 1950; last season: 2024; grand prix names: Belgian Grand Prix\nScope: Counts World Championship races in the dataset (1950-2024) held at this circuit.\n\nFrom the knowledge graph (drivers with the most wins at one circuit.)\n• circuit: Circuit de Spa-Francorchamps; driver: Michael Schumacher; wins: 6; last win: 2002\n• circuit: Circuit de Spa-Francorchamps; driver: Lewis Hamilton; wins: 5; last win: 2024\n• circuit: Circuit de Spa-Francorchamps; driver: Ayrton Senna; wins: 5; last win: 1991\n• circuit: Circuit de Spa-Francorchamps; driver: Kimi Räikkönen; wins: 4; last win: 2009\n• circuit: Circuit de Spa-Francorchamps; driver: Jim Clark; wins: 4; last win: 1965\nScope: Top 5 winners at the circuit. The subgraph shows the 5 most recent wins there."
+ },
+ "s16": {
+  "question": "How many races took place at the Hungaroring?",
+  "entities": {
+   "circuit": "Hungaroring"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": 11,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "circuit_facts",
+    6
+   ],
+   [
+    "season_standings",
+    3
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "circuit_facts",
+    0.9449606537818909
+   ],
+   [
+    "pit_stops",
+    0.6643668413162231
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "circuit": "Hungaroring",
+     "location": "Budapest",
+     "country": "Hungary",
+     "races_held": 39,
+     "first_season": 1986,
+     "last_season": 2024,
+     "grand_prix_names": [
+      "Hungarian Grand Prix"
+     ]
+    }
+   ],
+   [
+    {
+     "circuit": "Hungaroring",
+     "driver": "Lewis Hamilton",
+     "wins": 8,
+     "last_win": 2020
+    },
+    {
+     "circuit": "Hungaroring",
+     "driver": "Michael Schumacher",
+     "wins": 4,
+     "last_win": 2004
+    },
+    {
+     "circuit": "Hungaroring",
+     "driver": "Ayrton Senna",
+     "wins": 3,
+     "last_win": 1992
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (location and race history of one circuit.)\n• circuit: Hungaroring; location: Budapest; country: Hungary; races held: 39; first season: 1986; last season: 2024; grand prix names: Hungarian Grand Prix\nScope: Counts World Championship races in the dataset (1950-2024) held at this circuit.\n\nFrom the knowledge graph (drivers with the most wins at one circuit.)\n• circuit: Hungaroring; driver: Lewis Hamilton; wins: 8; last win: 2020\n• circuit: Hungaroring; driver: Michael Schumacher; wins: 4; last win: 2004\n• circuit: Hungaroring; driver: Ayrton Senna; wins: 3; last win: 1992\n• circuit: Hungaroring; driver: Max Verstappen; wins: 2; last win: 2023\n• circuit: Hungaroring; driver: Sebastian Vettel; wins: 2; last win: 2017\nScope: Top 5 winners at the circuit. The subgraph shows the 5 most recent wins there."
+ },
+ "s17": {
+  "question": "In which city and country is the Suzuka circuit?",
+  "entities": {
+   "circuit": "Suzuka Circuit"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": 22,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "circuit_facts",
+    6
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "circuit_facts",
+    0.9416590929031372
+   ],
+   [
+    "qualifying_grid",
+    0.46878424286842346
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "circuit": "Suzuka Circuit",
+     "location": "Suzuka",
+     "country": "Japan",
+     "races_held": 34,
+     "first_season": 1987,
+     "last_season": 2024,
+     "grand_prix_names": [
+      "Japanese Grand Prix"
+     ]
+    }
+   ],
+   [
+    {
+     "circuit": "Suzuka Circuit",
+     "driver": "Michael Schumacher",
+     "wins": 6,
+     "last_win": 2004
+    },
+    {
+     "circuit": "Suzuka Circuit",
+     "driver": "Lewis Hamilton",
+     "wins": 4,
+     "last_win": 2018
+    },
+    {
+     "circuit": "Suzuka Circuit",
+     "driver": "Sebastian Vettel",
+     "wins": 4,
+     "last_win": 2013
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (location and race history of one circuit.)\n• circuit: Suzuka Circuit; location: Suzuka; country: Japan; races held: 34; first season: 1987; last season: 2024; grand prix names: Japanese Grand Prix\nScope: Counts World Championship races in the dataset (1950-2024) held at this circuit.\n\nFrom the knowledge graph (drivers with the most wins at one circuit.)\n• circuit: Suzuka Circuit; driver: Michael Schumacher; wins: 6; last win: 2004\n• circuit: Suzuka Circuit; driver: Lewis Hamilton; wins: 4; last win: 2018\n• circuit: Suzuka Circuit; driver: Sebastian Vettel; wins: 4; last win: 2013\n• circuit: Suzuka Circuit; driver: Max Verstappen; wins: 3; last win: 2024\n• circuit: Suzuka Circuit; driver: Mika Häkkinen; wins: 2; last win: 1999\nScope: Top 5 winners at the circuit. The subgraph shows the 5 most recent wins there."
+ },
+ "s18": {
+  "question": "Where exactly is the Albert Park track?",
+  "entities": {
+   "circuit": "Albert Park Grand Prix Circuit"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": 1,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "circuit_facts",
+    3
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "circuit_facts",
+    0.7671942710876465
+   ],
+   [
+    "race_result",
+    0.41043174266815186
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "circuit": "Albert Park Grand Prix Circuit",
+     "location": "Melbourne",
+     "country": "Australia",
+     "races_held": 27,
+     "first_season": 1996,
+     "last_season": 2024,
+     "grand_prix_names": [
+      "Australian Grand Prix"
+     ]
+    }
+   ],
+   [
+    {
+     "circuit": "Albert Park Grand Prix Circuit",
+     "driver": "Michael Schumacher",
+     "wins": 4,
+     "last_win": 2004
+    },
+    {
+     "circuit": "Albert Park Grand Prix Circuit",
+     "driver": "Sebastian Vettel",
+     "wins": 3,
+     "last_win": 2018
+    },
+    {
+     "circuit": "Albert Park Grand Prix Circuit",
+     "driver": "Jenson Button",
+     "wins": 3,
+     "last_win": 2012
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (location and race history of one circuit.)\n• circuit: Albert Park Grand Prix Circuit; location: Melbourne; country: Australia; races held: 27; first season: 1996; last season: 2024; grand prix names: Australian Grand Prix\nScope: Counts World Championship races in the dataset (1950-2024) held at this circuit.\n\nFrom the knowledge graph (drivers with the most wins at one circuit.)\n• circuit: Albert Park Grand Prix Circuit; driver: Michael Schumacher; wins: 4; last win: 2004\n• circuit: Albert Park Grand Prix Circuit; driver: Sebastian Vettel; wins: 3; last win: 2018\n• circuit: Albert Park Grand Prix Circuit; driver: Jenson Button; wins: 3; last win: 2012\n• circuit: Albert Park Grand Prix Circuit; driver: Nico Rosberg; wins: 2; last win: 2016\n• circuit: Albert Park Grand Prix Circuit; driver: Lewis Hamilton; wins: 2; last win: 2015\nScope: Top 5 winners at the circuit. The subgraph shows the 5 most recent wins there."
+ },
+ "s19": {
+  "question": "Top pole-sitter of 2015, who was it?",
+  "entities": {
+   "seasons": "2015"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2015,
+   "year_to": 2015,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "qualifying_grid",
+    7
+   ],
+   [
+    "season_standings",
+    2
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "qualifying_grid",
+    0.634303092956543
+   ],
+   [
+    "podium_prediction",
+    0.5536090135574341
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Lewis Hamilton",
+     "poles": 11,
+     "first_season": 2015,
+     "last_season": 2015
+    },
+    {
+     "driver": "Nico Rosberg",
+     "poles": 7,
+     "first_season": 2015,
+     "last_season": 2015
+    },
+    {
+     "driver": "Sebastian Vettel",
+     "poles": 1,
+     "first_season": 2015,
+     "last_season": 2015
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (drivers with the most pole positions in a season range.)\n• driver: Lewis Hamilton; poles: 11; first season: 2015; last season: 2015\n• driver: Nico Rosberg; poles: 7; first season: 2015; last season: 2015\n• driver: Sebastian Vettel; poles: 1; first season: 2015; last season: 2015\nScope: Pole = qualifying position 1 in the qualifying table (1994 onwards); grid penalties are not applied."
+ },
+ "s20": {
+  "question": "How many pole positions did Lewis Hamilton have in 2018?",
+  "entities": {
+   "drivers": [
+    "Lewis Hamilton"
+   ],
+   "seasons": "2018"
+  },
+  "slots": {
+   "driver_id": 1,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2018,
+   "year_to": 2018,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "qualifying_grid",
+    7
+   ],
+   [
+    "driver_performance",
+    3
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "qualifying_grid",
+    0.9914128184318542
+   ],
+   [
+    "driver_performance",
+    0.7528951168060303
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Lewis Hamilton",
+     "sessions": 21,
+     "poles": 11,
+     "q3_appearances": 20,
+     "avg_qualifying_position": 2.48,
+     "best_qualifying": 1,
+     "first_season": 2018,
+     "last_season": 2018
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (one driver's qualifying record: poles, Q3 appearances, average qualifying position.)\n• driver: Lewis Hamilton; sessions: 21; poles: 11; q3 appearances: 20; avg qualifying position: 2.48; best qualifying: 1; first season: 2018; last season: 2018\nScope: From the qualifying table (1994 onwards). A pole = qualifying position 1 (grid penalties not applied). Q3 exists from 2006; a Q3 appearance = a recorded Q3 time."
+ },
+ "s21": {
+  "question": "At the 2018 Austrian Grand Prix, whose finish was furthest ahead of his grid slot?",
+  "entities": {},
+  "slots": null,
+  "rule_scores_top3": [
+   [
+    "qualifying_grid",
+    2
+   ],
+   [
+    "head_to_head",
+    2
+   ],
+   [
+    "race_result",
+    2
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "race_result",
+    0.6905102133750916
+   ],
+   [
+    "qualifying_grid",
+    0.6825124025344849
+   ]
+  ],
+  "first_rows": [],
+  "answer": "Which driver do you mean?"
+ },
+ "s22": {
+  "question": "Who gained the most positions compared with their grid slot at the 2012 Belgian Grand Prix?",
+  "entities": {
+   "grand_prix": "Belgian Grand Prix",
+   "seasons": "2012"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": 871,
+   "year_from": 2012,
+   "year_to": 2012,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "qualifying_grid",
+    8
+   ],
+   [
+    "head_to_head",
+    3
+   ],
+   [
+    "race_result",
+    2
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "qualifying_grid",
+    0.8122700452804565
+   ],
+   [
+    "race_result",
+    0.6731664538383484
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "season": 2012,
+     "race": "Belgian Grand Prix",
+     "driver": "Nico Rosberg",
+     "grid": 23,
+     "finish": 11,
+     "places_gained": 12
+    },
+    {
+     "season": 2012,
+     "race": "Belgian Grand Prix",
+     "driver": "Felipe Massa",
+     "grid": 14,
+     "finish": 5,
+     "places_gained": 9
+    },
+    {
+     "season": 2012,
+     "race": "Belgian Grand Prix",
+     "driver": "Sebastian Vettel",
+     "grid": 10,
+     "finish": 2,
+     "places_gained": 8
+    }
+   ],
+   [
+    {
+     "season": 2012,
+     "race": "Belgian Grand Prix",
+     "qualifying_position": 1,
+     "driver": "Jenson Button",
+     "constructor": "McLaren",
+     "q1": "1:49.250",
+     "q2": "1:47.654",
+     "q3": "1:47.573"
+    },
+    {
+     "season": 2012,
+     "race": "Belgian Grand Prix",
+     "qualifying_position": 2,
+     "driver": "Kamui Kobayashi",
+     "constructor": "Sauber",
+     "q1": "1:49.686",
+     "q2": "1:48.569",
+     "q3": "1:47.871"
+    },
+    {
+     "season": 2012,
+     "race": "Belgian Grand Prix",
+     "qualifying_position": 3,
+     "driver": "Pastor Maldonado",
+     "constructor": "Williams",
+     "q1": "1:48.993",
+     "q2": "1:48.780",
+     "q3": "1:47.893"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (places gained from the starting grid to the finish in one race.)\n• season: 2012; race: Belgian Grand Prix; driver: Nico Rosberg; grid: 23; finish: 11; places gained: 12\n• season: 2012; race: Belgian Grand Prix; driver: Felipe Massa; grid: 14; finish: 5; places gained: 9\n• season: 2012; race: Belgian Grand Prix; driver: Sebastian Vettel; grid: 10; finish: 2; places gained: 8\n• season: 2012; race: Belgian Grand Prix; driver: Nico Hülkenberg; grid: 11; finish: 4; places gained: 7\n• season: 2012; race: Belgian Grand Prix; driver: Jean-Éric Vergne; grid: 15; finish: 8; places gained: 7\nScope: Only classified finishers that started from a grid slot (grid > 0). places_gained = grid - finish.\n\nFrom the knowledge graph (qualifying order of one race (top 10), or one driver's qualifying in it.)\n• season: 2012; race: Belgian Grand Prix; qualifying position: 1; driver: Jenson Button; constructor: McLaren; q1: 1:49.250; q2: 1:47.654; q3: 1:47.573\n• season: 2012; race: Belgian Grand Prix; qualifying position: 2; driver: Kamui Kobayashi; constructor: Sauber; q1: 1:49.686; q2: 1:48.569; q3: 1:47.871\n• season: 2012; race: Belgian Grand Prix; qualifying position: 3; driver: Pastor Maldonado; constructor: Williams; q1: 1:48.993; q2: 1:48.780; q3: 1:47.893\n• season: 2012; race: Belgian Grand Prix; qualifying position: 4; driver: Kimi Räikkönen; constructor: Lotus F1; q1: 1:49.546; q2: 1:48.414; q3: 1:48.205\n• season: 2012; race: Belgian Grand Prix; qualifying position: 5; driver: Sergio Pérez; constructor: Sauber; q1: 1:49.642; q2: 1:47.980; q3: 1:48.219\n• season: 2012; race: Belgian Grand Prix; qualifying position: 6; driver: Fernando Alonso; constructor: Ferrari; q1: 1:49.401; q2: 1:48.598; q3: 1:48.313\n• season: 2012; race: Belgian Grand Prix; qualifying position: 7; driver: Mark Webber; constructor: Red Bull; q1: 1:49.859; q2: 1:48.546; q3: 1:48.392\n• season: 2012; race: Belgian Grand Prix; qualifying position: 8; driver: Lewis Hamilton; constructor: McLaren; q1: 1:49.605; q2: 1:48.563; q3: 1:48.394\n• season: 2012; race: Belgian Grand Prix; qualifying position: 9; driver: Romain Grosjean; constructor: Lotus F1; q1: 1:50.126; q2: 1:48.714; q3: 1:48.538\n• season: 2012; race: Belgian Grand Prix; qualifying position: 10; driver: Paul di Resta; constructor: Force India; q1: 1:50.033; q2: 1:48.729; q3: 1:48.890\nScope: Qualifying classification (qualifying_position 1 = pole). Qualifying data exists from 1994; Q2/Q3 sessions exist from 2006 (null before)."
+ },
+ "s23": {
+  "question": "How many times did Charles Leclerc get into Q3 in 2021?",
+  "entities": {
+   "drivers": [
+    "Charles Leclerc"
+   ],
+   "seasons": "2021"
+  },
+  "slots": {
+   "driver_id": 844,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2021,
+   "year_to": 2021,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "qualifying_grid",
+    4
+   ],
+   [
+    "driver_performance",
+    3
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "qualifying_grid",
+    0.9492539167404175
+   ],
+   [
+    "head_to_head",
+    0.6892024278640747
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Charles Leclerc",
+     "sessions": 22,
+     "poles": 2,
+     "q3_appearances": 18,
+     "avg_qualifying_position": 6.64,
+     "best_qualifying": 1,
+     "first_season": 2021,
+     "last_season": 2021
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (one driver's qualifying record: poles, Q3 appearances, average qualifying position.)\n• driver: Charles Leclerc; sessions: 22; poles: 2; q3 appearances: 18; avg qualifying position: 6.64; best qualifying: 1; first season: 2021; last season: 2021\nScope: From the qualifying table (1994 onwards). A pole = qualifying position 1 (grid penalties not applied). Q3 exists from 2006; a Q3 appearance = a recorded Q3 time."
+ },
+ "s24": {
+  "question": "In how many qualifying sessions did Lando Norris make Q3 in 2022?",
+  "entities": {
+   "drivers": [
+    "Lando Norris"
+   ],
+   "seasons": "2022"
+  },
+  "slots": {
+   "driver_id": 846,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2022,
+   "year_to": 2022,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "qualifying_grid",
+    8
+   ],
+   [
+    "driver_performance",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "qualifying_grid",
+    0.8650751113891602
+   ],
+   [
+    "driver_performance",
+    0.667365550994873
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Lando Norris",
+     "sessions": 22,
+     "poles": 0,
+     "q3_appearances": 16,
+     "avg_qualifying_position": 8.05,
+     "best_qualifying": 3,
+     "first_season": 2022,
+     "last_season": 2022
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (one driver's qualifying record: poles, Q3 appearances, average qualifying position.)\n• driver: Lando Norris; sessions: 22; poles: 0; q3 appearances: 16; avg qualifying position: 8.05; best qualifying: 3; first season: 2022; last season: 2022\nScope: From the qualifying table (1994 onwards). A pole = qualifying position 1 (grid penalties not applied). Q3 exists from 2006; a Q3 appearance = a recorded Q3 time."
+ },
+ "s25": {
+  "question": "Fastest stop in the pits during Bahrain 2022, and who made it?",
+  "entities": {
+   "circuit": "Bahrain International Circuit",
+   "grand_prix": "Bahrain Grand Prix",
+   "seasons": "2022"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": 3,
+   "race_id": 1074,
+   "year_from": 2022,
+   "year_to": 2022,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "pit_stops",
+    5
+   ],
+   [
+    "race_result",
+    2
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "pit_stops",
+    0.858505129814148
+   ],
+   [
+    "race_result",
+    0.6459906697273254
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "season": 2022,
+     "race": "Bahrain Grand Prix",
+     "driver": "Sergio Pérez",
+     "stops": 3,
+     "fastest_stop_seconds": 24.173,
+     "average_stop_seconds": 24.722
+    },
+    {
+     "season": 2022,
+     "race": "Bahrain Grand Prix",
+     "driver": "Yuki Tsunoda",
+     "stops": 3,
+     "fastest_stop_seconds": 24.188,
+     "average_stop_seconds": 24.878
+    },
+    {
+     "season": 2022,
+     "race": "Bahrain Grand Prix",
+     "driver": "Esteban Ocon",
+     "stops": 3,
+     "fastest_stop_seconds": 24.233,
+     "average_stop_seconds": 26.703
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (pit stops in one race per driver: number of stops, fastest and average stop.)\n• season: 2022; race: Bahrain Grand Prix; driver: Sergio Pérez; stops: 3; fastest stop seconds: 24.173; average stop seconds: 24.722\n• season: 2022; race: Bahrain Grand Prix; driver: Yuki Tsunoda; stops: 3; fastest stop seconds: 24.188; average stop seconds: 24.878\n• season: 2022; race: Bahrain Grand Prix; driver: Esteban Ocon; stops: 3; fastest stop seconds: 24.233; average stop seconds: 26.703\n• season: 2022; race: Bahrain Grand Prix; driver: Carlos Sainz; stops: 3; fastest stop seconds: 24.287; average stop seconds: 24.464\n• season: 2022; race: Bahrain Grand Prix; driver: Max Verstappen; stops: 3; fastest stop seconds: 24.402; average stop seconds: 24.745\n• season: 2022; race: Bahrain Grand Prix; driver: Nicholas Latifi; stops: 3; fastest stop seconds: 24.457; average stop seconds: 24.631\n• season: 2022; race: Bahrain Grand Prix; driver: Fernando Alonso; stops: 3; fastest stop seconds: 24.508; average stop seconds: 24.927\n• season: 2022; race: Bahrain Grand Prix; driver: Charles Leclerc; stops: 3; fastest stop seconds: 24.527; average stop seconds: 24.717\n• season: 2022; race: Bahrain Grand Prix; driver: Lando Norris; stops: 3; fastest stop seconds: 24.568; average stop seconds: 25.637\n• season: 2022; race: Bahrain Grand Prix; driver: Pierre Gasly; stops: 2; fastest stop seconds: 24.575; average stop seconds: 25.225\nScope: Pit-stop data exists from 2011. A stop's time is the total time in the pit lane (entry to exit), not the stationary time. Very long stops (red flags) are included in averages."
+ },
+ "s26": {
+  "question": "Hungary 2021: shortest time spent in the pit lane?",
+  "entities": {
+   "grand_prix": "Hungarian Grand Prix",
+   "seasons": "2021"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": 1062,
+   "year_from": 2021,
+   "year_to": 2021,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "pit_stops",
+    5
+   ],
+   [
+    "race_result",
+    2
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "pit_stops",
+    0.7077800631523132
+   ],
+   [
+    "race_result",
+    0.5773252844810486
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "season": 2021,
+     "race": "Hungarian Grand Prix",
+     "driver": "Max Verstappen",
+     "stops": 5,
+     "fastest_stop_seconds": 20.848,
+     "average_stop_seconds": 311.212
+    },
+    {
+     "season": 2021,
+     "race": "Hungarian Grand Prix",
+     "driver": "Kimi Räikkönen",
+     "stops": 4,
+     "fastest_stop_seconds": 21.172,
+     "average_stop_seconds": 387.731
+    },
+    {
+     "season": 2021,
+     "race": "Hungarian Grand Prix",
+     "driver": "Lewis Hamilton",
+     "stops": 4,
+     "fastest_stop_seconds": 21.208,
+     "average_stop_seconds": 378.429
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (pit stops in one race per driver: number of stops, fastest and average stop.)\n• season: 2021; race: Hungarian Grand Prix; driver: Max Verstappen; stops: 5; fastest stop seconds: 20.848; average stop seconds: 311.212\n• season: 2021; race: Hungarian Grand Prix; driver: Kimi Räikkönen; stops: 4; fastest stop seconds: 21.172; average stop seconds: 387.731\n• season: 2021; race: Hungarian Grand Prix; driver: Lewis Hamilton; stops: 4; fastest stop seconds: 21.208; average stop seconds: 378.429\n• season: 2021; race: Hungarian Grand Prix; driver: Pierre Gasly; stops: 4; fastest stop seconds: 21.295; average stop seconds: 385.073\n• season: 2021; race: Hungarian Grand Prix; driver: Fernando Alonso; stops: 3; fastest stop seconds: 21.523; average stop seconds: 504.541\n• season: 2021; race: Hungarian Grand Prix; driver: Daniel Ricciardo; stops: 3; fastest stop seconds: 21.623; average stop seconds: 504.414\n• season: 2021; race: Hungarian Grand Prix; driver: Esteban Ocon; stops: 3; fastest stop seconds: 21.642; average stop seconds: 503.785\n• season: 2021; race: Hungarian Grand Prix; driver: Yuki Tsunoda; stops: 3; fastest stop seconds: 21.819; average stop seconds: 505.396\n• season: 2021; race: Hungarian Grand Prix; driver: Antonio Giovinazzi; stops: 5; fastest stop seconds: 21.874; average stop seconds: 314.177\n• season: 2021; race: Hungarian Grand Prix; driver: Carlos Sainz; stops: 3; fastest stop seconds: 21.951; average stop seconds: 505.755\nScope: Pit-stop data exists from 2011. A stop's time is the total time in the pit lane (entry to exit), not the stationary time. Very long stops (red flags) are included in averages."
+ },
+ "s27": {
+  "question": "On average how many pit stops did Lewis Hamilton make per race in 2019?",
+  "entities": {
+   "drivers": [
+    "Lewis Hamilton"
+   ],
+   "seasons": "2019"
+  },
+  "slots": {
+   "driver_id": 1,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2019,
+   "year_to": 2019,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "pit_stops",
+    9
+   ],
+   [
+    "driver_performance",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "pit_stops",
+    0.9118069410324097
+   ],
+   [
+    "qualifying_grid",
+    0.6150014400482178
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Lewis Hamilton",
+     "races_with_stops": 21,
+     "total_stops": 34,
+     "average_stops_per_race": 1.62,
+     "fastest_stop_seconds": 19.61,
+     "first_season": 2019,
+     "last_season": 2019
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (one driver's pit stops over a season range: races with stops, total and average stops, fastest stop.)\n• driver: Lewis Hamilton; races with stops: 21; total stops: 34; average stops per race: 1.62; fastest stop seconds: 19.61; first season: 2019; last season: 2019\nScope: Pit-stop data exists from 2011. Times are total pit-lane times. Races without a recorded stop are not counted."
+ },
+ "s28": {
+  "question": "How many stops per race did Max Verstappen average in 2021?",
+  "entities": {
+   "drivers": [
+    "Max Verstappen"
+   ],
+   "seasons": "2021"
+  },
+  "slots": {
+   "driver_id": 830,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2021,
+   "year_to": 2021,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "driver_performance",
+    3
+   ],
+   [
+    "pit_stops",
+    2
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "pit_stops",
+    1.0
+   ],
+   [
+    "qualifying_grid",
+    0.7289717197418213
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Max Verstappen",
+     "races_with_stops": 20,
+     "total_stops": 43,
+     "average_stops_per_race": 2.15,
+     "fastest_stop_seconds": 17.807,
+     "first_season": 2021,
+     "last_season": 2021
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (one driver's pit stops over a season range: races with stops, total and average stops, fastest stop.)\n• driver: Max Verstappen; races with stops: 20; total stops: 43; average stops per race: 2.15; fastest stop seconds: 17.807; first season: 2021; last season: 2021\nScope: Pit-stop data exists from 2011. Times are total pit-lane times. Races without a recorded stop are not counted."
+ },
+ "s29": {
+  "question": "Which driver topped the 2017 points table at the end of the season?",
+  "entities": {
+   "seasons": "2017"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2017,
+   "year_to": 2017,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "season_standings",
+    7
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "season_standings",
+    0.8020205497741699
+   ],
+   [
+    "driver_performance",
+    0.7985568046569824
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Lewis Hamilton",
+     "points": 363.0,
+     "wins": 9,
+     "podiums": 13,
+     "races": 20
+    },
+    {
+     "driver": "Sebastian Vettel",
+     "points": 317.0,
+     "wins": 5,
+     "podiums": 13,
+     "races": 20
+    },
+    {
+     "driver": "Valtteri Bottas",
+     "points": 305.0,
+     "wins": 3,
+     "podiums": 13,
+     "races": 20
+    }
+   ],
+   [
+    {
+     "season": 2017,
+     "races": 20,
+     "drivers": 25,
+     "constructors": 10,
+     "different_winners": 5
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (driver ranking of a season by summed race points (top 10).)\n• driver: Lewis Hamilton; points: 363; wins: 9; podiums: 13; races: 20\n• driver: Sebastian Vettel; points: 317; wins: 5; podiums: 13; races: 20\n• driver: Valtteri Bottas; points: 305; wins: 3; podiums: 13; races: 20\n• driver: Kimi Räikkönen; points: 205; wins: 0; podiums: 7; races: 20\n• driver: Daniel Ricciardo; points: 200; wins: 1; podiums: 9; races: 20\n• driver: Max Verstappen; points: 168; wins: 2; podiums: 4; races: 20\n• driver: Sergio Pérez; points: 100; wins: 0; podiums: 0; races: 20\n• driver: Esteban Ocon; points: 87; wins: 0; podiums: 0; races: 20\n• driver: Carlos Sainz; points: 54; wins: 0; podiums: 0; races: 20\n• driver: Felipe Massa; points: 43; wins: 0; podiums: 0; races: 19\nScope: Ranking by summed race-result points of that season (no sprint points, no dropped scores), so it can differ from the official championship. Top 10 only.\n\nFrom the knowledge graph (size of a season: number of races, drivers, constructors and different winners.)\n• season: 2017; races: 20; drivers: 25; constructors: 10; different winners: 5\nScope: Drivers = everyone with a race result that season, including one-off entries and non-starters."
+ },
+ "s30": {
+  "question": "Who was world champion in 2008 on points?",
+  "entities": {
+   "seasons": "2008"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2008,
+   "year_to": 2008,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "season_standings",
+    6
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "season_standings",
+    0.7993980646133423
+   ],
+   [
+    "constructor_performance",
+    0.6326905488967896
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Lewis Hamilton",
+     "points": 98.0,
+     "wins": 5,
+     "podiums": 10,
+     "races": 18
+    },
+    {
+     "driver": "Felipe Massa",
+     "points": 97.0,
+     "wins": 6,
+     "podiums": 10,
+     "races": 18
+    },
+    {
+     "driver": "Kimi Räikkönen",
+     "points": 75.0,
+     "wins": 2,
+     "podiums": 9,
+     "races": 18
+    }
+   ],
+   [
+    {
+     "season": 2008,
+     "races": 18,
+     "drivers": 22,
+     "constructors": 11,
+     "different_winners": 7
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (driver ranking of a season by summed race points (top 10).)\n• driver: Lewis Hamilton; points: 98; wins: 5; podiums: 10; races: 18\n• driver: Felipe Massa; points: 97; wins: 6; podiums: 10; races: 18\n• driver: Kimi Räikkönen; points: 75; wins: 2; podiums: 9; races: 18\n• driver: Robert Kubica; points: 75; wins: 1; podiums: 7; races: 18\n• driver: Fernando Alonso; points: 61; wins: 2; podiums: 3; races: 18\n• driver: Nick Heidfeld; points: 60; wins: 0; podiums: 4; races: 18\n• driver: Heikki Kovalainen; points: 53; wins: 1; podiums: 3; races: 18\n• driver: Sebastian Vettel; points: 35; wins: 1; podiums: 1; races: 18\n• driver: Jarno Trulli; points: 31; wins: 0; podiums: 1; races: 18\n• driver: Timo Glock; points: 25; wins: 0; podiums: 1; races: 18\nScope: Ranking by summed race-result points of that season (no sprint points, no dropped scores), so it can differ from the official championship. Top 10 only.\n\nFrom the knowledge graph (size of a season: number of races, drivers, constructors and different winners.)\n• season: 2008; races: 18; drivers: 22; constructors: 11; different winners: 7\nScope: Drivers = everyone with a race result that season, including one-off entries and non-starters."
+ },
+ "s31": {
+  "question": "How many different drivers raced in 2010?",
+  "entities": {
+   "seasons": "2010"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2010,
+   "year_to": 2010,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "season_standings",
+    6
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "season_standings",
+    1.0000001192092896
+   ],
+   [
+    "qualifying_grid",
+    0.8324846029281616
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Sebastian Vettel",
+     "points": 256.0,
+     "wins": 5,
+     "podiums": 10,
+     "races": 19
+    },
+    {
+     "driver": "Fernando Alonso",
+     "points": 252.0,
+     "wins": 5,
+     "podiums": 10,
+     "races": 19
+    },
+    {
+     "driver": "Mark Webber",
+     "points": 242.0,
+     "wins": 4,
+     "podiums": 10,
+     "races": 19
+    }
+   ],
+   [
+    {
+     "season": 2010,
+     "races": 19,
+     "drivers": 27,
+     "constructors": 12,
+     "different_winners": 5
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (driver ranking of a season by summed race points (top 10).)\n• driver: Sebastian Vettel; points: 256; wins: 5; podiums: 10; races: 19\n• driver: Fernando Alonso; points: 252; wins: 5; podiums: 10; races: 19\n• driver: Mark Webber; points: 242; wins: 4; podiums: 10; races: 19\n• driver: Lewis Hamilton; points: 240; wins: 3; podiums: 9; races: 19\n• driver: Jenson Button; points: 214; wins: 2; podiums: 7; races: 19\n• driver: Felipe Massa; points: 144; wins: 0; podiums: 5; races: 19\n• driver: Nico Rosberg; points: 142; wins: 0; podiums: 3; races: 19\n• driver: Robert Kubica; points: 136; wins: 0; podiums: 3; races: 19\n• driver: Michael Schumacher; points: 72; wins: 0; podiums: 0; races: 19\n• driver: Adrian Sutil; points: 47; wins: 0; podiums: 0; races: 19\nScope: Ranking by summed race-result points of that season (no sprint points, no dropped scores), so it can differ from the official championship. Top 10 only.\n\nFrom the knowledge graph (size of a season: number of races, drivers, constructors and different winners.)\n• season: 2010; races: 19; drivers: 27; constructors: 12; different winners: 5\nScope: Drivers = everyone with a race result that season, including one-off entries and non-starters."
+ },
+ "s32": {
+  "question": "List the drivers who took part in the 2015 season.",
+  "entities": {
+   "seasons": "2015"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2015,
+   "year_to": 2015,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "season_standings",
+    6
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "team_history",
+    0.8329290747642517
+   ],
+   [
+    "driver_performance",
+    0.7925434112548828
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Lewis Hamilton",
+     "points": 381.0,
+     "wins": 10,
+     "podiums": 17,
+     "races": 19
+    },
+    {
+     "driver": "Nico Rosberg",
+     "points": 322.0,
+     "wins": 6,
+     "podiums": 15,
+     "races": 19
+    },
+    {
+     "driver": "Sebastian Vettel",
+     "points": 278.0,
+     "wins": 3,
+     "podiums": 13,
+     "races": 19
+    }
+   ],
+   [
+    {
+     "season": 2015,
+     "races": 19,
+     "drivers": 22,
+     "constructors": 10,
+     "different_winners": 3
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (driver ranking of a season by summed race points (top 10).)\n• driver: Lewis Hamilton; points: 381; wins: 10; podiums: 17; races: 19\n• driver: Nico Rosberg; points: 322; wins: 6; podiums: 15; races: 19\n• driver: Sebastian Vettel; points: 278; wins: 3; podiums: 13; races: 19\n• driver: Kimi Räikkönen; points: 150; wins: 0; podiums: 3; races: 19\n• driver: Valtteri Bottas; points: 136; wins: 0; podiums: 2; races: 19\n• driver: Felipe Massa; points: 121; wins: 0; podiums: 2; races: 19\n• driver: Daniil Kvyat; points: 95; wins: 0; podiums: 1; races: 19\n• driver: Daniel Ricciardo; points: 92; wins: 0; podiums: 2; races: 19\n• driver: Sergio Pérez; points: 78; wins: 0; podiums: 1; races: 19\n• driver: Nico Hülkenberg; points: 58; wins: 0; podiums: 0; races: 19\nScope: Ranking by summed race-result points of that season (no sprint points, no dropped scores), so it can differ from the official championship. Top 10 only.\n\nFrom the knowledge graph (size of a season: number of races, drivers, constructors and different winners.)\n• season: 2015; races: 19; drivers: 22; constructors: 10; different winners: 3\nScope: Drivers = everyone with a race result that season, including one-off entries and non-starters."
+ },
+ "s33": {
+  "question": "Which drivers switched teams from 2016 to 2017?",
+  "entities": {
+   "seasons": "2016–2017"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2016,
+   "year_to": 2017,
+   "team_scope": true,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "team_history",
+    4
+   ],
+   [
+    "season_standings",
+    3
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "team_history",
+    0.9681387543678284
+   ],
+   [
+    "head_to_head",
+    0.7506064176559448
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Valtteri Bottas",
+     "team_before": "Williams",
+     "team_after": "Mercedes"
+    },
+    {
+     "driver": "Nico Hülkenberg",
+     "team_before": "Force India",
+     "team_after": "Renault"
+    },
+    {
+     "driver": "Kevin Magnussen",
+     "team_before": "Renault",
+     "team_after": "Haas F1 Team"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (drivers whose main constructor in one season differs from their main constructor in another season.)\n• driver: Valtteri Bottas; team before: Williams; team after: Mercedes\n• driver: Nico Hülkenberg; team before: Force India; team after: Renault\n• driver: Kevin Magnussen; team before: Renault; team after: Haas F1 Team\n• driver: Esteban Ocon; team before: Manor Marussia; team after: Force India\n• driver: Pascal Wehrlein; team before: Manor Marussia; team after: Sauber\nScope: Main team = the constructor with the most entries for the driver in that season (same rule as Milestone 2 query 5). Only drivers who raced in both seasons. A renamed team counts as a change (e.g. Racing Point -> Aston Martin)."
+ },
+ "s34": {
+  "question": "Who moved to a different constructor between 2018 and 2019?",
+  "entities": {
+   "seasons": "2018–2019"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2018,
+   "year_to": 2019,
+   "team_scope": true,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "team_history",
+    4
+   ],
+   [
+    "season_standings",
+    2
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "season_standings",
+    0.6843114495277405
+   ],
+   [
+    "team_history",
+    0.6322122812271118
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "driver": "Pierre Gasly",
+     "team_before": "Toro Rosso",
+     "team_after": "Red Bull"
+    },
+    {
+     "driver": "Charles Leclerc",
+     "team_before": "Sauber",
+     "team_after": "Ferrari"
+    },
+    {
+     "driver": "Sergio Pérez",
+     "team_before": "Force India",
+     "team_after": "Racing Point"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (drivers whose main constructor in one season differs from their main constructor in another season.)\n• driver: Pierre Gasly; team before: Toro Rosso; team after: Red Bull\n• driver: Charles Leclerc; team before: Sauber; team after: Ferrari\n• driver: Sergio Pérez; team before: Force India; team after: Racing Point\n• driver: Daniel Ricciardo; team before: Red Bull; team after: Renault\n• driver: Kimi Räikkönen; team before: Ferrari; team after: Alfa Romeo\n• driver: Carlos Sainz; team before: Renault; team after: McLaren\n• driver: Lance Stroll; team before: Williams; team after: Racing Point\nScope: Main team = the constructor with the most entries for the driver in that season (same rule as Milestone 2 query 5). Only drivers who raced in both seasons. A renamed team counts as a change (e.g. Racing Point -> Aston Martin)."
+ },
+ "w12": {
+  "question": "Compare Senna and Prost as teammates at McLaren.",
+  "entities": {
+   "drivers": [
+    "Bruno Senna",
+    "Alain Prost"
+   ],
+   "constructor": "McLaren"
+  },
+  "slots": {
+   "driver_id": 811,
+   "driver2_id": 117,
+   "constructor_id": 1,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "head_to_head",
+    9
+   ],
+   [
+    "podium_prediction",
+    0
+   ],
+   [
+    "pit_stops",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "head_to_head",
+    0.9266302585601807
+   ],
+   [
+    "team_history",
+    0.6610727310180664
+   ]
+  ],
+  "first_rows": [
+   []
+  ],
+  "answer": "The knowledge graph has no data for that question. (Looked for: Bruno Senna, Alain Prost, McLaren.)"
+ },
+ "w19": {
+  "question": "Which driver has the most victories at Interlagos?",
+  "entities": {
+   "circuit": "Autódromo José Carlos Pace"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": 18,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "season_standings",
+    3
+   ],
+   [
+    "circuit_facts",
+    2
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "circuit_facts",
+    0.9351449608802795
+   ],
+   [
+    "qualifying_grid",
+    0.7112721800804138
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "circuit": "Autódromo José Carlos Pace",
+     "location": "São Paulo",
+     "country": "Brazil",
+     "races_held": 41,
+     "first_season": 1973,
+     "last_season": 2024,
+     "grand_prix_names": [
+      "Brazilian Grand Prix",
+      "São Paulo Grand Prix"
+     ]
+    }
+   ],
+   [
+    {
+     "circuit": "Autódromo José Carlos Pace",
+     "driver": "Michael Schumacher",
+     "wins": 4,
+     "last_win": 2002
+    },
+    {
+     "circuit": "Autódromo José Carlos Pace",
+     "driver": "Max Verstappen",
+     "wins": 3,
+     "last_win": 2024
+    },
+    {
+     "circuit": "Autódromo José Carlos Pace",
+     "driver": "Lewis Hamilton",
+     "wins": 3,
+     "last_win": 2021
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (location and race history of one circuit.)\n• circuit: Autódromo José Carlos Pace; location: São Paulo; country: Brazil; races held: 41; first season: 1973; last season: 2024; grand prix names: Brazilian Grand Prix, São Paulo Grand Prix\nScope: Counts World Championship races in the dataset (1950-2024) held at this circuit.\n\nFrom the knowledge graph (drivers with the most wins at one circuit.)\n• circuit: Autódromo José Carlos Pace; driver: Michael Schumacher; wins: 4; last win: 2002\n• circuit: Autódromo José Carlos Pace; driver: Max Verstappen; wins: 3; last win: 2024\n• circuit: Autódromo José Carlos Pace; driver: Lewis Hamilton; wins: 3; last win: 2021\n• circuit: Autódromo José Carlos Pace; driver: Sebastian Vettel; wins: 3; last win: 2017\n• circuit: Autódromo José Carlos Pace; driver: Nico Rosberg; wins: 2; last win: 2015\nScope: Top 5 winners at the circuit. The subgraph shows the 5 most recent wins there."
+ }
+}

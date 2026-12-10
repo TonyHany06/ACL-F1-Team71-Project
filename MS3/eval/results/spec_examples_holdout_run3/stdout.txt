@@ -1,0 +1,55 @@
+commit af5d3a8b01e5aef31e6dd41509db36bf3a09d4ae
+overlap h01: 0.63 (intent_test_set.csv)
+overlap h02: 0.63 (intent_dev_set.csv)
+overlap h03: 0.65 (qualitative_questions.csv)
+overlap h04: 0.63 (spec_examples.csv)
+overlap h05: 0.42 (qa_test_set.csv)
+overlap h06: 0.58 (spec_examples.csv)
+overlap h07: 0.73 (intent_dev_set.csv)
+overlap h08: 0.61 (intent_dev_set.csv)
+overlap h09: 0.56 (qa_dev_set.csv)
+overlap h10: 0.55 (intent_dev_set.csv)
+overlap h11: 0.57 (qualitative_questions.csv)
+overlap h12: 0.67 (intent_dev_set.csv)
+overlap h13: 0.61 (spec_examples.csv)
+overlap h14: 0.66 (intent_test_set.csv)
+overlap h15: 0.72 (qa_test_set.csv)
+overlap h16: 0.62 (spec_examples.csv)
+overlap h17: 0.58 (spec_examples.csv)
+overlap h18: 0.67 (spec_examples.csv)
+overlap h19: 0.59 (intent_dev_set.csv)
+overlap h20: 0.74 (spec_examples.csv)
+overlap h21: 0.51 (intent_dev_set.csv)
+overlap h22: 0.67 (qa_dev_set.csv)
+overlap h23: 0.56 (intent_dev_set.csv)
+overlap h24: 0.62 (intent_dev_set.csv)
+overlap h25: 0.57 (qualitative_questions.csv)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 5584.60it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+h01  PASS  answer   driver_performance       driver_stats                 rows=[1]  Give me Sergio Perez's win and points tally for the 2021 season.
+h02  PASS  answer   driver_performance       driver_stats                 rows=[1]  How many times has Valtteri Bottas stood on the podium overall?
+h03  PASS  answer   driver_performance       driver_stats                 rows=[1]  What is Daniel Ricciardo's average result at the Hungaroring?
+h04  PASS  answer   constructor_performance  constructor_stats            rows=[1]  What was Red Bull's season total in points for 2013?
+h05  PASS  answer   constructor_performance  constructor_stats            rows=[1]  Rate the finishing record of Renault's entries across 2016 to 2019 for reliability.
+h06  PASS  answer   head_to_head             h2h_teammates                rows=[1]  Between Leclerc and Vettel at Ferrari, who came out ahead in more races?
+h07  PASS  answer   race_result              race_result                  rows=[10]  Which driver won the 2014 Hungarian Grand Prix?
+h08  PASS  answer   race_result              race_result                  rows=[10]  List the top three finishers in Australia in 2019.
+h09  PASS  answer   circuit_facts            circuit_info;circuit_winners rows=[1, 5]  How often has the Suzuka circuit hosted a championship round?
+h10  PASS  answer   circuit_facts            circuit_info;circuit_winners rows=[1, 5]  Which country does the Circuit of the Americas sit in?
+h11  PASS  answer   qualifying_grid          quali_season_poles           rows=[5]  Name the qualifying specialist with the highest pole count of the 2019 season.
+h12  PASS  answer   qualifying_grid          quali_driver                 rows=[1]  Number of pole positions for Sebastian Vettel in 2011?
+h13  PASS  answer   qualifying_grid          quali_race;grid_gains        rows=[10, 5]  At the 2015 Hungarian Grand Prix, who improved the most on his starting position?
+h14  PASS  answer   qualifying_grid          quali_driver                 rows=[1]  How many Q3 appearances did George Russell make in 2022?
+h15  PASS  answer   pit_stops                pit_race                     rows=[10]  Which team's crew did the quickest stop at the 2019 German Grand Prix?
+h16  PASS  answer   pit_stops                pit_driver                   rows=[1]  What is the average number of stops Carlos Sainz made per race in 2022?
+h17  PASS  answer   season_standings         season_drivers;season_summary rows=[10, 1]  Who sat first in the 2012 championship order after the last round?
+h18  PASS  answer   season_standings         season_drivers;season_summary rows=[10, 1]  How many drivers took part in the 2019 championship?
+h19  PASS  answer   team_history             team_changes                 rows=[2]  Name the drivers whose team differed in 2022 compared with 2021.
+h20  PASS  answer   circuit_facts            circuit_info;circuit_winners rows=[1, 5]  Who has the most victories at Spa?
+h21  PASS  answer   pit_stops                pit_driver                   rows=[1]  Hamilton, 2020: mean number of pit visits per Grand Prix?
+h22  PASS  refusal  out_of_scope                                          rows=[]  Who won the 2022 Super Bowl?
+h23  PASS  refusal  out_of_scope                                          rows=[]  Which club lifted the La Liga title in 2016?
+h24  PASS  refusal  out_of_scope                                          rows=[]  Who took the NBA Finals trophy in 2008?
+h25  PASS  refusal  out_of_scope                                          rows=[]  Name the Wimbledon men's singles champion of 2013.
+
+spec types (s01-s34): 25/25 pass; w12/w19: 0/2 pass

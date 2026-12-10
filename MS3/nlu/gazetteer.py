@@ -170,6 +170,23 @@ class Gazetteer:
             if key in self.gp_names:
                 self.gp_names.setdefault(norm(alias), self.gp_names[key])
 
+    COUNTRY_ALIASES = {"britain": "uk", "great britain": "uk", "united kingdom": "uk", "america": "usa", "united states": "usa",
+                       "holland": "netherlands", "emirates": "uae"}
+
+    def country_gp(self, phrase, year_from, year_to):
+        """A country named with ONE year ('Hungary 2021') is that year's Grand Prix only when the country hosted exactly one race
+        that season (Italy 2019 -> Italian GP; Italy 2020 hosted three, USA 2022 two: no answer, the caller asks). None otherwise."""
+        if year_from is None or year_from != year_to:
+            return None
+        if not hasattr(self, "_country_races"):
+            r = self.races.merge(self.circuits[["circuitId", "country"]], on="circuitId")
+            self._country_races = {}
+            for row in r.itertuples():
+                self._country_races.setdefault((norm(row.country), int(row.year)), []).append(row.name)
+        key = norm(self.COUNTRY_ALIASES.get(phrase, phrase))
+        names = self._country_races.get((key, int(year_from)))
+        return names[0] if names and len(names) == 1 else None
+
     @staticmethod
     def _add(table, phrase, value):
         if phrase:

@@ -3,7 +3,8 @@
 The same wrapper is used for all three classifiers so they are compared fairly:
   mode="rule"       rule scores only
   mode="embedding"  embedding similarity on masked text only
-  mode="hybrid"     rule when it is confident (clear keyword evidence), otherwise the embedding
+  mode="hybrid"     rule when it is confident (clear keyword evidence), otherwise the embedding; a rule lead of one point
+                    is overruled by a confident embedding (post-evaluation fix, step 9)
 
 Order of decisions for one message (cached_intent = intent of the previous turn, or None):
   1. explicit out-of-scope topic (salary, weather, tyres, future seasons, ...)   -> out_of_scope
@@ -29,6 +30,9 @@ class Params:
     emb_min: float = MIN_SCORE
     emb_margin: float = MARGIN
     followup_kw: int = KEYWORD_THRESHOLD
+    emb_override_min: float = 2.0     # hybrid: a rule lead of at most emb_override_lead points is overruled by a CONFIDENT embedding
+    emb_override_margin: float = 0.0  #   (top similarity >= min and ahead of the runner-up by >= margin); 2.0 = switched off
+    emb_override_lead: int = 1
 
     @classmethod
     def load(cls, mode="hybrid", path=None):
@@ -79,6 +83,15 @@ class IntentPipeline:
                 return r_label, "rule"
             return None, "abstain"
         if self.mode == "hybrid" and r1 >= p.hybrid_rule_min and r1 - r2 >= p.hybrid_rule_margin:
+            if r1 - r2 <= p.emb_override_lead:
+                # a narrow rule lead (generic words such as "championship" or "per race") against a confident embedding:
+                # follow the embedding. Out of scope is never taken from similarity: that label is excluded here.
+                es = f["emb_scores"]
+                if es is None:
+                    es = self.emb.intent_scores(text, ents.masked if ents is not None else None)
+                (e_label, e1), (_, e2) = sorted(es.items(), key=lambda kv: -kv[1])[:2]
+                if e_label not in (r_label, "out_of_scope") and e1 >= p.emb_override_min and e1 - e2 >= p.emb_override_margin:
+                    return e_label, "embedding"
             return r_label, "rule"
 
         emb_scores = f["emb_scores"]

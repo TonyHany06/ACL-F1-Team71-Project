@@ -11,8 +11,12 @@ counts, column names) so that a failure can be assigned to a stage:
   entity   - the intent is right but the entities are missing / ambiguous / wrong, so the turn asks or refuses
   plan     - intent and entities are fine but a different template than expected was chosen
   query    - the template ran and returned no rows
-Output: eval/results/spec_examples/results.csv, diagnostics.json, stdout.txt (written by the shell redirect, see README)."""
+Options (step 9, post-evaluation fix; the defaults reproduce the original run):
+    --csv FILE   questions to run (default eval/spec_examples.csv; the holdout is eval/spec_examples_holdout.csv)
+    --out DIR    output folder (default eval/results/spec_examples); an out_of_scope question passes when the turn is a refusal
+Output: results.csv, diagnostics.json in the output folder, stdout.txt (written by the shell redirect, see README)."""
 import csv
+import argparse
 import difflib
 import json
 import os
@@ -21,7 +25,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results", "spec_examples")
-OVERLAP_SETS = ["qa_test_set.csv", "qa_dev_set.csv", "intent_dev_set.csv", "intent_test_set.csv", "qualitative_questions.csv"]
+OVERLAP_SETS = ["qa_test_set.csv", "qa_dev_set.csv", "intent_dev_set.csv", "intent_test_set.csv", "qualitative_questions.csv",
+                "spec_examples.csv", "spec_examples_holdout.csv"]
 LIMIT = 0.8
 
 
@@ -30,8 +35,8 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-def overlap(rows):
-    ref = [(n, r["question"].lower()) for n in OVERLAP_SETS for r in read(os.path.join(HERE, n))]
+def overlap(rows, own):
+    ref = [(n, r["question"].lower()) for n in OVERLAP_SETS if n != own for r in read(os.path.join(HERE, n))]
     res = {}
     for r in rows:
         q = r["question"].lower()
@@ -40,8 +45,12 @@ def overlap(rows):
 
 
 def main():
-    rows = read(os.path.join(HERE, "spec_examples.csv"))
-    ov = overlap(rows)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--csv", default=os.path.join(HERE, "spec_examples.csv"))
+    ap.add_argument("--out", default=OUT)
+    args = ap.parse_args()
+    rows = read(args.csv)
+    ov = overlap(rows, os.path.basename(args.csv))
     print(f"commit {subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=HERE, text=True).strip()}")
     for r in rows:                                   # w12 / w19 are existing questions on purpose: overlap is expected
         flag = "" if r["id"].startswith("w") or ov[r["id"]][0] < LIMIT else "  TOO CLOSE"
@@ -75,13 +84,16 @@ def main():
             tmpl = [x.template_id for x in turn.results]
             counts = [len(x.rows) for x in turn.results]
             cols = list(turn.results[0].rows[0].keys()) if turn.results and turn.results[0].rows else []
-            ok = intent == r["intent"] and kind == "answer" and any(t in expected for t in tmpl) and bool(counts) and counts[0] > 0
+            if r["intent"] == "out_of_scope":
+                ok = intent == "out_of_scope" and kind == "refusal"
+            else:
+                ok = intent == r["intent"] and kind == "answer" and any(t in expected for t in tmpl) and bool(counts) and counts[0] > 0
             stage, cause = "", ""
             if not ok:
                 if intent != r["intent"]:
                     stage = "intent"
                     cause = f"predicted {intent} by {turn.source}; rule top3 {rule_sorted}; embedding top2 {[(k, round(v, 3)) for k, v in emb_sorted]}"
-                elif kind in ("clarify", "rephrase", "refusal"):
+                elif kind in ("clarify", "rephrase", "refusal") and r["intent"] != "out_of_scope":
                     stage, cause = "entity", f"turn kind {kind}: {turn.answer[:120]}"
                 elif not any(t in expected for t in tmpl):
                     stage, cause = "plan", f"templates run {tmpl}, expected one of {expected}"
@@ -98,16 +110,17 @@ def main():
         print(f"{r['id']:4} {results[-1]['pass']}  {kind:8} {str(intent):24} {';'.join(tmpl):28} rows={counts}  {r['question']}")
     res.close()
 
-    os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, "results.csv"), "w", encoding="utf-8", newline="") as f:
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "results.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(results[0].keys()))
         w.writeheader()
         w.writerows(results)
-    with open(os.path.join(OUT, "diagnostics.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(args.out, "diagnostics.json"), "w", encoding="utf-8") as f:
         json.dump(diag, f, indent=1, ensure_ascii=False, default=str)
-    new = [x for x in results if not x["id"].startswith("w")]
-    print(f"\nspec types (s01-s34): {sum(x['pass'] == 'PASS' for x in new)}/{len(new)} pass; "
-          f"w12/w19: {sum(x['pass'] == 'PASS' for x in results if x['id'].startswith('w'))}/2 pass")
+    npass = lambda xs: sum(x["pass"] == "PASS" for x in xs)
+    sheet = [x for x in results if x["id"].startswith("w")]
+    other = [x for x in results if not x["id"].startswith("w")]
+    print(f"\n{len(other)} spec-type rows: {npass(other)} pass" + (f"; w-rows: {npass(sheet)}/{len(sheet)} pass" if sheet else ""))
 
 
 if __name__ == "__main__":

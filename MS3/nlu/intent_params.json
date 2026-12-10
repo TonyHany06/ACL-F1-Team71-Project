@@ -24,6 +24,9 @@
     "hybrid_rule_margin": 1,
     "emb_min": 0.45,
     "emb_margin": 0.02,
-    "followup_kw": 2
+    "followup_kw": 2,
+    "emb_override_min": 0.7,
+    "emb_override_margin": 0.05,
+    "emb_override_lead": 1
   }
 }

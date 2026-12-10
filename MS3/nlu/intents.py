@@ -230,6 +230,13 @@ OOS_PATTERNS = [
     r"\b(football|soccer|fifa|world cup|nba|nfl|tennis|cricket|golf|olympics?|movies?|films?|music|songs?|"
     r"jokes?|recipes?|cook\w*|bake|baking|food|restaurants?|capital of|president|politics|stocks?|bitcoin|crypto|"
     r"population|translate)\b",
+    # other sports, leagues and competitions (a "who won ... in <year>" question about them looks like a race question)
+    r"\b(premier league|la liga|bundesliga|serie a|ligue 1|champions league|europa league|fa cup|league|laliga|"
+    r"super bowl|nba|nfl|nhl|mlb|wnba|stanley cup|world series|march madness|"
+    r"wimbledon|grand slam|us open|french open|roland garros|davis cup|ryder cup|masters tournament|"
+    r"rugby|baseball|basketball|hockey|boxing|ufc|mma|wrestling|cycling|tour de france|marathon|snooker|darts|"
+    r"swimming|athletics|badminton|volleyball|handball|ballon d.or|"
+    r"cricket|ashes|ipl)\b",
     r"\b(write me|write a|compose|poem|story|essay|lyrics)\b",
     r"\b(dating|girlfriend|boyfriend|wife|husband|married|instagram|twitter|social media|birthday|height)\b",
     r"\b(lap ?times|lap by lap|sector times?|per lap|top speed|telemetry)\b",

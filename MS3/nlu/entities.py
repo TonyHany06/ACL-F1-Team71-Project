@@ -196,7 +196,10 @@ class EntityExtractor:
                 nxt = " ".join(tokens[i + n:i + n + 2])
                 is_gp_context = nxt.startswith("grand prix") or nxt.startswith("gp")
                 hit, tag = False, None
-                if phrase in g.gp_names and (is_gp_context or phrase in GP_STRONG):
+                country_gp = None if is_gp_context else g.country_gp(phrase, e.year_from, e.year_to)
+                if country_gp:                                   # 'Hungary 2021': one race of that country in that season
+                    gp_hits.append(country_gp); hit = True; tag = "RACE"
+                elif phrase in g.gp_names and (is_gp_context or phrase in GP_STRONG):
                     gp_hits.append(g.gp_names[phrase]); hit = True; tag = "RACE"
                     if is_gp_context:
                         k = 2 if nxt.startswith("grand prix") else 1
