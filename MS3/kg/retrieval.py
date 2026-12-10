@@ -25,8 +25,17 @@ WIN_WORD = re.compile(r"\b(win|wins|won|winning|victory|victories)\b")
 WHEN_WORD = re.compile(r"\b(when|what year|which years?|which seasons?|in which (year|season)s?|first|last|latest|"
                        r"most recent|recently|years?)\b")
 FASTEST_LAP = re.compile(r"\b(fastest|quickest|best) lap\b")
+AVG_WORD = re.compile(r"\b(average|avg|mean|typical|typically|on average)\b")
+STOP_TIME_WORD = re.compile(r"\b(time|times|duration|durations|long|seconds|quick|quickly|slow|slowly|lasted?|take|took)\b")
+STOP_COUNT_WORD = re.compile(r"\b(how many|number of|count|per race|per grand prix|per gp|each race|stops? per)\b")
 LAPS_WORD = re.compile(r"\blaps?\b")
 LAPS_NOT_LENGTH = re.compile(r"\b(led|lead|leading|fastest|quickest|best|behind|safety|completed by|per driver)\b")
+
+
+def is_pit_time_question(question):
+    """'average pit stop time / duration / how long ...' (not 'average number of stops' or 'stops per race')."""
+    q = question.lower()
+    return bool(AVG_WORD.search(q) and STOP_TIME_WORD.search(q)) and not STOP_COUNT_WORD.search(q)
 
 
 def is_laps_question(question):
@@ -82,6 +91,8 @@ def plan(intent, slots, question=""):
     if intent == "pit_stops":
         if has("race_id"):
             return Plan(["pit_race"])
+        if (has("driver_id") or has("constructor_id")) and is_pit_time_question(q):
+            return Plan(["pit_average"])           # "average pit stop time of Russell / of Mercedes in 2023"
         if has("driver_id"):
             return Plan(["pit_driver"])
         return Plan(missing=slots.get("_race_missing") or "race_id")

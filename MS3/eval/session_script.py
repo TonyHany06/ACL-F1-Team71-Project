@@ -136,6 +136,13 @@ def main():
     check("race_laps: 78 laps, race 1104, no circuit_info", t.kind == "answer" and t.intent == "circuit_facts"
           and [r.template_id for r in t.results] == ["race_laps"] and first(t, "laps") == 78 and t.slots["race_id"] == 1104)
 
+    print("\n=== S8c average pit-stop time of a team (pit_stops, no race)")
+    s = Session(res, logger)
+    t = say(s, "Average pit stop time for Ferrari in 2023")
+    check("pit_average for Ferrari 2023: 76 stops, 7 long ones left out, no 'which race?'", t.kind == "answer"
+          and t.intent == "pit_stops" and [r.template_id for r in t.results] == ["pit_average"]
+          and first(t, "stops_recorded") == 76 and first(t, "long_stops_left_out") == 7)
+
     print("\n=== S9 refusal first")
     s = Session(res, logger)
     t = say(s, "What is the salary of Max Verstappen?")

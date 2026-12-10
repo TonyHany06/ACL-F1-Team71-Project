@@ -324,6 +324,32 @@ RETURN {DRIVER_NAME} AS driver, races_with_stops, total_stops, round(avg_stops *
     required=["driver_id"], optional=["year_from", "year_to"], hops=3,
     scope="Pit-stop data exists from 2011. Times are total pit-lane times. Races without a recorded stop are not counted."))
 
+add(Template(
+    "pit_average", "pit_stops",
+    "Average pit-stop time of one driver or one constructor over a season range (optionally at one circuit).",
+    f"""MATCH (p:PitStop)-[:BY_DRIVER]->(d:Driver), (p)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)
+MATCH (ra)<-[:FOR_RACE]-(re:Result)-[:BY_DRIVER]->(d)
+MATCH (re)-[:FOR_CONSTRUCTOR]->(c:Constructor)
+MATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)
+WHERE ($driver_id IS NOT NULL OR $constructor_id IS NOT NULL) AND ($driver_id IS NULL OR d.driverId = $driver_id)
+  AND ($constructor_id IS NULL OR c.constructorId = $constructor_id) AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id)
+  AND {YEARS.format(s='s')}
+WITH collect(DISTINCT {DRIVER_NAME})[0..10] AS drivers, collect(DISTINCT c.constructor_name)[0..5] AS constructors,
+     count(DISTINCT ra) AS races, count(p) AS stops,
+     sum(CASE WHEN p.milliseconds >= 120000 THEN 1 ELSE 0 END) AS long_stops,
+     avg(CASE WHEN p.milliseconds < 120000 THEN p.milliseconds END) AS avg_ms,
+     percentileCont(p.milliseconds, 0.5) AS med_ms, min(s.year) AS first_season, max(s.year) AS last_season
+WHERE stops > 0
+RETURN drivers, constructors, races, stops AS stops_recorded, long_stops AS long_stops_left_out,
+       round(avg_ms) / 1000.0 AS average_stop_seconds, round(med_ms) / 1000.0 AS median_stop_seconds_all_stops,
+       first_season, last_season LIMIT 1""",
+    required=[], optional=["driver_id", "constructor_id", "circuit_id", "year_from", "year_to"], hops=4,
+    scope="average_stop_seconds is in seconds: the total time in the pit lane (entry to exit), not the stationary time. "
+          "Pit-stop data exists from 2011. Stops of 2 minutes or more (long_stops_left_out, almost all of them red-flag "
+          "stops) are left out of the average and counted separately; median_stop_seconds_all_stops is the median of all "
+          "stops, long ones included. Needs a driver or a team: a named driver and team together means that driver's "
+          "stops for that team."))
+
 # ------------------------------------------------------------------ season standings
 add(Template(
     "season_drivers", "season_standings",

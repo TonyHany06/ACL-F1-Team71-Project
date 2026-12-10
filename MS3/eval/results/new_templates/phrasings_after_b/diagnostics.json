@@ -1,0 +1,750 @@
+{
+ "t01": {
+  "question": "Number of laps in the 2018 Singapore Grand Prix",
+  "entities": {
+   "grand_prix": "Singapore Grand Prix",
+   "seasons": "2018"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": 1003,
+   "year_from": 2018,
+   "year_to": 2018,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "circuit_facts",
+    6
+   ],
+   [
+    "race_result",
+    2
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "season_standings",
+    0.7123947143554688
+   ],
+   [
+    "qualifying_grid",
+    0.6711621284484863
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "season": 2018,
+     "race": "Singapore Grand Prix",
+     "laps": 61,
+     "winner": [
+      "Lewis Hamilton"
+     ],
+     "winner_race_time": "1:51:11.611"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (number of laps of one race (the laps completed by the winner) with the winner and the winner's race time.)\n• season: 2018; race: Singapore Grand Prix; laps: 61; winner: Lewis Hamilton; winner race time: 1:51:11.611\nScope: laps = the laps completed by the winner, counted in laps, which can be fewer than the scheduled distance (the data lists 1 lap for the 2021 Belgian Grand Prix). It is not laps led, laps behind a safety car or the length of the track. winner_race_time is hours:minutes:seconds. More than one winner is listed only for the few 1950s races with a shared car."
+ },
+ "t02": {
+  "question": "Over how many laps was the 2012 Brazilian GP run?",
+  "entities": {
+   "grand_prix": "Brazilian Grand Prix",
+   "seasons": "2012"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": 879,
+   "year_from": 2012,
+   "year_to": 2012,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "circuit_facts",
+    6
+   ],
+   [
+    "race_result",
+    2
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "season_standings",
+    0.7154593467712402
+   ],
+   [
+    "race_result",
+    0.7113573551177979
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "season": 2012,
+     "race": "Brazilian Grand Prix",
+     "laps": 71,
+     "winner": [
+      "Jenson Button"
+     ],
+     "winner_race_time": "1:45:22.656"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (number of laps of one race (the laps completed by the winner) with the winner and the winner's race time.)\n• season: 2012; race: Brazilian Grand Prix; laps: 71; winner: Jenson Button; winner race time: 1:45:22.656\nScope: laps = the laps completed by the winner, counted in laps, which can be fewer than the scheduled distance (the data lists 1 lap for the 2021 Belgian Grand Prix). It is not laps led, laps behind a safety car or the length of the track. winner_race_time is hours:minutes:seconds. More than one winner is listed only for the few 1950s races with a shared car."
+ },
+ "t03": {
+  "question": "What was the race distance, in laps, at Suzuka in 2019?",
+  "entities": {
+   "circuit": "Suzuka Circuit",
+   "seasons": "2019"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": 22,
+   "race_id": 1026,
+   "year_from": 2019,
+   "year_to": 2019,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "circuit_facts",
+    6
+   ],
+   [
+    "race_result",
+    2
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "pit_stops",
+    0.7356521487236023
+   ],
+   [
+    "circuit_facts",
+    0.7184875011444092
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "season": 2019,
+     "race": "Japanese Grand Prix",
+     "laps": 52,
+     "winner": [
+      "Valtteri Bottas"
+     ],
+     "winner_race_time": "1:21:46.755"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (number of laps of one race (the laps completed by the winner) with the winner and the winner's race time.)\n• season: 2019; race: Japanese Grand Prix; laps: 52; winner: Valtteri Bottas; winner race time: 1:21:46.755\nScope: laps = the laps completed by the winner, counted in laps, which can be fewer than the scheduled distance (the data lists 1 lap for the 2021 Belgian Grand Prix). It is not laps led, laps behind a safety car or the length of the track. winner_race_time is hours:minutes:seconds. More than one winner is listed only for the few 1950s races with a shared car."
+ },
+ "t04": {
+  "question": "Hungary 2022: how many laps in total?",
+  "entities": {
+   "grand_prix": "Hungarian Grand Prix",
+   "seasons": "2022"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": 1086,
+   "year_from": 2022,
+   "year_to": 2022,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "circuit_facts",
+    6
+   ],
+   [
+    "race_result",
+    2
+   ],
+   [
+    "driver_performance",
+    1
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "season_standings",
+    0.7193412780761719
+   ],
+   [
+    "race_result",
+    0.6773281693458557
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "season": 2022,
+     "race": "Hungarian Grand Prix",
+     "laps": 70,
+     "winner": [
+      "Max Verstappen"
+     ],
+     "winner_race_time": "1:39:35.912"
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (number of laps of one race (the laps completed by the winner) with the winner and the winner's race time.)\n• season: 2022; race: Hungarian Grand Prix; laps: 70; winner: Max Verstappen; winner race time: 1:39:35.912\nScope: laps = the laps completed by the winner, counted in laps, which can be fewer than the scheduled distance (the data lists 1 lap for the 2021 Belgian Grand Prix). It is not laps led, laps behind a safety car or the length of the track. winner_race_time is hours:minutes:seconds. More than one winner is listed only for the few 1950s races with a shared car."
+ },
+ "t05": {
+  "question": "What is George Russell's average time in the pit lane in 2023?",
+  "entities": {
+   "drivers": [
+    "George Russell"
+   ],
+   "seasons": "2023"
+  },
+  "slots": {
+   "driver_id": 847,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2023,
+   "year_to": 2023,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "pit_stops",
+    5
+   ],
+   [
+    "driver_performance",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "pit_stops",
+    0.763005256652832
+   ],
+   [
+    "qualifying_grid",
+    0.5501532554626465
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "drivers": [
+      "George Russell"
+     ],
+     "constructors": [
+      "Mercedes"
+     ],
+     "races": 22,
+     "stops_recorded": 46,
+     "long_stops_left_out": 4,
+     "average_stop_seconds": 25.823,
+     "median_stop_seconds_all_stops": 23.784,
+     "first_season": 2023,
+     "last_season": 2023
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (average pit-stop time of one driver or one constructor over a season range (optionally at one circuit).)\n• drivers: George Russell; constructors: Mercedes; races: 22; stops recorded: 46; long stops left out: 4; average stop seconds: 25.823; median stop seconds all stops: 23.784; first season: 2023; last season: 2023\nScope: average_stop_seconds is in seconds: the total time in the pit lane (entry to exit), not the stationary time. Pit-stop data exists from 2011. Stops of 2 minutes or more (long_stops_left_out, almost all of them red-flag stops) are left out of the average and counted separately; median_stop_seconds_all_stops is the median of all stops, long ones included. Needs a driver or a team: a named driver and team together means that driver's stops for that team."
+ },
+ "t06": {
+  "question": "Sainz: mean pit stop duration, 2022",
+  "entities": {
+   "drivers": [
+    "Carlos Sainz"
+   ],
+   "seasons": "2022"
+  },
+  "slots": {
+   "driver_id": 832,
+   "driver2_id": null,
+   "constructor_id": null,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2022,
+   "year_to": 2022,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "pit_stops",
+    9
+   ],
+   [
+    "driver_performance",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "pit_stops",
+    0.8707779049873352
+   ],
+   [
+    "qualifying_grid",
+    0.5801717042922974
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "drivers": [
+      "Carlos Sainz"
+     ],
+     "constructors": [
+      "Ferrari"
+     ],
+     "races": 17,
+     "stops_recorded": 35,
+     "long_stops_left_out": 2,
+     "average_stop_seconds": 24.878,
+     "median_stop_seconds_all_stops": 23.728,
+     "first_season": 2022,
+     "last_season": 2022
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (average pit-stop time of one driver or one constructor over a season range (optionally at one circuit).)\n• drivers: Carlos Sainz; constructors: Ferrari; races: 17; stops recorded: 35; long stops left out: 2; average stop seconds: 24.878; median stop seconds all stops: 23.728; first season: 2022; last season: 2022\nScope: average_stop_seconds is in seconds: the total time in the pit lane (entry to exit), not the stationary time. Pit-stop data exists from 2011. Stops of 2 minutes or more (long_stops_left_out, almost all of them red-flag stops) are left out of the average and counted separately; median_stop_seconds_all_stops is the median of all stops, long ones included. Needs a driver or a team: a named driver and team together means that driver's stops for that team."
+ },
+ "t07": {
+  "question": "How long did Mercedes pit stops last on average in 2021?",
+  "entities": {
+   "constructor": "Mercedes",
+   "seasons": "2021"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": 131,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2021,
+   "year_to": 2021,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "pit_stops",
+    9
+   ],
+   [
+    "constructor_performance",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "pit_stops",
+    0.7514791488647461
+   ],
+   [
+    "constructor_performance",
+    0.44467031955718994
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "drivers": [
+      "Lewis Hamilton",
+      "Valtteri Bottas"
+     ],
+     "constructors": [
+      "Mercedes"
+     ],
+     "races": 21,
+     "stops_recorded": 86,
+     "long_stops_left_out": 10,
+     "average_stop_seconds": 24.667,
+     "median_stop_seconds_all_stops": 23.441,
+     "first_season": 2021,
+     "last_season": 2021
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (average pit-stop time of one driver or one constructor over a season range (optionally at one circuit).)\n• drivers: Lewis Hamilton, Valtteri Bottas; constructors: Mercedes; races: 21; stops recorded: 86; long stops left out: 10; average stop seconds: 24.667; median stop seconds all stops: 23.441; first season: 2021; last season: 2021\nScope: average_stop_seconds is in seconds: the total time in the pit lane (entry to exit), not the stationary time. Pit-stop data exists from 2011. Stops of 2 minutes or more (long_stops_left_out, almost all of them red-flag stops) are left out of the average and counted separately; median_stop_seconds_all_stops is the median of all stops, long ones included. Needs a driver or a team: a named driver and team together means that driver's stops for that team."
+ },
+ "t08": {
+  "question": "Typical pit lane time for Alpine since 2021",
+  "entities": {
+   "constructor": "Alpine F1 Team",
+   "seasons": "2021–…"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": 214,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": 2021,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "pit_stops",
+    5
+   ],
+   [
+    "constructor_performance",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "pit_stops",
+    0.6453588008880615
+   ],
+   [
+    "team_history",
+    0.5054242610931396
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "drivers": [
+      "Esteban Ocon",
+      "Fernando Alonso",
+      "Pierre Gasly",
+      "Jack Doohan"
+     ],
+     "constructors": [
+      "Alpine F1 Team"
+     ],
+     "races": 87,
+     "stops_recorded": 309,
+     "long_stops_left_out": 32,
+     "average_stop_seconds": 24.755,
+     "median_stop_seconds_all_stops": 24.037,
+     "first_season": 2021,
+     "last_season": 2024
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (average pit-stop time of one driver or one constructor over a season range (optionally at one circuit).)\n• drivers: Esteban Ocon, Fernando Alonso, Pierre Gasly, Jack Doohan; constructors: Alpine F1 Team; races: 87; stops recorded: 309; long stops left out: 32; average stop seconds: 24.755; median stop seconds all stops: 24.037; first season: 2021; last season: 2024\nScope: average_stop_seconds is in seconds: the total time in the pit lane (entry to exit), not the stationary time. Pit-stop data exists from 2011. Stops of 2 minutes or more (long_stops_left_out, almost all of them red-flag stops) are left out of the average and counted separately; median_stop_seconds_all_stops is the median of all stops, long ones included. Needs a driver or a team: a named driver and team together means that driver's stops for that team."
+ },
+ "t09": {
+  "question": "In which year did Jordan make its F1 debut?",
+  "entities": {
+   "constructor": "Jordan"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": 17,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "team_history",
+    6
+   ],
+   [
+    "constructor_performance",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "circuit_facts",
+    0.7554206848144531
+   ],
+   [
+    "team_history",
+    0.5265620946884155
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "constructor": "Jordan",
+     "driver": "Rubens Barrichello",
+     "entries": 65,
+     "first_season": 1993,
+     "last_season": 1996
+    },
+    {
+     "constructor": "Jordan",
+     "driver": "Giancarlo Fisichella",
+     "entries": 50,
+     "first_season": 1997,
+     "last_season": 2003
+    },
+    {
+     "constructor": "Jordan",
+     "driver": "Heinz-Harald Frentzen",
+     "entries": 43,
+     "first_season": 1999,
+     "last_season": 2001
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (the drivers of one constructor in a season range.)\n• constructor: Jordan; driver: Rubens Barrichello; entries: 65; first season: 1993; last season: 1996\n• constructor: Jordan; driver: Giancarlo Fisichella; entries: 50; first season: 1997; last season: 2003\n• constructor: Jordan; driver: Heinz-Harald Frentzen; entries: 43; first season: 1999; last season: 2001\n• constructor: Jordan; driver: Jarno Trulli; entries: 34; first season: 2000; last season: 2001\n• constructor: Jordan; driver: Ralf Schumacher; entries: 33; first season: 1997; last season: 1998\n• constructor: Jordan; driver: Damon Hill; entries: 32; first season: 1998; last season: 1999\n• constructor: Jordan; driver: Eddie Irvine; entries: 32; first season: 1993; last season: 1995\n• constructor: Jordan; driver: Narain Karthikeyan; entries: 19; first season: 2005; last season: 2005\n• constructor: Jordan; driver: Tiago Monteiro; entries: 19; first season: 2005; last season: 2005\n• constructor: Jordan; driver: Andrea de Cesaris; entries: 18; first season: 1991; last season: 1994\nScope: Includes every driver with at least one race entry for the team in the period (reserves included). The subgraph shows each driver's last race for the team in the period."
+ },
+ "t10": {
+  "question": "What was Toyota's final season in Formula 1?",
+  "entities": {
+   "constructor": "Toyota"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": 7,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "team_history",
+    6
+   ],
+   [
+    "season_standings",
+    1
+   ],
+   [
+    "constructor_performance",
+    1
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "circuit_facts",
+    0.7693139314651489
+   ],
+   [
+    "qualifying_grid",
+    0.518736720085144
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "constructor": "Toyota",
+     "driver": "Jarno Trulli",
+     "entries": 91,
+     "first_season": 2004,
+     "last_season": 2009
+    },
+    {
+     "constructor": "Toyota",
+     "driver": "Ralf Schumacher",
+     "entries": 53,
+     "first_season": 2005,
+     "last_season": 2007
+    },
+    {
+     "constructor": "Toyota",
+     "driver": "Olivier Panis",
+     "entries": 33,
+     "first_season": 2003,
+     "last_season": 2004
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (the drivers of one constructor in a season range.)\n• constructor: Toyota; driver: Jarno Trulli; entries: 91; first season: 2004; last season: 2009\n• constructor: Toyota; driver: Ralf Schumacher; entries: 53; first season: 2005; last season: 2007\n• constructor: Toyota; driver: Olivier Panis; entries: 33; first season: 2003; last season: 2004\n• constructor: Toyota; driver: Timo Glock; entries: 33; first season: 2008; last season: 2009\n• constructor: Toyota; driver: Cristiano da Matta; entries: 28; first season: 2003; last season: 2004\n• constructor: Toyota; driver: Allan McNish; entries: 17; first season: 2002; last season: 2002\n• constructor: Toyota; driver: Mika Salo; entries: 17; first season: 2002; last season: 2002\n• constructor: Toyota; driver: Ricardo Zonta; entries: 6; first season: 2004; last season: 2005\n• constructor: Toyota; driver: Kamui Kobayashi; entries: 2; first season: 2009; last season: 2009\nScope: Includes every driver with at least one race entry for the team in the period (reserves included). The subgraph shows each driver's last race for the team in the period."
+ },
+ "t11": {
+  "question": "First and last year of Minardi on the grid",
+  "entities": {
+   "constructor": "Minardi"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": 18,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "team_history",
+    6
+   ],
+   [
+    "qualifying_grid",
+    2
+   ],
+   [
+    "circuit_facts",
+    2
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "season_standings",
+    0.6535611152648926
+   ],
+   [
+    "constructor_performance",
+    0.6443122625350952
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "constructor": "Minardi",
+     "driver": "Pierluigi Martini",
+     "entries": 106,
+     "first_season": 1985,
+     "last_season": 1995
+    },
+    {
+     "constructor": "Minardi",
+     "driver": "Gianni Morbidelli",
+     "entries": 33,
+     "first_season": 1990,
+     "last_season": 1992
+    },
+    {
+     "constructor": "Minardi",
+     "driver": "Marc Gené",
+     "entries": 33,
+     "first_season": 1999,
+     "last_season": 2000
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (the drivers of one constructor in a season range.)\n• constructor: Minardi; driver: Pierluigi Martini; entries: 106; first season: 1985; last season: 1995\n• constructor: Minardi; driver: Gianni Morbidelli; entries: 33; first season: 1990; last season: 1992\n• constructor: Minardi; driver: Marc Gené; entries: 33; first season: 1999; last season: 2000\n• constructor: Minardi; driver: Luca Badoer; entries: 32; first season: 1995; last season: 1999\n• constructor: Minardi; driver: Luis Pérez-Sala; entries: 32; first season: 1988; last season: 1989\n• constructor: Minardi; driver: Alessandro Nannini; entries: 31; first season: 1986; last season: 1987\n• constructor: Minardi; driver: Christian Fittipaldi; entries: 27; first season: 1992; last season: 1993\n• constructor: Minardi; driver: Tarso Marques; entries: 26; first season: 1996; last season: 2001\n• constructor: Minardi; driver: Pedro Lamy; entries: 24; first season: 1995; last season: 1996\n• constructor: Minardi; driver: Adrián Campos; entries: 21; first season: 1987; last season: 1988\nScope: Includes every driver with at least one race entry for the team in the period (reserves included). The subgraph shows each driver's last race for the team in the period."
+ },
+ "t12": {
+  "question": "When did Haas enter Formula 1?",
+  "entities": {
+   "constructor": "Haas F1 Team"
+  },
+  "slots": {
+   "driver_id": null,
+   "driver2_id": null,
+   "constructor_id": 210,
+   "circuit_id": null,
+   "race_id": null,
+   "year_from": null,
+   "year_to": null,
+   "team_scope": false,
+   "_race_missing": null
+  },
+  "rule_scores_top3": [
+   [
+    "team_history",
+    6
+   ],
+   [
+    "constructor_performance",
+    1
+   ],
+   [
+    "podium_prediction",
+    0
+   ]
+  ],
+  "embedding_top2": [
+   [
+    "circuit_facts",
+    0.8061810731887817
+   ],
+   [
+    "qualifying_grid",
+    0.4998090863227844
+   ]
+  ],
+  "first_rows": [
+   [
+    {
+     "constructor": "Haas F1 Team",
+     "driver": "Kevin Magnussen",
+     "entries": 145,
+     "first_season": 2017,
+     "last_season": 2024
+    },
+    {
+     "constructor": "Haas F1 Team",
+     "driver": "Romain Grosjean",
+     "entries": 98,
+     "first_season": 2016,
+     "last_season": 2020
+    },
+    {
+     "constructor": "Haas F1 Team",
+     "driver": "Nico Hülkenberg",
+     "entries": 46,
+     "first_season": 2023,
+     "last_season": 2024
+    }
+   ]
+  ],
+  "answer": "From the knowledge graph (the drivers of one constructor in a season range.)\n• constructor: Haas F1 Team; driver: Kevin Magnussen; entries: 145; first season: 2017; last season: 2024\n• constructor: Haas F1 Team; driver: Romain Grosjean; entries: 98; first season: 2016; last season: 2020\n• constructor: Haas F1 Team; driver: Nico Hülkenberg; entries: 46; first season: 2023; last season: 2024\n• constructor: Haas F1 Team; driver: Mick Schumacher; entries: 44; first season: 2021; last season: 2022\n• constructor: Haas F1 Team; driver: Nikita Mazepin; entries: 22; first season: 2021; last season: 2021\n• constructor: Haas F1 Team; driver: Esteban Gutiérrez; entries: 21; first season: 2016; last season: 2016\n• constructor: Haas F1 Team; driver: Oliver Bearman; entries: 2; first season: 2024; last season: 2024\n• constructor: Haas F1 Team; driver: Pietro Fittipaldi; entries: 2; first season: 2020; last season: 2020\nScope: Includes every driver with at least one race entry for the team in the period (reserves included). The subgraph shows each driver's last race for the team in the period."
+ }
+}

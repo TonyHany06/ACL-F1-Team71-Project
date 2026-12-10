@@ -43,7 +43,73 @@ def race_laps(rt):
     return n, mism
 
 
-CHECKS = {"race_laps": race_laps}
+LONG_MS = 120000          # stops this long or longer (red flags) are left out of the average and counted
+
+
+def pit_average(rt):
+    """Same rule as the template: average of the stops under 120000 ms, the long ones counted, median over all stops, 2011 on."""
+    ps, races, res, drv, con = csv("pit_stops.csv"), csv("races.csv"), csv("results.csv"), csv("drivers.csv"), csv("constructors.csv")
+    pairs = res[["raceId", "driverId", "constructorId"]].drop_duplicates()
+    df = ps.merge(races[["raceId", "year", "circuitId"]], on="raceId").merge(pairs, on=["raceId", "driverId"])
+    assert len(df) == len(ps), f"each stop must match exactly one result ({len(df)} of {len(ps)})"
+    df = df.merge(drv[["driverId", "forename", "surname"]], on="driverId")
+    df["dname"] = df["forename"] + " " + df["surname"]
+    cname = dict(zip(con["constructorId"], con["name"]))
+    df["cname"] = df["constructorId"].map(cname)
+
+    def gold(d):
+        short = d[d["milliseconds"] < LONG_MS]["milliseconds"]
+        return {"stops": len(d), "races": d["raceId"].nunique(), "long": int((d["milliseconds"] >= LONG_MS).sum()),
+                "avg": short.mean() / 1000 if len(short) else None, "med": d["milliseconds"].median() / 1000,
+                "first": int(d["year"].min()), "last": int(d["year"].max()),
+                "drivers": set(d["dname"]), "constructors": set(d["cname"])}
+
+    cases = []                                   # (label, graph slots, gold dataframe)
+    for (dr, y), d in df.groupby(["driverId", "year"]):
+        cases.append((f"driver {dr} {y}", {"driver_id": int(dr), "year_from": int(y), "year_to": int(y)}, d))
+    for (c, y), d in df.groupby(["constructorId", "year"]):
+        cases.append((f"constructor {c} {y}", {"constructor_id": int(c), "year_from": int(y), "year_to": int(y)}, d))
+    for dr, d in df.groupby("driverId"):
+        cases.append((f"driver {dr} all years", {"driver_id": int(dr)}, d))
+    for c, d in df.groupby("constructorId"):
+        cases.append((f"constructor {c} all years", {"constructor_id": int(c)}, d))
+        cases.append((f"constructor {c} since 2021", {"constructor_id": int(c), "year_from": 2021}, d[d["year"] >= 2021]))
+        cases.append((f"constructor {c} 2014-2016", {"constructor_id": int(c), "year_from": 2014, "year_to": 2016},
+                      d[(d["year"] >= 2014) & (d["year"] <= 2016)]))
+    for (c, ci), d in list(df.groupby(["constructorId", "circuitId"]))[:40]:
+        cases.append((f"constructor {c} circuit {ci}", {"constructor_id": int(c), "circuit_id": int(ci)}, d))
+    for (dr, c, y), d in list(df.groupby(["driverId", "constructorId", "year"]))[:30]:
+        cases.append((f"driver {dr} + constructor {c} {y}", {"driver_id": int(dr), "constructor_id": int(c), "year_from": int(y),
+                                                             "year_to": int(y)}, d))
+    mism, n = [], 0
+    for label, slots, d in cases:
+        if d.empty:
+            continue
+        n += 1
+        g = gold(d)
+        rows = rt.run_template("pit_average", {**NONE, **slots}, with_graph=False).rows
+        if not rows:
+            mism.append({"case": label, "problem": "graph returned no row", "csv": {k: v for k, v in g.items() if k not in ("drivers", "constructors")}})
+            continue
+        r, bad = rows[0], []
+        for gk, rk in (("stops", "stops_recorded"), ("races", "races"), ("long", "long_stops_left_out"), ("first", "first_season"),
+                       ("last", "last_season")):
+            if r[rk] != g[gk]:
+                bad.append((rk, r[rk], g[gk]))
+        if (g["avg"] is None) != (r["average_stop_seconds"] is None) or (g["avg"] is not None and abs(r["average_stop_seconds"] - g["avg"]) > 0.0011):
+            bad.append(("average_stop_seconds", r["average_stop_seconds"], g["avg"]))
+        if abs(r["median_stop_seconds_all_stops"] - g["med"]) > 0.0011:
+            bad.append(("median_stop_seconds_all_stops", r["median_stop_seconds_all_stops"], g["med"]))
+        for rk, gk, lim in (("drivers", "drivers", 10), ("constructors", "constructors", 5)):
+            gs, rs = g[gk], set(r[rk])
+            if len(gs) <= lim and rs != gs or len(gs) > lim and not (len(r[rk]) == lim and rs <= gs):
+                bad.append((rk, sorted(rs), sorted(gs)[:lim]))
+        if bad:
+            mism.append({"case": label, "differences": bad})
+    return n, mism
+
+
+CHECKS = {"race_laps": race_laps, "pit_average": pit_average}
 
 
 def main():
