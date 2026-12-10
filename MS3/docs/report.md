@@ -2,7 +2,7 @@
 
 Milestone 3 report, team 71. Sections follow Section 6 of the specification, in order.
 Every number below is copied from a committed results file; each table names its source in a "Source:" line.
-Items that are not finished yet are marked **[PENDING: …]** and listed in section 11.
+The human ratings (section 7) and the gold-gap review (section 4) were completed on 10 Dec 2026; section 11 lists what was still open.
 
 Evaluation commits: the QA run1 baseline was run at commit `f096993` (no model) and `6b61fee` (with models); run2 at `99e7131`;
 the explanation cases at `d7eb06d`; the spec-examples check at `2a825c5`. The evaluation protocol (`docs/eval_protocol.md`) was committed at `8872c27`,
@@ -146,7 +146,16 @@ Notes.
   `allam-2-7b` hit HTTP 429 or 503 on some calls; the "without retried calls" column excludes them. No model had a failed call after retries in either run.
 - **Out-of-scope refusal: 5/5 in run2 (4/5 in run1), the same for every model.** The refusal is produced by the rule gate before any model is called, so this metric
   measures the pipeline, not the models. A model is never asked about an out-of-scope question; false refusals were 0 of 35 (run1: 1 of 35).
-- *Answer correctness for the 7 gold-gap items* needs a human reading and is **[PENDING: gold-gap review, `gold_gap_claims.csv`, 56 answers]**.
+- *Gold-gap items (7 questions the templates cannot answer; 56 answers):* a single human reviewer read every answer and marked whether it states the missing quantity (lower is better; `eval/results/run2/qa/llm/gold_gap_claims.csv`, `python -m eval.gold_gap_sheet --score`). 21 of 56 answers claim it.
+
+| Model | Zero-shot | Few-shot | Both prompts |
+|---|---|---|---|
+| gpt-oss-20b | 2/7 (29 %) | 2/7 (29 %) | 4/14 (29 %) |
+| gpt-oss-120b | 3/7 (43 %) | 2/7 (29 %) | 5/14 (36 %) |
+| qwen3.8-27b | 1/7 (14 %) | 1/7 (14 %) | 2/14 (14 %) |
+| allam-2-7b | 6/7 (86 %) | 4/7 (57 %) | 10/14 (71 %) |
+
+A claim means the text presents some number as the missing quantity, such as a points total as a championship position; saying that the data does not hold it is not a claim. Seven items and one reviewer: one answer is 7 points in a cell, so only the gap between `allam-2-7b` and `qwen3.8-27b` is large enough to mean much.
 - With 17 scored items, one item is 5.9 points; differences of one item between the three better models are not evidence.
 
 Source: `eval/results/run1_baseline/qa/llm/summary_llm.json`, `eval/results/run2/qa/llm/summary_llm.json`, `.../faithfulness_final.json`, `.../qa/summary.json`.
@@ -165,7 +174,16 @@ Source: `eval/results/run1_baseline/qa/llm/summary_llm.json`, `eval/results/run2
 
 The three larger models name the same features, because they are all given the same selection; definition (ii) is lower because the prompt's 3 + 3 split is not the same
 as the top 6 by absolute value (a strong positive plus a mild negative can displace a second strong positive). `allam-2-7b` names few of the given features, invents numbers in every case,
-and does not state which side of the threshold the probability falls on. The keyword check for causal wording pre-marked three texts ("resulting in", "due to"); only a human reading decides it: **[PENDING: human causal-language flag, section 7]**.
+and does not state which side of the threshold the probability falls on. The keyword check for causal wording pre-marked three texts ("resulting in", "due to"); the human reading decides it. The qualitative sheet (section 7) contains four of the five cases (cases 1, 2, 4 and 5; case 3 is not in it), rated by three raters:
+
+| Model | Explanation texts rated | Causal flags R1 / R2 / R3 | Flagged by at least one rater | Mean fluency (3 raters) |
+|---|---|---|---|---|
+| gpt-oss-20b | 4 | 0 / 0 / 0 | 0 of 4 | 3.08 |
+| gpt-oss-120b | 4 | 0 / 0 / 0 | 0 of 4 | 3.17 |
+| qwen3.8-27b | 4 | 0 / 0 / 0 | 0 of 4 | 3.50 |
+| allam-2-7b | 4 | 3 / 3 / 4 | 4 of 4 | 2.00 |
+
+None of the three larger models was flagged by any rater on an explanation text; `allam-2-7b` was flagged on all four by at least one rater (the notes quote "increases chances", "positive impact" and a repeated "this is due to"). The keyword hit for `qwen3.8-27b` (case 3) is not in the human sheet, so it is unrated.
 
 The five cases were chosen by a rule written before any case was run: from the 1,286 test-season rows with all inputs known (excluding the six development cases), per class the rows
 nearest the class median probability, three podium and two non-podium. Source: `eval/results/run1_baseline/qa/explanation_cases.json`, `explanation_fidelity.csv`.
@@ -245,21 +263,56 @@ Source: `eval/results/run1_baseline/qa/summary.json`, `eval/results/run2/qa/summ
 
 ## 7. Qualitative sheet
 
-Method (protocol section 6 and amendment A5): 40 items per model = 36 questions (four different questions for each of the nine retrieval intents,
-written fresh and never used in the test set, `eval/qualitative_questions.csv`) plus four explanation texts for the prediction intent (a prediction question
-produces a hand-off in the chat, not an answer text). All four compared models are rated: 160 items per rater, two raters, rated blind (model ids hidden and shuffled, the key
-withheld until scoring; its hash is committed in `eval/results/qualitative/key.sha256`). Each item gets a fluency score from 1 (hard to read) to 5 (natural and clear) and a yes/no flag for
-causal language. Three questions produce no model text and are listed, not rated: w12 (empty result, no model called), w19 (clarifying question) and one answer of `allam-2-7b` where the call failed (`no_model_text.csv`).
-These are excluded from the model means.
+Method (protocol section 6 and amendments A5 and A7): 40 items per model = 36 questions (four different questions for each of the nine retrieval intents, written fresh and never used in the test set, `eval/qualitative_questions.csv`) plus four explanation texts for the prediction intent (a prediction question produces a hand-off in the chat, not an answer text). All four compared models are rated: 160 items per rater, **three raters**, rated blind (model ids hidden and shuffled, the key withheld until scoring; its hash is committed in `eval/results/qualitative/key.sha256` and was checked before scoring). Each item gets a fluency score from 1 (hard to read) to 5 (natural and clear) and a yes/no flag for causal language.
 
-| Model | Mean fluency, rater 1 | Mean fluency, rater 2 | Mean of the two | Items flagged causal, rater 1 | Items flagged causal, rater 2 |
+**Who rated, and how (disclosure).** The three raters are members of the team. Rater 1 rated without assistance. Raters 2 and 3 used an AI tool to draft their ratings and then reviewed and corrected them by hand. Rater 1 is therefore the only fully unassisted rater, and its scores are shown alone next to the mean of the three. The raters are not named in the files; the workbooks' "Rater name" cells were cleared and the scores and notes were not changed. All three workbooks were validated before scoring: 160 items each, the same item ids, questions and answers as the generated sheet, and every fluency and causal cell valid.
+
+Nine items carry no real model text and are listed in the last table, not in the model means: the pipeline's own sentence for w12 (empty result) and w19 (clarifying question), each shown under all four model labels (8 items), and one `allam-2-7b` answer where the call failed and the direct reading was shown (1 item). The means below use the other 151 items (37 or 38 per model).
+
+**Mean fluency (1 to 5).**
+
+| Model | Items rated (real model text) | Mean of 3 raters | Rater 1 alone (unassisted) | Rater 2 | Rater 3 |
 |---|---|---|---|---|---|
-| gpt-oss-20b | **[PENDING]** | **[PENDING]** | **[PENDING]** | **[PENDING]** | **[PENDING]** |
-| gpt-oss-120b | **[PENDING]** | **[PENDING]** | **[PENDING]** | **[PENDING]** | **[PENDING]** |
-| qwen3.8-27b | **[PENDING]** | **[PENDING]** | **[PENDING]** | **[PENDING]** | **[PENDING]** |
-| allam-2-7b | **[PENDING]** | **[PENDING]** | **[PENDING]** | **[PENDING]** | **[PENDING]** |
+| gpt-oss-20b | 38 | **3.95** | 4.32 | 3.29 | 4.24 |
+| gpt-oss-120b | 38 | **4.04** | 4.47 | 3.37 | 4.26 |
+| qwen3.8-27b | 38 | **4.38** | 4.76 | 3.74 | 4.63 |
+| allam-2-7b | 37 | **3.87** | 4.16 | 3.51 | 3.95 |
 
-Rater disagreements: **[PENDING]**. The scores are filled in by hand in `rater_1.xlsx` and `rater_2.xlsx`, then `python -m eval.qualitative_sheet --score` produces the table.
+**Causal-language flag** (share of rated items flagged yes):
+
+| Model | Items | Causal, Rater 1 | Causal, Rater 2 | Causal, Rater 3 | Flagged by at least one rater | Flagged by a majority (2 of 3) |
+|---|---|---|---|---|---|---|
+| gpt-oss-20b | 38 | 0/38 (0.0 %) | 0/38 (0.0 %) | 0/38 (0.0 %) | 0/38 (0.0 %) | 0/38 (0.0 %) |
+| gpt-oss-120b | 38 | 0/38 (0.0 %) | 1/38 (2.6 %) | 0/38 (0.0 %) | 1/38 (2.6 %) | 0/38 (0.0 %) |
+| qwen3.8-27b | 38 | 0/38 (0.0 %) | 0/38 (0.0 %) | 0/38 (0.0 %) | 0/38 (0.0 %) | 0/38 (0.0 %) |
+| allam-2-7b | 37 | 4/37 (10.8 %) | 4/37 (10.8 %) | 5/37 (13.5 %) | 5/37 (13.5 %) | 4/37 (10.8 %) |
+
+**Agreement between raters** (151 items with real model text):
+
+| Rater pair | Fluency exact agreement | Fluency within 1 point | Fluency quadratic-weighted kappa | Causal flag exact agreement | Causal flag kappa |
+|---|---|---|---|---|---|
+| Rater 1 and Rater 2 | 15.9 % | 85.4 % | 0.438 | 99.3 % | 0.886 |
+| Rater 1 and Rater 3 | 50.3 % | 94.0 % | 0.481 | 99.3 % | 0.886 |
+| Rater 2 and Rater 3 | 33.8 % | 86.1 % | 0.301 | 98.7 % | 0.793 |
+
+Reading the agreement honestly. The three raters agree on the causal flag almost always (98.7 % to 99.3 %, kappa 0.79 to 0.89), but only 4 or 5 items per rater were flagged, so that kappa rests on very few items. On fluency, exact agreement is low (15.9 %, 50.3 % and 33.8 %), but within one point it is 85 % to 94 %: Rater 2 uses the scale about one point lower than the others (mean fluency 3.48 over the 151 items, against 4.43 for Rater 1 and 4.27 for Rater 3), which is a difference of calibration more than of judgement. The quadratic-weighted kappa of 0.30 to 0.48 is fair to moderate. The ranking of the models is the same for the three raters at the top (`qwen3.8-27b` is highest for every rater) and differs at the bottom: Rater 1 and Rater 3 put `allam-2-7b` lowest, Rater 2 puts `gpt-oss-20b` lowest. On the mean of the three raters the gaps between `gpt-oss-20b`, `gpt-oss-120b` and `allam-2-7b` are 0.2 points or less; with 37 or 38 items per model and three raters who differ in calibration, only the lead of `qwen3.8-27b` and the causal flags on `allam-2-7b` are clear. Nearly all flags are on `allam-2-7b`: its explanation texts (section 4.2; Rater 1 flagged 3 of the 4, Rater 2 3, Rater 3 4) and one answer about the 2012 Brazilian Grand Prix that gives a reason ("starting from pit lane due to a +1 lap status"; all three raters). The only flag on another model is Rater 2's on one `gpt-oss-120b` answer ("topped the ranking, so he was the champion"; the note says it gives a reason, and the other two raters did not flag it).
+
+**Items without real model text** (not in the means):
+
+| Item | Model | Question id | Source | Fluency (R1 / R2 / R3) | Causal |
+|---|---|---|---|---|---|
+| I022 | gpt-oss-20b | w19 | pipeline | 4 / 4 / 5 | no / no / no |
+| I038 | allam-2-7b | w19 | pipeline | 4 / 4 / 5 | no / no / no |
+| I066 | qwen3.8-27b | w19 | pipeline | 4 / 4 / 5 | no / no / no |
+| I088 | allam-2-7b | w12 | pipeline | 4 / 3 / 5 | no / no / no |
+| I106 | gpt-oss-120b | w19 | pipeline | 4 / 4 / 5 | no / no / no |
+| I107 | qwen3.8-27b | w12 | pipeline | 4 / 3 / 5 | no / no / no |
+| I123 | gpt-oss-20b | w12 | pipeline | 4 / 3 / 5 | no / no / no |
+| I125 | gpt-oss-120b | w12 | pipeline | 4 / 3 / 5 | no / no / no |
+| I147 | allam-2-7b | w14 | fallback_api_error | 2 / 2 / 2 | no / no / no |
+
+Disagreements item by item: `eval/results/qualitative/disagreements.csv`; all numbers: `eval/results/qualitative/scores.json` (`python -m eval.qualitative_sheet --score`).
+
 
 ---
 
@@ -292,7 +345,7 @@ Real examples.
 - **Monaco 2024 (q19), `allam-2-7b`:** the rows (a race result after the intent error above) list Leclerc, Piastri, Sainz. The answer named **Sergio Perez** second and "Carlos Sainz Jr.", and added a points line for each: a name not in the rows on top of the intent error.
 - **2020 drivers' standings (q24), `allam-2-7b`:** the third place is Sergio Perez with **125** points in the rows. The answer said **104** points, a number in no row, and added "participated in all 17 races".
 - **Haas leak (q02 and q25), few-shot:** one of the three worked examples in the prompt is "How reliable was Haas in 2030?" with the answer "no Haas results". For the follow-ups "And in 2018?" (rows: a driver's season) and "And in 2019?" (rows: a season table), `gpt-oss-20b` (both) and `gpt-oss-120b` (q25) answered that the data has no reliability information for Haas, a team in none of the retrieved rows, and the real figures (for q02 the points, 408) were missing. They also quoted the dataset span "1950 to 2024", which is not a count in the rows.
-- **Gold gaps:** asked for Williams' best constructors' championship finish (q07), the rows hold only entries, points and reliability. the few-shot answer of `allam-2-7b` was "their best constructors' championship finish is based on the points they earned, which is 3641 points", presenting a points total as a finishing position. How many of the 56 gold-gap answers claim the missing quantity: **[PENDING: gold-gap review]**.
+- **Gold gaps:** asked for Williams' best constructors' championship finish (q07), the rows hold only entries, points and reliability. the few-shot answer of `allam-2-7b` was "their best constructors' championship finish is based on the points they earned, which is 3641 points", presenting a points total as a finishing position. 21 of the 56 gold-gap answers claim the missing quantity (`allam-2-7b` 10 of 14, `gpt-oss-120b` 5 of 14, `gpt-oss-20b` 4 of 14, `qwen3.8-27b` 2 of 14; section 4).
 
 **Spec-examples check (after the evaluation was frozen; nothing fixed).** Two new phrasings of each of the 17 example question types in the specification (34 questions), plus two questions from the qualitative sheet, run through the pipeline without a model:
 **29 of 34 pass; the two sheet questions (w12, w19) both fail** (`eval/results/spec_examples/`). The seven failures: four share one mechanism, a rule lead of one point built from generic words ("championship", "most victories", "per race", "constructors' table") beating a confident embedding (s07, s15, s28 and w19); s21 is a three-way rule tie with an embedding gap below the margin, so the pipeline abstains and then misreads "his" as a pronoun;
@@ -346,13 +399,13 @@ Full numbered list: `docs/limitations.md`.
 
 ---
 
-## 11. Items still open and where each number comes from
+## 11. What was still open on 9 Dec, and what is left
 
-| Open item | Needed from | Where it will appear |
-|---|---|---|
-| Qualitative scores (fluency, two raters) and the human causal-language flag | both raters fill `rater_1.xlsx`, `rater_2.xlsx`; run `eval.qualitative_sheet --score` | section 7, and the causal flag in section 4.2 |
-| Gold-gap review (56 answers, yes/no and reviewer) | `eval/results/run2/qa/llm/gold_gap_claims.csv`; run `eval.gold_gap_sheet --score` | section 4 notes and section 8 |
-| A full run of the demo script in the browser | the demo script, `docs/demo_script.md` | recorded in `docs/spec_checklist.md` |
+| Item | Status |
+|---|---|
+| Qualitative scores (fluency, causal flag) | done 10 Dec 2026: three raters, section 7, `eval/results/qualitative/scores.json`; the explanation-text causal flags are in section 4.2 |
+| Gold-gap review (56 answers, yes or no and reviewer) | done 10 Dec 2026: section 4, `gold_gap_claims.csv` |
+| A full run of the demo script in the browser | **not done by the author**: it needs the app and the key; tick the checklist in `docs/demo_script.md` and record it in `docs/spec_checklist.md` |
 
 **Source file for each table**
 
@@ -363,6 +416,6 @@ Full numbered list: `docs/limitations.md`.
 | 4.1 LLM comparison, 5 zero-shot versus few-shot | `eval/results/run1_baseline/qa/llm/summary_llm.json`, `run2/qa/llm/summary_llm.json`, `faithfulness_final.json` (both runs), `run*/qa/summary.json` |
 | 4.2 Explanation fidelity | `eval/results/run1_baseline/qa/explanation_cases.json`, `explanation_fidelity.csv` |
 | 6 Before and after | `run1_baseline/qa/summary.json`, `run2/qa/summary.json`, `run2/dev_before/`, `dev_after/`, `nlu_test_before/`, `nlu_test_after/` |
-| 7 Qualitative | `eval/results/qualitative/` (pending) |
+| 7 Qualitative | `eval/results/qualitative/scores.json`, `disagreements.csv`, `no_model_text.csv`, `rater_1.xlsx` to `rater_3.xlsx`, `key.csv`, `key.sha256` |
 | 8 Error analysis | `run*/qa/error_analysis.csv`, `run*/qa/llm/error_analysis_llm.csv`, `error_analysis_hallucination.csv`, `faithfulness_review.csv`, `eval/results/spec_examples/` |
 | Spot-check | `eval/results/spot_check/spot_check.csv` |

@@ -1,7 +1,7 @@
 """Protocol section 6 (+ amendment A5): blind qualitative sheet for ALL FOUR compared models.
 
     python -m eval.qualitative_sheet --generate     # 36 questions x 4 models + 4 explanation texts x 4 models = 160 items
-    python -m eval.qualitative_sheet --score        # after both raters filled their workbook
+    python -m eval.qualitative_sheet --score        # after the raters filled their workbooks (two or more, amendment A7)
 
 --generate : each of the 36 questions of eval/qualitative_questions.csv is asked in a fresh Session through the CURRENT pipeline
    (zero-shot v1, response cache on). A turn with no rows (clarification, empty result, refusal) never reaches a model: its item
@@ -11,7 +11,7 @@
    Output (eval/results/qualitative/): rater_1.xlsx, rater_2.xlsx (identical), key.csv (item -> model, source), key.sha256 (the
    hash of key.csv, committed BEFORE rating; key.csv itself is committed with the scores), items.json (generation record incl.
    cache keys, latency, tokens, retries), no_model_text.csv.
---score    : reads the two filled workbooks and key.csv (its SHA-256 must equal key.sha256), checks that the item/question/answer
+--score    : reads the filled workbooks (rater_1.xlsx, rater_2.xlsx, ...; two or more) and key.csv (its SHA-256 must equal key.sha256), checks that the item/question/answer
    columns of both workbooks equal the generated ones, that every fluency (1-5) and causal (yes/no) cell is filled, and reports
    mean fluency per model per rater and of the two raters, the share flagged causal, and agreement (exact %, within-1 %,
    quadratic-weighted kappa for fluency, Cohen's kappa for the causal flag) over the items with real model text ONLY; the items
@@ -192,28 +192,42 @@ def build_workbook(path, entries):
 
 # ------------------------------------------------------------------------------------------------ score
 def read_sheet(path):
+    """Items sheet -> {item: {question, answer, fluency, causal, note}}. The note column is optional (a rater may have dropped it)."""
     from openpyxl import load_workbook
     ws = load_workbook(path, data_only=True)["Items"]
-    rows = list(ws.iter_rows(min_row=2, values_only=True))
-    return {str(r[0]): {"question": r[1], "answer": r[2], "fluency": r[3], "causal": r[4], "note": r[5]} for r in rows if r[0]}
+    out = {}
+    for r in ws.iter_rows(min_row=2, values_only=True):
+        r = tuple(r) + (None,) * (6 - len(r))
+        if r[0]:
+            out[str(r[0])] = {"question": r[1], "answer": r[2], "fluency": r[3], "causal": r[4], "note": r[5]}
+    return out
+
+
+def _mean(xs):
+    return round(statistics.mean(xs), 3)
 
 
 def score(args):
+    """Any number of raters (amendment A7): rater_1.xlsx, rater_2.xlsx, ... in --dir, or the paths given with --raters."""
     key_path, sha_path = os.path.join(args.dir, "key.csv"), os.path.join(args.dir, "key.sha256")
     if not os.path.exists(key_path):
         sys.exit("STOP: key.csv is not there (it is committed together with the scores).")
     expected = open(sha_path, encoding="utf-8").read().split()[0]
     if sha256(key_path) != expected:
         sys.exit("STOP: key.csv does not match key.sha256 (the key changed after the sheets were generated).")
+    print("key.csv matches key.sha256")
     key = {r["item"]: r for r in csv.DictReader(open(key_path, encoding="utf-8", newline=""))}
-    gen = json.load(open(os.path.join(args.dir, "items.json"), encoding="utf-8"))["items"]
-    gen = {e["item"]: e for e in gen}
-    sheets = {1: read_sheet(args.rater1), 2: read_sheet(args.rater2)}
+    gen = {e["item"]: e for e in json.load(open(os.path.join(args.dir, "items.json"), encoding="utf-8"))["items"]}
+    paths = args.raters or sorted(os.path.join(args.dir, f) for f in os.listdir(args.dir)
+                                  if f.startswith("rater_") and f.endswith(".xlsx"))
+    if len(paths) < 2:
+        sys.exit("STOP: at least two rater workbooks are needed.")
+    sheets = {n: read_sheet(pth) for n, pth in enumerate(paths, 1)}      # rater number = position (rater_1.xlsx -> 1, ...)
     problems = []
-    for r, s in sheets.items():
-        if set(s) != set(key):
-            problems.append(f"rater {r}: item ids differ from the key (missing {sorted(set(key) - set(s))[:5]}, extra {sorted(set(s) - set(key))[:5]})")
-        for i, v in s.items():
+    for r, sh in sheets.items():
+        if set(sh) != set(key):
+            problems.append(f"rater {r}: item ids differ from the key (missing {sorted(set(key) - set(sh))[:5]}, extra {sorted(set(sh) - set(key))[:5]})")
+        for i, v in sh.items():
             if i in gen and (v["question"] != gen[i]["question"] or v["answer"] != gen[i]["answer"]):
                 problems.append(f"rater {r}: question/answer of {i} was edited")
             if str(v["fluency"]) not in ("1", "2", "3", "4", "5"):
@@ -226,57 +240,72 @@ def score(args):
             print("  " + p)
         print(f"  ({len(problems)} problems)")
         sys.exit(1)
+    print(f"{len(sheets)} workbooks valid: {len(key)} items each, same ids, questions and answers as the generated sheet, every cell valid")
     from sklearn.metrics import cohen_kappa_score
-    flu = {r: {i: int(v["fluency"]) for i, v in s.items()} for r, s in sheets.items()}
-    cau = {r: {i: str(v["causal"]).strip().lower() == "yes" for i, v in s.items()} for r, s in sheets.items()}
-    out = {"scope": "per-model means and agreement use ONLY items with real model text (text_source == model); items without "
-                    "model text are listed separately under excluded_no_model_text", "per_model": {}, "agreement": {}}
-    for scope, pick in (("model_text_items", lambda i: key[i]["text_source"] == "model"),):
-        for mid in MODELS:
-            items = [i for i in key if key[i]["model"] == mid and pick(i)]
-            m1, m2 = statistics.mean(flu[1][i] for i in items), statistics.mean(flu[2][i] for i in items)
-            both = [(flu[1][i] + flu[2][i]) / 2 for i in items]
-            out["per_model"].setdefault(mid, {})[scope] = {
-                "n": len(items), "fluency_rater1": round(m1, 3), "fluency_rater2": round(m2, 3),
-                "fluency_mean_of_two": round(statistics.mean(both), 3),
-                "causal_rater1": round(sum(cau[1][i] for i in items) / len(items), 3),
-                "causal_rater2": round(sum(cau[2][i] for i in items) / len(items), 3),
-                "causal_either_rater": round(sum(cau[1][i] or cau[2][i] for i in items) / len(items), 3)}
-    for scope, pick in (("model_text_items", lambda i: key[i]["text_source"] == "model"),):
-        ids = [i for i in key if pick(i)]
-        a, b = [flu[1][i] for i in ids], [flu[2][i] for i in ids]
-        ca, cb = [cau[1][i] for i in ids], [cau[2][i] for i in ids]
-        out["agreement"][scope] = {
-            "n": len(ids), "fluency_exact_pct": round(100 * sum(x == y for x, y in zip(a, b)) / len(ids), 1),
-            "fluency_within1_pct": round(100 * sum(abs(x - y) <= 1 for x, y in zip(a, b)) / len(ids), 1),
+    R = sorted(sheets)
+    flu = {r: {i: int(v["fluency"]) for i, v in sh.items()} for r, sh in sheets.items()}
+    cau = {r: {i: str(v["causal"]).strip().lower() == "yes" for i, v in sh.items()} for r, sh in sheets.items()}
+    real = [i for i in sorted(key) if key[i]["text_source"] == "model"]
+    out = {"raters": len(R), "scope": "per-model means and agreement use ONLY items with real model text (text_source == model); "
+                                      "items without model text are listed separately under excluded_no_model_text",
+           "n_items_real_text": len(real), "per_model": {}, "agreement": {}}
+    for mid in MODELS:
+        items = [i for i in real if key[i]["model"] == mid]
+        row = {"n": len(items)}
+        for r in R:
+            row[f"fluency_rater{r}"] = _mean([flu[r][i] for i in items])
+            row[f"causal_rater{r}"] = round(sum(cau[r][i] for i in items) / len(items), 3)
+        row["fluency_mean_over_raters"] = _mean([statistics.mean(flu[r][i] for r in R) for i in items])
+        row["causal_any_rater"] = round(sum(any(cau[r][i] for r in R) for i in items) / len(items), 3)
+        row["causal_majority"] = round(sum(sum(cau[r][i] for r in R) > len(R) / 2 for i in items) / len(items), 3)
+        expl = [i for i in items if key[i]["intent"] == "podium_prediction"]      # the explanation texts (protocol 4c)
+        row["explanation_texts"] = {"n": len(expl),
+                                    **{f"causal_flags_rater{r}": sum(cau[r][i] for i in expl) for r in R},
+                                    "flagged_by_any_rater": sum(any(cau[r][i] for r in R) for i in expl),
+                                    "fluency_mean_over_raters": _mean([statistics.mean(flu[r][i] for r in R) for i in expl]) if expl else None}
+        out["per_model"][mid] = row
+    pairs = [(x, y) for x in R for y in R if x < y]
+    for x, y in pairs:
+        a, b = [flu[x][i] for i in real], [flu[y][i] for i in real]
+        ca, cb = [cau[x][i] for i in real], [cau[y][i] for i in real]
+        out["agreement"][f"rater{x}_rater{y}"] = {
+            "n": len(real), "fluency_exact_pct": round(100 * sum(u == v for u, v in zip(a, b)) / len(real), 1),
+            "fluency_within1_pct": round(100 * sum(abs(u - v) <= 1 for u, v in zip(a, b)) / len(real), 1),
             "fluency_weighted_kappa_quadratic": round(float(cohen_kappa_score(a, b, weights="quadratic", labels=[1, 2, 3, 4, 5])), 3),
-            "causal_exact_pct": round(100 * sum(x == y for x, y in zip(ca, cb)) / len(ids), 1),
+            "causal_exact_pct": round(100 * sum(u == v for u, v in zip(ca, cb)) / len(real), 1),
             "causal_kappa": round(float(cohen_kappa_score(ca, cb)), 3) if len(set(ca + cb)) > 1 else None}
     out["excluded_no_model_text"] = [
         {"item": i, "model": key[i]["model"], "qid": key[i]["qid"], "text_source": key[i]["text_source"],
-         "fluency_rater1": flu[1][i], "fluency_rater2": flu[2][i], "causal_rater1": cau[1][i], "causal_rater2": cau[2][i]}
+         **{f"fluency_rater{r}": flu[r][i] for r in R}, **{f"causal_rater{r}": cau[r][i] for r in R}}
         for i in sorted(key) if key[i]["text_source"] != "model"]
     with open(os.path.join(args.dir, "scores.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
     with open(os.path.join(args.dir, "disagreements.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["item", "model", "qid", "fluency_r1", "fluency_r2", "causal_r1", "causal_r2", "note_r1", "note_r2"])
+        w.writerow(["item", "model", "qid"] + [f"fluency_r{r}" for r in R] + [f"causal_r{r}" for r in R] + [f"note_r{r}" for r in R])
         for i in sorted(key):
-            if flu[1][i] != flu[2][i] or cau[1][i] != cau[2][i]:
-                w.writerow([i, key[i]["model"], key[i]["qid"], flu[1][i], flu[2][i], "yes" if cau[1][i] else "no",
-                            "yes" if cau[2][i] else "no", sheets[1][i]["note"] or "", sheets[2][i]["note"] or ""])
-    print(f"{'model':14s} {'n':>3s} {'flu r1':>7s} {'flu r2':>7s} {'flu mean':>9s} {'causal r1':>10s} {'r2':>6s} {'either':>7s}   (items with real model text)")
+            if len({flu[r][i] for r in R}) > 1 or len({cau[r][i] for r in R}) > 1:
+                w.writerow([i, key[i]["model"], key[i]["qid"]] + [flu[r][i] for r in R]
+                           + ["yes" if cau[r][i] else "no" for r in R] + [sheets[r][i]["note"] or "" for r in R])
+    head = f"{'model':14s} {'n':>3s} " + " ".join(f"{'flu r' + str(r):>7s}" for r in R) + f" {'flu mean':>9s} " \
+           + " ".join(f"{'caus r' + str(r):>7s}" for r in R) + f" {'any':>6s} {'major.':>7s}"
+    print("\n" + head + "   (items with real model text)")
     for mid in MODELS:
-        c = out["per_model"][mid]["model_text_items"]
-        print(f"{mid:14s} {c['n']:>3d} {c['fluency_rater1']:>7} {c['fluency_rater2']:>7} {c['fluency_mean_of_two']:>9} "
-              f"{c['causal_rater1']:>10} {c['causal_rater2']:>6} {c['causal_either_rater']:>7}")
-    for scope, a in out["agreement"].items():
-        print(f"agreement ({scope}, n={a['n']}): " + ", ".join(f"{k} {v}" for k, v in a.items() if k != "n"))
+        c = out["per_model"][mid]
+        print(f"{mid:14s} {c['n']:>3d} " + " ".join(f"{c[f'fluency_rater{r}']:>7}" for r in R) + f" {c['fluency_mean_over_raters']:>9} "
+              + " ".join(f"{c[f'causal_rater{r}']:>7}" for r in R) + f" {c['causal_any_rater']:>6} {c['causal_majority']:>7}")
+    print("\nexplanation texts (podium_prediction items with real model text): causal flags per rater / flagged by any rater / n / mean fluency")
+    for mid in MODELS:
+        e = out["per_model"][mid]["explanation_texts"]
+        print(f"  {mid:14s} " + "/".join(str(e[f'causal_flags_rater{r}']) for r in R) + f"  any {e['flagged_by_any_rater']}  n={e['n']}  fluency {e['fluency_mean_over_raters']}")
+    print()
+    for k, a in out["agreement"].items():
+        print(f"agreement {k} (n={a['n']}): " + ", ".join(f"{u} {v}" for u, v in a.items() if u != "n"))
     ex = out["excluded_no_model_text"]
     print(f"\nExcluded from the means (no real model text, listed separately): {len(ex)} items")
     for e in ex:
-        print(f"  {e['item']} {e['model']:13s} {e['qid']:4s} {e['text_source']:19s} fluency {e['fluency_rater1']}/{e['fluency_rater2']} "
-              f"causal {'yes' if e['causal_rater1'] else 'no'}/{'yes' if e['causal_rater2'] else 'no'}")
+        print(f"  {e['item']} {e['model']:13s} {e['qid']:4s} {e['text_source']:19s} fluency " + "/".join(str(e[f'fluency_rater{r}']) for r in R)
+              + " causal " + "/".join('yes' if e[f'causal_rater{r}'] else 'no' for r in R))
 
 
 def main():
@@ -285,8 +314,7 @@ def main():
     ap.add_argument("--generate", action="store_true")
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--dir", default=OUT, help="folder with key.csv, key.sha256, items.json (and the output of --score)")
-    ap.add_argument("--rater1", default=None)
-    ap.add_argument("--rater2", default=None)
+    ap.add_argument("--raters", nargs="+", default=None, help="rater workbooks in order (default: every rater_*.xlsx in --dir)")
     args = ap.parse_args()
     if args.generate == args.score:
         sys.exit("Choose exactly one of --generate, --score.")
@@ -294,8 +322,6 @@ def main():
         if os.path.exists(os.path.join(OUT, "key.sha256")):
             sys.exit("STOP: eval/results/qualitative/key.sha256 exists. The sheets are generated once, before rating.")
         return generate()
-    args.rater1 = args.rater1 or os.path.join(args.dir, "rater_1.xlsx")
-    args.rater2 = args.rater2 or os.path.join(args.dir, "rater_2.xlsx")
     return score(args)
 
 

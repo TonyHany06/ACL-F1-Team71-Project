@@ -374,3 +374,12 @@ independent one. Section 5.5 is not edited; this amendment replaces its second h
 (`eval/spec_examples_check.py`, `eval/spec_examples.csv`, results in `eval/results/spec_examples/`) was added after run2, not as an evaluation of the
 tuned system but as a look for gaps; its 2 x 17 questions were not used to change any code, and its failures are listed in `docs/limitations.md` (items 24 to 27).
 
+**A7, 10 Dec 2026, at scoring time (qualitative sheet and gold-gap review).** Sections 4c and 6 name two raters. Three raters rated the 160 items: all are members of the team. Rater 1 rated
+without assistance. Raters 2 and 3 used an AI tool to draft their ratings and then reviewed and corrected them by hand. The workbooks are cited as Rater 1, Rater 2 and Rater 3; the "Rater name" cell
+of each workbook was cleared before the files were committed, and no score or note was changed (the Items sheets are byte-identical before and after). Consequences: (1) `eval/qualitative_sheet.py --score` was extended from two
+raters to any number (generation code unchanged); it first checks `key.csv` against `key.sha256`, validates every workbook (160 items, the generated ids, questions and answers, every cell valid) and reports mean fluency per model per rater and over the raters, the causal-flag
+share per model per rater, by any rater and by a majority, the causal flags on the explanation texts (protocol 4c), and for each rater pair the exact agreement, the within-one-point agreement and the quadratic-weighted kappa
+for fluency, plus the exact agreement and Cohen's kappa for the causal flag, over the 151 items with real model text; (2) the 9 items without model text (the pipeline's text for w12 and w19 under four model labels, and one failed `allam-2-7b` call) are listed separately, not averaged; (3) Rater 1,
+the only unassisted rater, is reported alone next to the mean of the three, because the AI-assisted ratings are not independent of a tool that may share biases with the models rated; (4) the gold-gap sheet (protocol 2.5) was reviewed by one team member, recorded in its `reviewer` column; only that column was written.
+Protocol 4c asks for a human causal-language flag on the explanation texts: it is the flag of these three raters on cases 1, 2, 4 and 5 (case 3 is not in the sheet, so its keyword hit is unrated). Sections 4c and 6 are not edited.
+

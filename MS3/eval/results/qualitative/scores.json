@@ -1,0 +1,223 @@
+{
+ "raters": 3,
+ "scope": "per-model means and agreement use ONLY items with real model text (text_source == model); items without model text are listed separately under excluded_no_model_text",
+ "n_items_real_text": 151,
+ "per_model": {
+  "gpt-oss-20b": {
+   "n": 38,
+   "fluency_rater1": 4.316,
+   "causal_rater1": 0.0,
+   "fluency_rater2": 3.289,
+   "causal_rater2": 0.0,
+   "fluency_rater3": 4.237,
+   "causal_rater3": 0.0,
+   "fluency_mean_over_raters": 3.947,
+   "causal_any_rater": 0.0,
+   "causal_majority": 0.0,
+   "explanation_texts": {
+    "n": 4,
+    "causal_flags_rater1": 0,
+    "causal_flags_rater2": 0,
+    "causal_flags_rater3": 0,
+    "flagged_by_any_rater": 0,
+    "fluency_mean_over_raters": 3.083
+   }
+  },
+  "gpt-oss-120b": {
+   "n": 38,
+   "fluency_rater1": 4.474,
+   "causal_rater1": 0.0,
+   "fluency_rater2": 3.368,
+   "causal_rater2": 0.026,
+   "fluency_rater3": 4.263,
+   "causal_rater3": 0.0,
+   "fluency_mean_over_raters": 4.035,
+   "causal_any_rater": 0.026,
+   "causal_majority": 0.0,
+   "explanation_texts": {
+    "n": 4,
+    "causal_flags_rater1": 0,
+    "causal_flags_rater2": 0,
+    "causal_flags_rater3": 0,
+    "flagged_by_any_rater": 0,
+    "fluency_mean_over_raters": 3.167
+   }
+  },
+  "qwen3.8-27b": {
+   "n": 38,
+   "fluency_rater1": 4.763,
+   "causal_rater1": 0.0,
+   "fluency_rater2": 3.737,
+   "causal_rater2": 0.0,
+   "fluency_rater3": 4.632,
+   "causal_rater3": 0.0,
+   "fluency_mean_over_raters": 4.377,
+   "causal_any_rater": 0.0,
+   "causal_majority": 0.0,
+   "explanation_texts": {
+    "n": 4,
+    "causal_flags_rater1": 0,
+    "causal_flags_rater2": 0,
+    "causal_flags_rater3": 0,
+    "flagged_by_any_rater": 0,
+    "fluency_mean_over_raters": 3.5
+   }
+  },
+  "allam-2-7b": {
+   "n": 37,
+   "fluency_rater1": 4.162,
+   "causal_rater1": 0.108,
+   "fluency_rater2": 3.514,
+   "causal_rater2": 0.108,
+   "fluency_rater3": 3.946,
+   "causal_rater3": 0.135,
+   "fluency_mean_over_raters": 3.874,
+   "causal_any_rater": 0.135,
+   "causal_majority": 0.108,
+   "explanation_texts": {
+    "n": 4,
+    "causal_flags_rater1": 3,
+    "causal_flags_rater2": 3,
+    "causal_flags_rater3": 4,
+    "flagged_by_any_rater": 4,
+    "fluency_mean_over_raters": 2.0
+   }
+  }
+ },
+ "agreement": {
+  "rater1_rater2": {
+   "n": 151,
+   "fluency_exact_pct": 15.9,
+   "fluency_within1_pct": 85.4,
+   "fluency_weighted_kappa_quadratic": 0.438,
+   "causal_exact_pct": 99.3,
+   "causal_kappa": 0.886
+  },
+  "rater1_rater3": {
+   "n": 151,
+   "fluency_exact_pct": 50.3,
+   "fluency_within1_pct": 94.0,
+   "fluency_weighted_kappa_quadratic": 0.481,
+   "causal_exact_pct": 99.3,
+   "causal_kappa": 0.886
+  },
+  "rater2_rater3": {
+   "n": 151,
+   "fluency_exact_pct": 33.8,
+   "fluency_within1_pct": 86.1,
+   "fluency_weighted_kappa_quadratic": 0.301,
+   "causal_exact_pct": 98.7,
+   "causal_kappa": 0.793
+  }
+ },
+ "excluded_no_model_text": [
+  {
+   "item": "I022",
+   "model": "gpt-oss-20b",
+   "qid": "w19",
+   "text_source": "pipeline",
+   "fluency_rater1": 4,
+   "fluency_rater2": 4,
+   "fluency_rater3": 5,
+   "causal_rater1": false,
+   "causal_rater2": false,
+   "causal_rater3": false
+  },
+  {
+   "item": "I038",
+   "model": "allam-2-7b",
+   "qid": "w19",
+   "text_source": "pipeline",
+   "fluency_rater1": 4,
+   "fluency_rater2": 4,
+   "fluency_rater3": 5,
+   "causal_rater1": false,
+   "causal_rater2": false,
+   "causal_rater3": false
+  },
+  {
+   "item": "I066",
+   "model": "qwen3.8-27b",
+   "qid": "w19",
+   "text_source": "pipeline",
+   "fluency_rater1": 4,
+   "fluency_rater2": 4,
+   "fluency_rater3": 5,
+   "causal_rater1": false,
+   "causal_rater2": false,
+   "causal_rater3": false
+  },
+  {
+   "item": "I088",
+   "model": "allam-2-7b",
+   "qid": "w12",
+   "text_source": "pipeline",
+   "fluency_rater1": 4,
+   "fluency_rater2": 3,
+   "fluency_rater3": 5,
+   "causal_rater1": false,
+   "causal_rater2": false,
+   "causal_rater3": false
+  },
+  {
+   "item": "I106",
+   "model": "gpt-oss-120b",
+   "qid": "w19",
+   "text_source": "pipeline",
+   "fluency_rater1": 4,
+   "fluency_rater2": 4,
+   "fluency_rater3": 5,
+   "causal_rater1": false,
+   "causal_rater2": false,
+   "causal_rater3": false
+  },
+  {
+   "item": "I107",
+   "model": "qwen3.8-27b",
+   "qid": "w12",
+   "text_source": "pipeline",
+   "fluency_rater1": 4,
+   "fluency_rater2": 3,
+   "fluency_rater3": 5,
+   "causal_rater1": false,
+   "causal_rater2": false,
+   "causal_rater3": false
+  },
+  {
+   "item": "I123",
+   "model": "gpt-oss-20b",
+   "qid": "w12",
+   "text_source": "pipeline",
+   "fluency_rater1": 4,
+   "fluency_rater2": 3,
+   "fluency_rater3": 5,
+   "causal_rater1": false,
+   "causal_rater2": false,
+   "causal_rater3": false
+  },
+  {
+   "item": "I125",
+   "model": "gpt-oss-120b",
+   "qid": "w12",
+   "text_source": "pipeline",
+   "fluency_rater1": 4,
+   "fluency_rater2": 3,
+   "fluency_rater3": 5,
+   "causal_rater1": false,
+   "causal_rater2": false,
+   "causal_rater3": false
+  },
+  {
+   "item": "I147",
+   "model": "allam-2-7b",
+   "qid": "w14",
+   "text_source": "fallback_api_error",
+   "fluency_rater1": 2,
+   "fluency_rater2": 2,
+   "fluency_rater3": 2,
+   "causal_rater1": false,
+   "causal_rater2": false,
+   "causal_rater3": false
+  }
+ ]
+}
