@@ -143,6 +143,13 @@ def main():
           and t.intent == "pit_stops" and [r.template_id for r in t.results] == ["pit_average"]
           and first(t, "stops_recorded") == 76 and first(t, "long_stops_left_out") == 7)
 
+    print("\n=== S8d first and last season of a team (team_history, chronology wording, no driver)")
+    s = Session(res, logger)
+    t = say(s, "When did Haas enter Formula 1?")
+    check("team_seasons for Haas: first season 2016, last 2024, not the line-up", t.kind == "answer" and t.intent == "team_history"
+          and [r.template_id for r in t.results] == ["team_seasons"] and first(t, "first_season") == 2016
+          and first(t, "last_season") == 2024)
+
     print("\n=== S9 refusal first")
     s = Session(res, logger)
     t = say(s, "What is the salary of Max Verstappen?")

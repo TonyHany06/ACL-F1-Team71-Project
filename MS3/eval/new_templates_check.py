@@ -109,7 +109,33 @@ def pit_average(rt):
     return n, mism
 
 
-CHECKS = {"race_laps": race_laps, "pit_average": pit_average}
+def team_seasons(rt):
+    """Every constructor: first/last season and counts from results x races; separately listed = names starting with 'name-'."""
+    res, races, con = csv("results.csv"), csv("races.csv"), csv("constructors.csv")
+    df = res[["raceId", "constructorId"]].merge(races[["raceId", "year"]], on="raceId")
+    stat = {int(c): (int(g["year"].min()), int(g["year"].max()), int(g["year"].nunique()), int(g["raceId"].nunique()))
+            for c, g in df.groupby("constructorId")}
+    names = dict(zip(con["constructorId"].astype(int), con["name"]))
+    mism = []
+    for cid, name in names.items():
+        rows = rt.run_template("team_seasons", {**NONE, "constructor_id": cid}, with_graph=False).rows
+        if cid not in stat:
+            if rows:
+                mism.append({"constructorId": cid, "name": name, "problem": "graph returned a row for a team with no results"})
+            continue
+        f, l, ns, nr = stat[cid]
+        sep = sorted(f"{names[v]} ({stat[v][0]}-{stat[v][1]})" for v in stat if names[v].startswith(name + "-"))
+        if not rows:
+            mism.append({"constructorId": cid, "name": name, "problem": "graph returned no row"})
+            continue
+        r = rows[0]
+        got = (r["constructor"], r["first_season"], r["last_season"], r["seasons_raced"], r["races"], sorted(r["listed_separately"]))
+        if got != (name, f, l, ns, nr, sep):
+            mism.append({"constructorId": cid, "graph": got, "csv": (name, f, l, ns, nr, sep)})
+    return len(names), mism
+
+
+CHECKS = {"race_laps": race_laps, "pit_average": pit_average, "team_seasons": team_seasons}
 
 
 def main():

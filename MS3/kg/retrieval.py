@@ -28,6 +28,13 @@ FASTEST_LAP = re.compile(r"\b(fastest|quickest|best) lap\b")
 AVG_WORD = re.compile(r"\b(average|avg|mean|typical|typically|on average)\b")
 STOP_TIME_WORD = re.compile(r"\b(time|times|duration|durations|long|seconds|quick|quickly|slow|slowly|lasted?|take|took)\b")
 STOP_COUNT_WORD = re.compile(r"\b(how many|number of|count|per race|per grand prix|per gp|each race|stops? per)\b")
+# team chronology (same wording family as nlu.intents.CHRONO, kept here so kg does not import nlu)
+TEAM_CHRONO = re.compile(r"\b(debut\w*|(first|last|final|earliest|latest) (season|year|appearance|entry|time)|"
+                         r"(first|last) (enter|entered|appear|appeared|compete|competed|race|raced)|"
+                         r"(enter|entered|join|joined|leave|left|withdraw|withdrew|quit|return|returned|exit|exited|stop|stopped|"
+                         r"start|started|begin|began) (competing|racing|f1|formula one|formula 1|the (grid|sport|championship))|"
+                         r"(return|returned|returning) (to|as)|appearance on the grid)\b")
+TEAM_PEOPLE = re.compile(r"\b(who|drivers?|line ?up|pairing|partnered)\b")
 LAPS_WORD = re.compile(r"\blaps?\b")
 LAPS_NOT_LENGTH = re.compile(r"\b(led|lead|leading|fastest|quickest|best|behind|safety|completed by|per driver)\b")
 
@@ -105,6 +112,8 @@ def plan(intent, slots, question=""):
         if has("driver_id"):
             return Plan(["driver_teams"])
         if has("constructor_id"):
+            if TEAM_CHRONO.search(q) and not TEAM_PEOPLE.search(q):
+                return Plan(["team_seasons"])      # "when did Haas enter Formula 1?", "Toyota's last season"
             return Plan(["team_lineup"])
         if has("year_from") and has("year_to") and slots["year_from"] != slots["year_to"]:
             return Plan(["team_changes"])

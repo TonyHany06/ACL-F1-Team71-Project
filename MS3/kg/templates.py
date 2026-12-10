@@ -432,6 +432,25 @@ RETURN [p, p2] AS paths LIMIT 6""",
           "The subgraph shows each driver's last race for the team in the period."))
 
 add(Template(
+    "team_seasons", "team_history",
+    "First and last season of one constructor in the data, with the number of seasons and races.",
+    """MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)
+WITH c, min(s.year) AS first_season, max(s.year) AS last_season, count(DISTINCT s) AS seasons_raced, count(DISTINCT ra) AS races
+OPTIONAL MATCH (v:Constructor)<-[:FOR_CONSTRUCTOR]-(:Result)-[:FOR_RACE]->(vr:Race)
+WHERE v.constructor_name STARTS WITH c.constructor_name + '-'
+WITH c, first_season, last_season, seasons_raced, races, v, min(vr.year) AS vf, max(vr.year) AS vl ORDER BY vf
+RETURN c.constructor_name AS constructor, first_season, last_season, seasons_raced, races,
+       collect(CASE WHEN v IS NOT NULL THEN v.constructor_name + ' (' + toString(vf) + '-' + toString(vl) + ')' END)
+         AS listed_separately LIMIT 1""",
+    required=["constructor_id"], hops=3,
+    scope="first_season and last_season are the first and last season in which this constructor, under exactly this name, "
+          "has a race entry in the data (1950-2024), and seasons_raced counts the seasons with an entry (fewer than the span "
+          "if it missed years). A last season of 2024 means it was still racing at the end of the data. A renamed team is a "
+          "different constructor with its own dates. listed_separately names other constructors whose name starts with this "
+          "name and a hyphen (early cars with a different engine), each with its own years; they can be the same team or a "
+          "different organisation, and are not included in the dates."))
+
+add(Template(
     "team_changes", "team_history",
     "Drivers whose main constructor in one season differs from their main constructor in another season.",
     """MATCH (d:Driver)<-[:BY_DRIVER]-(r:Result)-[:FOR_RACE]->(ra:Race)
