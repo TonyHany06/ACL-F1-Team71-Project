@@ -43,6 +43,18 @@ def page_text(at):
     return html.unescape("\n".join(parts))      # the page shows &#x27; as an apostrophe
 
 
+def has_badge(txt, letter):
+    return f"gl-badge-{letter}'>{letter}</span>" in txt
+
+
+def has_model_id(txt, model_id):
+    return re.search(r"<span class='gl-model'>" + re.escape(model_id) + r"</span>", txt) is not None
+
+
+def badge_ok(txt, letter, model_id):
+    return has_badge(txt, letter) and has_model_id(txt, model_id)
+
+
 def common(at, label):
     check(f"{label}: chat input visible", len(at.chat_input) == 1)
     check(f"{label}: no exception on the page", len(at.exception) == 0)
@@ -271,7 +283,7 @@ def prediction_scenarios():
             at.radio(key="view").set_value("Chat").run()
             send(at, "Who won the 2021 championship?")
             txt = page_text(at)
-            check("chat still answers", "A · openai/gpt-oss-120b" in txt or "From the knowledge graph" in txt)
+            check("chat still answers", badge_ok(txt, "A", "openai/gpt-oss-120b") or "From the knowledge graph" in txt)
             common(at, "P7 chat")
     finally:
         st.cache_resource.clear()
@@ -446,8 +458,9 @@ def main():
     print("\n=== 2. example question -> answer + trace")
     buttons(at)[EXAMPLE_1].click().run()
     txt = page_text(at)
-    check("both model columns labelled with model ids",
-          "A · openai/gpt-oss-120b" in txt and "B · qwen/qwen3.8-27b" in txt)
+    check("badge A and badge B present", has_badge(txt, "A") and has_badge(txt, "B"))
+    check("model ids inside the gl-model spans (A = gpt-oss-120b, B = qwen3.8-27b)",
+          has_model_id(txt, "openai/gpt-oss-120b") and has_model_id(txt, "qwen/qwen3.8-27b"))
     check("answer mentions 9 (Hamilton's Silverstone wins)", "9" in txt)
     check("trace expander present", any(e.label == "How I got this" for e in at.expander))
     check("trace shows the Cypher and the parameters", len(at.code) >= 1 and "driver_id" in txt)
@@ -462,7 +475,7 @@ def main():
         txt = page_text(at)
         check("page redrawn with the graph unreachable: trace, Cypher and rows still shown",
               any(e.label == "How I got this" for e in at.expander) and len(at.code) >= 1 and len(at.dataframe) >= 2
-              and "A · openai/gpt-oss-120b" in txt)
+              and badge_ok(txt, "A", "openai/gpt-oss-120b"))
         check("no exception while redrawing", len(at.exception) == 0)
 
     print("\n=== 3. clarification turn")
@@ -485,7 +498,7 @@ def main():
     txt = page_text(at)
     check("exact sentence shown", "The knowledge graph has no data for that question." in txt)
     check("no trace and no model columns", not any(e.label == "How I got this" for e in at.expander)
-          and "A · " not in txt)
+          and "<span class='gl-badge" not in txt)
     common(at, "empty")
 
     print("\n=== 5. simulated model failure (invalid key, cache bypassed: a real HTTP 401)")
@@ -570,7 +583,7 @@ def main():
         common(at, "neo4j down")
         send(at, "Who won the 2021 championship?")
         txt = page_text(at)
-        check("message gets the polite stop, no answer", "Neo4j is not reachable" in txt and "A · " not in txt)
+        check("message gets the polite stop, no answer", "Neo4j is not reachable" in txt and "<span class='gl-badge" not in txt)
         common(at, "neo4j down, message sent")
 
     print("\n=== 9. Injected CSS (ui/theme.py)")                       # design piece 1: a stray tag once made the CSS print as text

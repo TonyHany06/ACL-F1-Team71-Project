@@ -72,8 +72,17 @@ CSS = """
 [data-testid="stChatMessage"]:has(> [data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"]::before {content: "Team radio"; display: block;
   font-family: var(--gl-ui); font-weight: 500; font-size: 0.75rem; color: #9A9AA5; margin-bottom: 0.2rem;}
 [data-testid="stChatMessage"]:has(> [data-testid="stChatMessageAvatarUser"]) .gl-answer {color: #FFFFFF; font-weight: 600; font-size: 1.15rem;}
+[data-testid="stColumn"]:has(.gl-badge) {background: #FFFFFF; border: 1px solid #E4E4EA; padding: 1rem 1.1rem;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);}
+[data-testid="stColumn"]:has(.gl-badge-A) {border-left: 4px solid #E10600;}
+[data-testid="stColumn"]:has(.gl-badge-B) {border-left: 4px solid #15151E;}
+.gl-badge {display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+  margin-right: 0.5rem; vertical-align: middle; color: #FFFFFF; font-family: var(--gl-display); font-weight: 700; font-style: italic; font-size: 0.95rem; line-height: 1;}
+.gl-badge-A {background: #E10600;}
+.gl-badge-B {background: #15151E;}
 </style>
 """
+
 
 
 def inject_theme():

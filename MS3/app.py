@@ -249,7 +249,8 @@ def render_answer(turn, models_used, cfg_by_id, idx=0):
         with col:
             meta = "" if a.error else (f"{(a.latency_ms or 0) / 1000:.1f} s, {a.input_tokens} tokens in, "
                                        f"{a.output_tokens} out" + (" · cached" if a.cached else ""))
-            st.markdown(f"<span class='gl-model'>{letter} · {html.escape(model_label(cfg_by_id, mid))}</span> "
+            st.markdown(f"<span class='gl-badge gl-badge-{letter}'>{letter}</span>"
+                        f"<span class='gl-model'>{html.escape(model_label(cfg_by_id, mid))}</span> "
                         f"<span class='gl-meta'>{meta}</span>", unsafe_allow_html=True)
             if a.error:
                 flag("yellow", API_ERROR)                       # only this text; the technical reason stays in the log
