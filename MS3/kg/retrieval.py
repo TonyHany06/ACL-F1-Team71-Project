@@ -25,6 +25,14 @@ WIN_WORD = re.compile(r"\b(win|wins|won|winning|victory|victories)\b")
 WHEN_WORD = re.compile(r"\b(when|what year|which years?|which seasons?|in which (year|season)s?|first|last|latest|"
                        r"most recent|recently|years?)\b")
 FASTEST_LAP = re.compile(r"\b(fastest|quickest|best) lap\b")
+LAPS_WORD = re.compile(r"\blaps?\b")
+LAPS_NOT_LENGTH = re.compile(r"\b(led|lead|leading|fastest|quickest|best|behind|safety|completed by|per driver)\b")
+
+
+def is_laps_question(question):
+    """'How many laps was ...?': the length of a race in laps. Not laps led, laps behind a safety car or fastest laps."""
+    q = question.lower()
+    return bool(LAPS_WORD.search(q)) and not LAPS_NOT_LENGTH.search(q)
 
 
 @dataclass
@@ -59,6 +67,8 @@ def plan(intent, slots, question=""):
             return Plan(["race_fastest_lap", "race_result"])   # the fastest-lap holder may be outside the top 10
         return Plan(["race_result"])
     if intent == "circuit_facts":
+        if has("race_id") and is_laps_question(q):
+            return Plan(["race_laps"])             # "how many laps was the 2023 Monaco Grand Prix?"
         return Plan(["circuit_info", "circuit_winners"]) if has("circuit_id") else Plan(missing="circuit_id")
     if intent == "qualifying_grid":
         if has("race_id"):

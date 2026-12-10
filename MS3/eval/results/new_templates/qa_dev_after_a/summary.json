@@ -1,0 +1,62 @@
+{
+ "run_at": "2026-12-10 18:50:07",
+ "commit": "7ff3baee7e36d6e4013f93a6ca4d0895b378fb4a",
+ "nlu_kg_session_llm_dirty": true,
+ "overall": {
+  "n": 57,
+  "correct": 56,
+  "accuracy": 0.982
+ },
+ "targeted_T1_T7": {
+  "n": 40,
+  "correct": 39,
+  "accuracy": 0.975
+ },
+ "regression": {
+  "n": 17,
+  "correct": 17,
+  "accuracy": 1.0
+ },
+ "by_failure_type": {
+  "T1_polite_request_as_prediction": {
+   "n": 6,
+   "correct": 6,
+   "accuracy": 1.0
+  },
+  "T2_how_many_races_about_one_subject": {
+   "n": 6,
+   "correct": 6,
+   "accuracy": 1.0
+  },
+  "T3_standings_words_with_one_entity_no_year": {
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0
+  },
+  "T4_team_chronology": {
+   "n": 6,
+   "correct": 5,
+   "accuracy": 0.833
+  },
+  "T5_race_attribute_laps_or_distance": {
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0
+  },
+  "T6_non_F1_motorsport": {
+   "n": 7,
+   "correct": 7,
+   "accuracy": 1.0
+  },
+  "T7_past_season_after_the_data": {
+   "n": 5,
+   "correct": 5,
+   "accuracy": 1.0
+  },
+  "regression": {
+   "n": 17,
+   "correct": 17,
+   "accuracy": 1.0
+  }
+ }
+}

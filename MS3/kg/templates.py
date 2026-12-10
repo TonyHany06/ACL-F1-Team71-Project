@@ -219,6 +219,21 @@ MATCH p = (ci)<-[:AT_CIRCUIT]-(ra)<-[:FOR_RACE]-(r)-[:BY_DRIVER]->(d)
 RETURN [p] AS paths""",
     scope="Top 5 winners at the circuit. The subgraph shows the 5 most recent wins there."))
 
+add(Template(
+    "race_laps", "circuit_facts",
+    "Number of laps of one race (the laps completed by the winner) with the winner and the winner's race time.",
+    """MATCH (ra:Race {raceId: $race_id})<-[:FOR_RACE]-(r:Result {position: 1})-[:BY_DRIVER]->(d:Driver)
+RETURN ra.year AS season, ra.name AS race, max(r.laps) AS laps,
+       collect(d.forename + ' ' + d.surname) AS winner, max(r.time) AS winner_race_time LIMIT 1""",
+    required=["race_id"], hops=2,
+    graph_cypher="""MATCH (ra:Race {raceId: $race_id})<-[:FOR_RACE]-(r:Result {position: 1})-[:BY_DRIVER]->(d:Driver)
+MATCH p = (d)<-[:BY_DRIVER]-(r)-[:FOR_RACE]->(ra)-[:AT_CIRCUIT]->(:Circuit)
+RETURN [p] AS paths LIMIT 2""",
+    scope="laps = the laps completed by the winner, counted in laps, which can be fewer than the scheduled distance "
+          "(the data lists 1 lap for the 2021 Belgian Grand Prix). It is not laps led, laps behind a safety "
+          "car or the length of the track. winner_race_time is hours:minutes:seconds. "
+          "More than one winner is listed only for the few 1950s races with a shared car."))
+
 # ------------------------------------------------------------------ qualifying and grid
 add(Template(
     "quali_race", "qualifying_grid",

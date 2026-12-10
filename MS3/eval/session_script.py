@@ -130,6 +130,12 @@ def main():
           and "Las Vegas" in t.prefill["race"] and not t.results)
     print("     prefill:", json.dumps(t.prefill, default=str))
 
+    print("\n=== S8b laps of one race (circuit_facts, race resolved from Grand Prix + year)")
+    s = Session(res, logger)
+    t = say(s, "How many laps was the 2023 Monaco Grand Prix?")
+    check("race_laps: 78 laps, race 1104, no circuit_info", t.kind == "answer" and t.intent == "circuit_facts"
+          and [r.template_id for r in t.results] == ["race_laps"] and first(t, "laps") == 78 and t.slots["race_id"] == 1104)
+
     print("\n=== S9 refusal first")
     s = Session(res, logger)
     t = say(s, "What is the salary of Max Verstappen?")

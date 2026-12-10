@@ -1,0 +1,29 @@
+commit 7ff3baee7e36d6e4013f93a6ca4d0895b378fb4a
+overlap t01: 0.73 (qa_dev_set.csv)
+overlap t02: 0.68 (qa_dev_set.csv)
+overlap t03: 0.75 (qa_dev_set.csv)
+overlap t04: 0.60 (spec_examples.csv)
+overlap t05: 0.61 (intent_test_set.csv)
+overlap t06: 0.62 (intent_dev_set.csv)
+overlap t07: 0.59 (intent_dev_set.csv)
+overlap t08: 0.72 (intent_test_set.csv)
+overlap t09: 0.68 (qa_dev_set.csv)
+overlap t10: 0.71 (qa_dev_set.csv)
+overlap t11: 0.62 (intent_test_set.csv)
+overlap t12: 0.78 (qa_dev_set.csv)
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 3750.28it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+t01  PASS  answer   circuit_facts            race_laps                    rows=[1]  Number of laps in the 2018 Singapore Grand Prix
+t02  PASS  answer   circuit_facts            race_laps                    rows=[1]  Over how many laps was the 2012 Brazilian GP run?
+t03  PASS  answer   circuit_facts            race_laps                    rows=[1]  What was the race distance, in laps, at Suzuka in 2019?
+t04  PASS  answer   circuit_facts            race_laps                    rows=[1]  Hungary 2022: how many laps in total?
+t05  FAIL  answer   pit_stops                pit_driver                   rows=[1]  What is George Russell's average time in the pit lane in 2023?
+t06  FAIL  answer   pit_stops                pit_driver                   rows=[1]  Sainz: mean pit stop duration, 2022
+t07  FAIL  clarify  pit_stops                                             rows=[]  How long did Mercedes pit stops last on average in 2021?
+t08  FAIL  clarify  pit_stops                                             rows=[]  Typical pit lane time for Alpine since 2021
+t09  FAIL  answer   team_history             team_lineup                  rows=[15]  In which year did Jordan make its F1 debut?
+t10  FAIL  answer   team_history             team_lineup                  rows=[9]  What was Toyota's final season in Formula 1?
+t11  FAIL  answer   team_history             team_lineup                  rows=[15]  First and last year of Minardi on the grid
+t12  FAIL  answer   team_history             team_lineup                  rows=[8]  When did Haas enter Formula 1?
+
+12 spec-type rows: 4 pass

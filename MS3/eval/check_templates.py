@@ -31,6 +31,7 @@ CASES = [
     ("race_fastest_lap", {"race_id": 1020}, "2019 German GP fastest laps (rank 1..3)", {"fastest_lap_rank": 1}),
     ("circuit_info", {"circuit_id": 14}, "Monza"),
     ("circuit_winners", {"circuit_id": 9}, "Silverstone winners"),
+    ("race_laps", {"race_id": 1104}, "2023 Monaco GP laps", {"laps": 78, "race": "Monaco Grand Prix"}),
     ("quali_race", {"race_id": 1065}, "2021 Italian GP qualifying"),
     ("grid_gains", {"race_id": 1065}, "2021 Italian GP grid gains"),
     ("quali_driver", {"driver_id": 844, "year_from": 2022, "year_to": 2022}, "Leclerc 2022 qualifying"),

@@ -23,7 +23,7 @@ import time
 from dataclasses import dataclass, field
 
 from kg.db import Graph
-from kg.retrieval import ASK, Retriever, plan
+from kg.retrieval import ASK, Retriever, is_laps_question, plan
 from llm.prompts import direct_reading
 from nlu.entities import EntityExtractor
 from nlu.followup import has_topic, is_elliptical, references
@@ -286,7 +286,8 @@ class Session:
         g = self.g
         single_year = st.year_from is not None and st.year_from == st.year_to
         has_race_ref = bool((st.gp or st.circuit) and single_year)
-        race_level = st.intent in RACE_LEVEL or (st.intent in RACE_IF_YEAR and has_race_ref)
+        race_level = (st.intent in RACE_LEVEL or (st.intent in RACE_IF_YEAR and has_race_ref)
+                      or (st.intent == "circuit_facts" and has_race_ref and is_laps_question(st.q)))   # laps of one race
 
         if st.relative_race and st.intent in RACE_LEVEL | RACE_IF_YEAR and not has_race_ref:
             return self._ask_slot(st, "race", RELATIVE_RACE)
