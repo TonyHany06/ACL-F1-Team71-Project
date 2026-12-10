@@ -38,8 +38,7 @@ pip install -r requirements.txt
 On start the app checks three things and shows a plain message instead of crashing: Neo4j is reachable, the model bundle loads
 (scikit-learn 1.9.1 and the stored check value 0.708 for Norris, Abu Dhabi 2024), and the API key is present.
 
-The first run downloads the sentence-embedding model `all-MiniLM-L6-v2` (about 90 MB, internet needed once). The page font (Titillium Web)
-is loaded from Google Fonts and falls back to a sans-serif font offline.
+The first run downloads the sentence-embedding model `all-MiniLM-L6-v2` (about 90 MB, internet needed once). The look (fonts Barlow Condensed, Titillium Web, Barlow and Geist Mono, all free Google Fonts; the team-radio panel for the question, the A/B answer cards and the carbon sidebar) is CSS only in `ui/theme.py`, with an `app_check` guard on the injected CSS. The fonts are loaded from Google Fonts and fall back to system fonts offline.
 
 **If the key is missing or a call fails:** both answer columns still show the facts read directly from the retrieved rows, and a failed
 call is reported only as "API connection error" (no technical reason is shown).

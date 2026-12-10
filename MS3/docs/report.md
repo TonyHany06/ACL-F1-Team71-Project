@@ -29,7 +29,7 @@ One Neo4j knowledge graph (the Milestone 2 graph, schema unchanged, read only) s
    (only the context, quote numbers exactly, say when the context is insufficient, state the scope, add no count or name). Two chosen models answer the
    same rows. A failed call shows only "API connection error" and the answer falls back to a direct reading of the rows.
 4. *Interface.* Streamlit chat with side-by-side answers labelled by model id, the retrieval trace (intent, entities, Cypher and parameters, raw rows,
-   subgraph drawing, node and edge tables, relationship statements) and the entity cache. Out-of-scope questions get a refusal with no trace.
+   subgraph drawing, node and edge tables, relationship statements) and the entity cache. Out-of-scope questions get a refusal with no trace. The look (fonts Barlow Condensed, Titillium Web, Barlow and Geist Mono, all free Google Fonts; the team-radio panel for the question, the A/B answer cards and the carbon sidebar) is CSS only in `ui/theme.py`, with an `app_check` guard on the injected CSS.
 
 **Prediction path (prediction view).** A prediction question in the chat switches the app to the prediction view with the form prefilled (driver, race,
 year; the other features default to the stored feature row and are shown as defaults). The form can also be filled by hand; a missing or out-of-range
