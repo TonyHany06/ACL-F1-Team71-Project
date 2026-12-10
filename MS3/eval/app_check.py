@@ -573,6 +573,13 @@ def main():
         check("message gets the polite stop, no answer", "Neo4j is not reachable" in txt and "A · " not in txt)
         common(at, "neo4j down, message sent")
 
+    print("\n=== 9. Injected CSS (ui/theme.py)")                       # design piece 1: a stray tag once made the CSS print as text
+    from ui.theme import CSS
+    inner = CSS.strip().split("\n")[1] if CSS.strip().startswith("<style>") else ""
+    check("theme CSS: exactly one <style>, exactly one </style>, no blank line, the @import first inside the style",
+          CSS.count("<style>") == 1 and CSS.count("</style>") == 1 and "\n\n" not in CSS
+          and CSS.strip().startswith("<style>") and CSS.strip().endswith("</style>") and inner.startswith("@import url("))
+
     prediction_scenarios()
     styling_scenarios()
 

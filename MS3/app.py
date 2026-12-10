@@ -16,6 +16,7 @@ import streamlit as st
 
 from llm.clients import load_env_file, load_models
 from session.pipeline import Resources, Session
+from ui.theme import inject_theme
 
 st.set_page_config(page_title="Gridlytics", page_icon="🏁", layout="wide")
 
@@ -28,35 +29,6 @@ NO_DATA = "The knowledge graph has no data for that question."
 API_ERROR = "API connection error"
 NEO4J_DOWN = "Neo4j is not reachable. Start the 'ACL Project' instance in Neo4j Desktop, wait about 20 seconds and reload the page."
 
-CSS = """
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap');
-[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, .gl-answer,
-[class*="st-key-ans_"] p, [class*="st-key-ans_"] li, [class*="st-key-expl_"] p, [class*="st-key-expl_"] li {
-  font-family: 'Titillium Web', sans-serif; font-size: 1.02rem; line-height: 1.5;}
-[class*="st-key-ans_"], [class*="st-key-expl_"] {margin-bottom: 1.2rem;}
-.block-container {padding-top: 3rem;}
-[data-testid="stHeading"] h1 {font-family: 'Titillium Web', sans-serif; font-weight: 700; font-size: 1.7rem; color: #15151E;
-  letter-spacing: 0.03em; padding: 0; margin: 0;}
-.gl-kerb {height: 7px; margin: 0.15rem 0 0.45rem 0; border-radius: 2px;
-  background: repeating-linear-gradient(90deg, #E10600 0 16px, #FFFFFF 16px 32px); box-shadow: inset 0 0 0 1px #15151E22;}
-.gl-statbar {background: #15151E; color: #FFFFFF; border-radius: 4px; padding: 0.3rem 0.8rem; margin-bottom: 0.5rem;
-  display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; align-items: center; font-family: 'Titillium Web', sans-serif; font-size: 0.85rem;}
-.gl-statbar .gl-tag {color: #ECEDEF; opacity: 0.75; margin-right: auto;}
-.gl-pill {display: inline-flex; align-items: center; gap: 0.4rem;}
-.gl-dot {width: 0.62rem; height: 0.62rem; border-radius: 50%; display: inline-block;}
-.gl-dot-green {background: #1E9E57;} .gl-dot-yellow {background: #F5C400;} .gl-dot-red {background: #E10600;}
-.st-key-resultbox, div:has(> .st-key-resultbox) {position: sticky; top: 3.6rem; align-self: flex-start;}
-.gl-key {font-family: monospace; font-size: 0.78rem; color: #6B6B76;}
-.gl-flag {border-left: 6px solid; padding: 0.45rem 0.8rem; margin: 0.2rem 0 0.5rem 0; border-radius: 3px; font-family: 'Titillium Web', sans-serif;}
-.gl-yellow {border-color: #F5C400; background: #FFF8D6;}
-.gl-blue {border-color: #1C6DD0; background: #E6F0FB;}
-.gl-red {border-color: #E10600; background: #FDE7E6;}
-.gl-green {border-color: #1E9E57; background: #E7F6EE;}
-.gl-model {font-weight: 700; color: #15151E;}
-.gl-meta {color: #6B6B76; font-size: 0.85rem;}
-</style>
-"""
 
 
 def flag(colour, text, small=None):
@@ -567,7 +539,7 @@ def actual_text(actual):
 def render_result_summary(pr):
     ex, ctx = pr["ex"], pr["ctx"]
     st.markdown("<span class='gl-meta'>Chance of a podium finish</span>", unsafe_allow_html=True)
-    st.markdown(f"<div style='font-family:Titillium Web,sans-serif;font-size:3rem;font-weight:700;line-height:1.1'>"
+    st.markdown(f"<div class='gl-bignum'>"
                 f"{ex['probability'] * 100:.1f}%</div>", unsafe_allow_html=True)
     st.markdown(f"<div class='gl-answer'><b>Predicted: {'podium' if ex['is_podium'] else 'no podium'}</b></div>",
                 unsafe_allow_html=True)
@@ -717,7 +689,7 @@ def prediction_view(res, bundle_ok, bundle_msg, have_key, model_a, cfg_by_id):
 
 # ---------------------------------------------------------------- page
 def main():
-    st.markdown(CSS, unsafe_allow_html=True)
+    inject_theme()
     init_state()
     load_env_file()
     have_key = bool(os.environ.get("GROQ_API_KEY"))
