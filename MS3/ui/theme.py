@@ -6,6 +6,14 @@ answer text), Barlow 400/500/600 (other UI text), Geist Mono 400/500 (code, tabl
 canvas that takes its font from Streamlit's theme settings, not CSS, so they keep their font."""
 import streamlit as st
 
+# Order inside CSS (later rules win). No /* */ comments or blank lines in the string: app_check guards its shape.
+#   - layout and colours: kerb, stat bar, flags, sticky result box
+#   - fonts (design piece 1): 1 Barlow for UI text (named elements only, never * or bare span, so icons keep their icon font);
+#     2 Titillium Web for the question and answer; 3 back to Barlow for UI text inside a chat message (trace, captions, option
+#     buttons); 4 Barlow Condensed 700 italic for headings and big numbers; 5 Geist Mono for code, HTML tables, model ids, pills;
+#     last, the icon font guard
+#   - "team radio" panel (design piece 2): only messages with the user avatar. The caption is a ::before on the message content,
+#     so no HTML is needed. The waveform is a percent-encoded inline SVG
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&family=Barlow:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap');
@@ -33,35 +41,37 @@ CSS = """
 .gl-green {border-color: #1E9E57; background: #E7F6EE;}
 .gl-model {color: #15151E;}
 .gl-meta {color: #6B6B76; font-size: 0.85rem;}
-/* ---- fonts (design piece 1): font-family / font-weight / font-style only; sizes, colours and layout are set above ---- */
 :root {--gl-display: "Barlow Condensed", "Arial Narrow", sans-serif; --gl-answer: "Titillium Web", "Segoe UI", sans-serif;
   --gl-ui: "Barlow", "Segoe UI", sans-serif; --gl-mono: "Geist Mono", ui-monospace, Consolas, monospace;}
-/* 1. Barlow: all other UI text (named elements only, never * or bare span, so icon spans keep their icon font) */
 [data-testid="stApp"], [data-testid="stSidebar"], [data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"],
 [data-testid="stWidgetLabel"], [data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button,
 [data-testid="stRadio"] label, [data-testid="stCheckbox"] label, [data-testid="stSelectbox"] input,
 [data-testid="stSelectboxVirtualDropdown"], [data-testid="stNumberInputField"], [data-testid="stChatInputTextArea"],
 [data-testid="stTabs"] button, [data-testid="stExpander"] summary, [data-testid="stTooltipContent"],
 .gl-flag, .gl-statbar, .gl-meta {font-family: var(--gl-ui);}
-/* 2. Titillium Web: the question and the assistant's answer text */
 [data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, .gl-answer,
 [class*="st-key-ans_"] p, [class*="st-key-ans_"] li, [class*="st-key-expl_"] p, [class*="st-key-expl_"] li,
 [data-testid="stChatMessage"] .gl-flag {font-family: var(--gl-answer);}
-/* 3. back to Barlow for UI text that sits inside a chat message (trace, captions, option buttons) */
 [data-testid="stChatMessage"] [data-testid="stExpander"] p, [data-testid="stChatMessage"] [data-testid="stExpander"] li,
 [data-testid="stChatMessage"] [data-testid="stCaptionContainer"] p, [data-testid="stChatMessage"] [data-testid="stWidgetLabel"] p,
 [data-testid="stChatMessage"] [data-testid="stButton"] p {font-family: var(--gl-ui);}
-/* 4. Barlow Condensed 700 italic: title, headings, big numbers */
 [data-testid="stHeading"] h1, [data-testid="stHeading"] h2, [data-testid="stHeading"] h3,
 [data-testid="stMarkdownContainer"] h1, [data-testid="stMarkdownContainer"] h2, [data-testid="stMarkdownContainer"] h3,
 .gl-bignum {font-family: var(--gl-display); font-weight: 700; font-style: italic;}
 .gl-bignum {font-size: 3rem; line-height: 1.1;}
-/* 5. Geist Mono: code, real HTML tables, model ids, pills */
 [data-testid="stApp"] code, [data-testid="stApp"] pre, [data-testid="stTable"] table,
 [data-testid="stMarkdownContainer"] table, .gl-model, .gl-pill, .gl-key {font-family: var(--gl-mono); font-weight: 400;}
 .gl-model {font-weight: 500;}
-/* icons keep their icon font */
 [data-testid="stIconMaterial"], span[class*="material"] {font-family: "Material Symbols Rounded";}
+[data-testid="stChatMessage"]:has(> [data-testid="stChatMessageAvatarUser"]) {background-color: #15151E; color: #FFFFFF;
+  border-left: 4px solid #E10600; border-radius: 0; padding: 0.5rem 120px 1.1rem 1rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2770%27%20height=%2718%27%20viewBox=%270%200%2070%2018%27%3E%3Cg%20fill=%27%23E10600%27%20opacity=%270.9%27%3E%3Crect%20x=%271%27%20y=%276%27%20width=%274%27%20height=%276%27%20rx=%271%27/%3E%3Crect%20x=%279%27%20y=%273%27%20width=%274%27%20height=%2712%27%20rx=%271%27/%3E%3Crect%20x=%2717%27%20y=%270%27%20width=%274%27%20height=%2718%27%20rx=%271%27/%3E%3Crect%20x=%2725%27%20y=%274.5%27%20width=%274%27%20height=%279%27%20rx=%271%27/%3E%3Crect%20x=%2733%27%20y=%271.5%27%20width=%274%27%20height=%2715%27%20rx=%271%27/%3E%3Crect%20x=%2741%27%20y=%270%27%20width=%274%27%20height=%2718%27%20rx=%271%27/%3E%3Crect%20x=%2749%27%20y=%275.5%27%20width=%274%27%20height=%277%27%20rx=%271%27/%3E%3Crect%20x=%2757%27%20y=%272.5%27%20width=%274%27%20height=%2713%27%20rx=%271%27/%3E%3Crect%20x=%2765%27%20y=%276.5%27%20width=%274%27%20height=%275%27%20rx=%271%27/%3E%3C/g%3E%3C/svg%3E"); background-repeat: no-repeat;
+  background-size: 70px 18px; background-position: right 34px center;}
+[data-testid="stChatMessage"]:has(> [data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageAvatarUser"] {background-color: #2A2A36;}
+[data-testid="stChatMessage"]:has(> [data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"]::before {content: "Team radio"; display: block;
+  font-family: var(--gl-ui); font-weight: 500; font-size: 0.75rem; color: #9A9AA5; margin-bottom: 0.2rem;}
+[data-testid="stChatMessage"]:has(> [data-testid="stChatMessageAvatarUser"]) .gl-answer {color: #FFFFFF; font-weight: 600; font-size: 1.15rem;}
 </style>
 """
 
